@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; Human Review &amp; Validation Workflow – Architecture_Dataset</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter11.html" rel="next">
+<link href="./chapter9.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter9.html">Part III: Infrastructure</a></li><li class="breadcrumb-item"><a href="./chapter10.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Dataset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture_Dataset</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Data Is the Bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title"><strong>Reader Contract</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title"><strong>Notation</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DatasetasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dataset as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Schemas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pattern Entry Schema (Catalog View)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Evaluation Artifact Schema</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linkage Objects: Connecting the Corpus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Infrastructure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Governance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: Usage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Splits, Benchmarks, and Gold Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI: Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Dataset Object Schemas v0.1 (YAML/JSON)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Storage Layout Standard (Repository / Dataset Directory)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Index Fields &amp; Query Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Label Taxonomy v0.1 (Types / Tags / Levels)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — Benchmark Task Definitions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Drift Monitoring Checklist</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Sample Dataset Release (Mini Corpus: 50 Blueprints + 30 Patterns)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-role-of-human-review" id="toc-the-role-of-human-review" class="nav-link active" data-scroll-target="#the-role-of-human-review"><span class="header-section-number">16.1</span> The Role of Human Review</a>
+  <ul class="collapse">
+  <li><a href="#why-automation-isnt-sufficient" id="toc-why-automation-isnt-sufficient" class="nav-link" data-scroll-target="#why-automation-isnt-sufficient"><span class="header-section-number">16.1.1</span> Why Automation Isn’t Sufficient</a></li>
+  <li><a href="#what-human-review-provides" id="toc-what-human-review-provides" class="nav-link" data-scroll-target="#what-human-review-provides"><span class="header-section-number">16.1.2</span> What Human Review Provides</a></li>
+  </ul></li>
+  <li><a href="#review-workflow-architecture" id="toc-review-workflow-architecture" class="nav-link" data-scroll-target="#review-workflow-architecture"><span class="header-section-number">16.2</span> Review Workflow Architecture</a>
+  <ul class="collapse">
+  <li><a href="#workflow-overview" id="toc-workflow-overview" class="nav-link" data-scroll-target="#workflow-overview"><span class="header-section-number">16.2.1</span> Workflow Overview</a></li>
+  <li><a href="#workflow-properties" id="toc-workflow-properties" class="nav-link" data-scroll-target="#workflow-properties"><span class="header-section-number">16.2.2</span> Workflow Properties</a></li>
+  </ul></li>
+  <li><a href="#review-gates" id="toc-review-gates" class="nav-link" data-scroll-target="#review-gates"><span class="header-section-number">16.3</span> Review Gates</a>
+  <ul class="collapse">
+  <li><a href="#gate-levels" id="toc-gate-levels" class="nav-link" data-scroll-target="#gate-levels"><span class="header-section-number">16.3.1</span> Gate Levels</a></li>
+  <li><a href="#gate-promotion-process" id="toc-gate-promotion-process" class="nav-link" data-scroll-target="#gate-promotion-process"><span class="header-section-number">16.3.2</span> Gate Promotion Process</a></li>
+  </ul></li>
+  <li><a href="#review-templates" id="toc-review-templates" class="nav-link" data-scroll-target="#review-templates"><span class="header-section-number">16.4</span> Review Templates</a></li>
+  <li><a href="#blueprint-review-checklist" id="toc-blueprint-review-checklist" class="nav-link" data-scroll-target="#blueprint-review-checklist"><span class="header-section-number">16.5</span> Blueprint Review Checklist</a>
+  <ul class="collapse">
+  <li><a href="#kernel-completeness-checklist" id="toc-kernel-completeness-checklist" class="nav-link" data-scroll-target="#kernel-completeness-checklist"><span class="header-section-number">16.5.1</span> Kernel Completeness Checklist</a></li>
+  <li><a href="#structural-validation-checklist" id="toc-structural-validation-checklist" class="nav-link" data-scroll-target="#structural-validation-checklist"><span class="header-section-number">16.5.2</span> Structural Validation Checklist</a></li>
+  <li><a href="#evidence-alignment-checklist" id="toc-evidence-alignment-checklist" class="nav-link" data-scroll-target="#evidence-alignment-checklist"><span class="header-section-number">16.5.3</span> Evidence Alignment Checklist</a></li>
+  <li><a href="#label-consistency-checklist" id="toc-label-consistency-checklist" class="nav-link" data-scroll-target="#label-consistency-checklist"><span class="header-section-number">16.5.4</span> Label Consistency Checklist</a></li>
+  <li><a href="#quality-assessment-checklist" id="toc-quality-assessment-checklist" class="nav-link" data-scroll-target="#quality-assessment-checklist"><span class="header-section-number">16.5.5</span> Quality Assessment Checklist</a></li>
+  <li><a href="#issue-identification-checklist" id="toc-issue-identification-checklist" class="nav-link" data-scroll-target="#issue-identification-checklist"><span class="header-section-number">16.5.6</span> Issue Identification Checklist</a></li>
+  <li><a href="#recommendation-checklist" id="toc-recommendation-checklist" class="nav-link" data-scroll-target="#recommendation-checklist"><span class="header-section-number">16.5.7</span> Recommendation Checklist</a></li>
+  </ul></li>
+  <li><a href="#review-documentation-template" id="toc-review-documentation-template" class="nav-link" data-scroll-target="#review-documentation-template"><span class="header-section-number">16.6</span> Review Documentation Template</a></li>
+  <li><a href="#adjudication-template" id="toc-adjudication-template" class="nav-link" data-scroll-target="#adjudication-template"><span class="header-section-number">16.7</span> Adjudication Template</a></li>
+  <li><a href="#review-quality-metrics" id="toc-review-quality-metrics" class="nav-link" data-scroll-target="#review-quality-metrics"><span class="header-section-number">16.8</span> Review Quality Metrics</a>
+  <ul class="collapse">
+  <li><a href="#review-statistics" id="toc-review-statistics" class="nav-link" data-scroll-target="#review-statistics"><span class="header-section-number">16.8.1</span> Review Statistics</a></li>
+  <li><a href="#decision-statistics" id="toc-decision-statistics" class="nav-link" data-scroll-target="#decision-statistics"><span class="header-section-number">16.8.2</span> Decision Statistics</a></li>
+  <li><a href="#issue-statistics" id="toc-issue-statistics" class="nav-link" data-scroll-target="#issue-statistics"><span class="header-section-number">16.8.3</span> Issue Statistics</a></li>
+  <li><a href="#reviewer-performance" id="toc-reviewer-performance" class="nav-link" data-scroll-target="#reviewer-performance"><span class="header-section-number">16.8.4</span> Reviewer Performance</a></li>
+  <li><a href="#template-structure" id="toc-template-structure" class="nav-link" data-scroll-target="#template-structure"><span class="header-section-number">16.8.5</span> Template Structure</a></li>
+  <li><a href="#review-template-examples" id="toc-review-template-examples" class="nav-link" data-scroll-target="#review-template-examples"><span class="header-section-number">16.8.6</span> Review Template Examples</a></li>
+  </ul></li>
+  <li><a href="#adjudication" id="toc-adjudication" class="nav-link" data-scroll-target="#adjudication"><span class="header-section-number">16.9</span> Adjudication</a>
+  <ul class="collapse">
+  <li><a href="#when-adjudication-is-needed" id="toc-when-adjudication-is-needed" class="nav-link" data-scroll-target="#when-adjudication-is-needed"><span class="header-section-number">16.9.1</span> When Adjudication Is Needed</a></li>
+  <li><a href="#adjudication-process" id="toc-adjudication-process" class="nav-link" data-scroll-target="#adjudication-process"><span class="header-section-number">16.9.2</span> Adjudication Process</a></li>
+  <li><a href="#adjudication-outcomes" id="toc-adjudication-outcomes" class="nav-link" data-scroll-target="#adjudication-outcomes"><span class="header-section-number">16.9.3</span> Adjudication Outcomes</a></li>
+  </ul></li>
+  <li><a href="#governance" id="toc-governance" class="nav-link" data-scroll-target="#governance"><span class="header-section-number">16.10</span> Governance</a>
+  <ul class="collapse">
+  <li><a href="#governance-roles" id="toc-governance-roles" class="nav-link" data-scroll-target="#governance-roles"><span class="header-section-number">16.10.1</span> Governance Roles</a></li>
+  <li><a href="#governance-processes" id="toc-governance-processes" class="nav-link" data-scroll-target="#governance-processes"><span class="header-section-number">16.10.2</span> Governance Processes</a></li>
+  </ul></li>
+  <li><a href="#audit-trail" id="toc-audit-trail" class="nav-link" data-scroll-target="#audit-trail"><span class="header-section-number">16.11</span> Audit Trail</a>
+  <ul class="collapse">
+  <li><a href="#audit-trail-components" id="toc-audit-trail-components" class="nav-link" data-scroll-target="#audit-trail-components"><span class="header-section-number">16.11.1</span> Audit Trail Components</a></li>
+  <li><a href="#audit-trail-querying" id="toc-audit-trail-querying" class="nav-link" data-scroll-target="#audit-trail-querying"><span class="header-section-number">16.11.2</span> Audit Trail Querying</a></li>
+  <li><a href="#audit-trail-uses" id="toc-audit-trail-uses" class="nav-link" data-scroll-target="#audit-trail-uses"><span class="header-section-number">16.11.3</span> Audit Trail Uses</a></li>
+  </ul></li>
+  <li><a href="#quality-metrics" id="toc-quality-metrics" class="nav-link" data-scroll-target="#quality-metrics"><span class="header-section-number">16.12</span> Quality Metrics</a>
+  <ul class="collapse">
+  <li><a href="#review-metrics" id="toc-review-metrics" class="nav-link" data-scroll-target="#review-metrics"><span class="header-section-number">16.12.1</span> Review Metrics</a></li>
+  <li><a href="#artifact-metrics" id="toc-artifact-metrics" class="nav-link" data-scroll-target="#artifact-metrics"><span class="header-section-number">16.12.2</span> Artifact Metrics</a></li>
+  </ul></li>
+  <li><a href="#workflow-optimization" id="toc-workflow-optimization" class="nav-link" data-scroll-target="#workflow-optimization"><span class="header-section-number">16.13</span> Workflow Optimization</a>
+  <ul class="collapse">
+  <li><a href="#automation-opportunities" id="toc-automation-opportunities" class="nav-link" data-scroll-target="#automation-opportunities"><span class="header-section-number">16.13.1</span> Automation Opportunities</a></li>
+  <li><a href="#review-prioritization" id="toc-review-prioritization" class="nav-link" data-scroll-target="#review-prioritization"><span class="header-section-number">16.13.2</span> Review Prioritization</a></li>
+  <li><a href="#process-improvement" id="toc-process-improvement" class="nav-link" data-scroll-target="#process-improvement"><span class="header-section-number">16.13.3</span> Process Improvement</a></li>
+  </ul></li>
+  <li><a href="#review-challenges" id="toc-review-challenges" class="nav-link" data-scroll-target="#review-challenges"><span class="header-section-number">16.14</span> Review Challenges</a>
+  <ul class="collapse">
+  <li><a href="#scalability" id="toc-scalability" class="nav-link" data-scroll-target="#scalability"><span class="header-section-number">16.14.1</span> Scalability</a></li>
+  <li><a href="#consistency" id="toc-consistency" class="nav-link" data-scroll-target="#consistency"><span class="header-section-number">16.14.2</span> Consistency</a></li>
+  <li><a href="#expertise-requirements" id="toc-expertise-requirements" class="nav-link" data-scroll-target="#expertise-requirements"><span class="header-section-number">16.14.3</span> Expertise Requirements</a></li>
+  <li><a href="#subjectivity" id="toc-subjectivity" class="nav-link" data-scroll-target="#subjectivity"><span class="header-section-number">16.14.4</span> Subjectivity</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">16.15</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter9.html">Part III: Infrastructure</a></li><li class="breadcrumb-item"><a href="./chapter10.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Automated extraction and normalization processes can produce large volumes of architectural artifacts.<br>
+However, these processes cannot fully guarantee the correctness or completeness of architectural representations.</p>
+<p>To ensure the reliability of the dataset, artifacts must pass through a <strong>human review and validation workflow</strong> before being promoted to higher-quality dataset tiers.</p>
+<p>The objective of this workflow is to verify structural accuracy, resolve ambiguities, and ensure that each artifact satisfies the dataset’s quality standards.</p>
+<section id="the-role-of-human-review" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="the-role-of-human-review"><span class="header-section-number">16.1</span> The Role of Human Review</h2>
+<p>Human review is essential for several reasons:</p>
+<section id="why-automation-isnt-sufficient" class="level3" data-number="16.1.1">
+<h3 data-number="16.1.1" class="anchored" data-anchor-id="why-automation-isnt-sufficient"><span class="header-section-number">16.1.1</span> Why Automation Isn’t Sufficient</h3>
+<p>Automated processes have inherent limitations:</p>
+<ul>
+<li><p><strong>Context understanding</strong>: Automated systems may miss contextual nuances</p></li>
+<li><p><strong>Ambiguity resolution</strong>: Automated systems struggle with ambiguous cases</p></li>
+<li><p><strong>Novel patterns</strong>: Automated systems may not recognize novel architectural patterns</p></li>
+<li><p><strong>Quality judgment</strong>: Automated systems may not fully assess quality beyond objective metrics</p></li>
+<li><p><strong>Error recovery</strong>: Automated systems may propagate errors undetected</p></li>
+</ul>
+<p>Human review provides the necessary judgment and context that automation cannot provide.</p>
+</section>
+<section id="what-human-review-provides" class="level3" data-number="16.1.2">
+<h3 data-number="16.1.2" class="anchored" data-anchor-id="what-human-review-provides"><span class="header-section-number">16.1.2</span> What Human Review Provides</h3>
+<p>Human review contributes:</p>
+<ul>
+<li><p><strong>Domain expertise</strong>: Knowledge of architectural best practices and patterns</p></li>
+<li><p><strong>Contextual understanding</strong>: Understanding of specific domains and use cases</p></li>
+<li><p><strong>Quality judgment</strong>: Assessment of overall quality beyond metrics</p></li>
+<li><p><strong>Ambiguity resolution</strong>: Interpretation of ambiguous or unclear cases</p></li>
+<li><p><strong>Error detection</strong>: Identification of errors that automated processes miss</p></li>
+<li><p><strong>Improvement suggestions</strong>: Suggestions for improving extraction processes</p></li>
+</ul>
+<p>Human review complements automation, not replaces it.</p>
+</section>
+</section>
+<section id="review-workflow-architecture" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="review-workflow-architecture"><span class="header-section-number">16.2</span> Review Workflow Architecture</h2>
+<p>The review workflow is structured into stages, with artifacts progressing through increasing levels of validation.</p>
+<section id="workflow-overview" class="level3" data-number="16.2.1">
+<h3 data-number="16.2.1" class="anchored" data-anchor-id="workflow-overview"><span class="header-section-number">16.2.1</span> Workflow Overview</h3>
+<pre><code>Extracted Artifact
+    ↓
+Automated Quality Checks
+    ↓
+Draft Tier
+    ↓
+Initial Human Review
+    ↓
+Usable Tier
+    ↓
+Thorough Review
+    ↓
+Reference Tier</code></pre>
+<p>Each stage represents a different level of validation and confidence.</p>
+</section>
+<section id="workflow-properties" class="level3" data-number="16.2.2">
+<h3 data-number="16.2.2" class="anchored" data-anchor-id="workflow-properties"><span class="header-section-number">16.2.2</span> Workflow Properties</h3>
+<p>The workflow has several important properties:</p>
+<ul>
+<li><p><strong>Progressive validation</strong>: Increasing levels of validation at each stage</p></li>
+<li><p><strong>Quality gates</strong>: Clear criteria for progressing between stages</p></li>
+<li><p><strong>Traceability</strong>: All review decisions are tracked and logged</p></li>
+<li><p><strong>Accountability</strong>: Review decisions are attributed to specific reviewers</p></li>
+<li><p><strong>Feedback loop</strong>: Feedback from review improves automated processes</p></li>
+</ul>
+<p>These properties ensure the workflow is systematic, transparent, and improvable.</p>
+</section>
+</section>
+<section id="review-gates" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="review-gates"><span class="header-section-number">16.3</span> Review Gates</h2>
+<p>Artifacts progress through a sequence of <strong>review gates</strong> that represent increasing levels of validation.</p>
+<section id="gate-levels" class="level3" data-number="16.3.1">
+<h3 data-number="16.3.1" class="anchored" data-anchor-id="gate-levels"><span class="header-section-number">16.3.1</span> Gate Levels</h3>
+<section id="draft-gate" class="level4" data-number="16.3.1.1">
+<h4 data-number="16.3.1.1" class="anchored" data-anchor-id="draft-gate"><span class="header-section-number">16.3.1.1</span> Draft Gate</h4>
+<p>The <strong>Draft gate</strong> is the initial stage for newly extracted artifacts.</p>
+<p><strong>Characteristics:</strong> - Generated by automated extraction and normalization processes - Has not yet undergone human review - May contain errors, omissions, or ambiguities - Not suitable for most analysis tasks</p>
+<p><strong>Use Cases:</strong> - Initial exploration and discovery - Testing and development of analysis tools - Training of automated systems - Preliminary research</p>
+<p><strong>Criteria for Progression:</strong> - Passes automated quality checks - Has no critical structural errors - Has minimum required fields populated</p>
+<p><strong>Quality Level:</strong> - Extraction Maturity Level (EML): 0-1 - Reliability: Low - Completeness: Variable</p>
+</section>
+<section id="usable-gate" class="level4" data-number="16.3.1.2">
+<h4 data-number="16.3.1.2" class="anchored" data-anchor-id="usable-gate"><span class="header-section-number">16.3.1.2</span> Usable Gate</h4>
+<p>The <strong>Usable gate</strong> represents artifacts that have passed initial validation.</p>
+<p><strong>Characteristics:</strong> - Has passed an initial human validation check - Is suitable for exploratory analysis - May have some minor issues or ambiguities - Is not yet ready as a reference example</p>
+<p><strong>Use Cases:</strong> - Exploratory analysis and research - Development and testing of analysis methods - Benchmark development - General-purpose analysis</p>
+<p><strong>Criteria for Progression:</strong> - Passes Draft gate criteria - Passes initial human review - No critical structural errors - Most required fields are populated correctly - Evidence references are reasonable</p>
+<p><strong>Quality Level:</strong> - Extraction Maturity Level (EML): 2-3 - Reliability: Moderate - Completeness: Good</p>
+</section>
+<section id="reference-gate" class="level4" data-number="16.3.1.3">
+<h4 data-number="16.3.1.3" class="anchored" data-anchor-id="reference-gate"><span class="header-section-number">16.3.1.3</span> Reference Gate</h4>
+<p>The <strong>Reference gate</strong> represents the highest quality artifacts in the dataset.</p>
+<p><strong>Characteristics:</strong> - Has undergone thorough review - Can serve as a high-confidence example - Is suitable for use as a reference standard - Represents best practices in architectural documentation</p>
+<p><strong>Use Cases:</strong> - Reference examples for architecture patterns - Training examples for machine learning - Calibration of evaluation metrics - High-stakes applications where accuracy is critical</p>
+<p><strong>Criteria for Progression:</strong> - Passes Usable gate criteria - Passes thorough expert review - No significant errors or ambiguities - All required fields are populated correctly - Evidence references are strong and complete - Documentation is clear and comprehensive</p>
+<p><strong>Quality Level:</strong> - Extraction Maturity Level (EML): 4 - Reliability: High - Completeness: Excellent</p>
+</section>
+</section>
+<section id="gate-promotion-process" class="level3" data-number="16.3.2">
+<h3 data-number="16.3.2" class="anchored" data-anchor-id="gate-promotion-process"><span class="header-section-number">16.3.2</span> Gate Promotion Process</h3>
+<p>Artifacts are promoted through gates based on:</p>
+<ul>
+<li><p><strong>Automated checks</strong>: Automated validation of objective criteria</p></li>
+<li><p><strong>Human review</strong>: Human assessment of subjective criteria</p></li>
+<li><p><strong>Quality metrics</strong>: Quantitative measures of quality</p></li>
+<li><p><strong>Consensus</strong>: Agreement among reviewers when multiple reviewers are involved</p></li>
+<li><p><strong>Approval</strong>: Approval from authorized reviewers or maintainers</p></li>
+</ul>
+<p>Promotion is recorded with timestamps, reviewers, and rationales.</p>
+</section>
+</section>
+<section id="review-templates" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="review-templates"><span class="header-section-number">16.4</span> Review Templates</h2>
+<p>To ensure consistency across reviewers, the validation process follows standardized <strong>review templates</strong>.</p>
+<p>These templates guide reviewers in identifying common issues that may arise during extraction or normalization.</p>
+<hr>
+</section>
+<section id="blueprint-review-checklist" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="blueprint-review-checklist"><span class="header-section-number">16.5</span> Blueprint Review Checklist</h2>
+<p>Use this checklist when reviewing blueprint instances.</p>
+<section id="kernel-completeness-checklist" class="level3" data-number="16.5.1">
+<h3 data-number="16.5.1" class="anchored" data-anchor-id="kernel-completeness-checklist"><span class="header-section-number">16.5.1</span> Kernel Completeness Checklist</h3>
+<p>Verify all kernel slots are populated:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Goal field</strong>: Present and clearly describes system purpose</label></li>
+<li><label><input type="checkbox"><strong>Capabilities field</strong>: Present and lists system capabilities</label></li>
+<li><label><input type="checkbox"><strong>Components field</strong>: Present with at least one component</label></li>
+<li><label><input type="checkbox"><strong>Interfaces field</strong>: Present if components expose interfaces</label></li>
+<li><label><input type="checkbox"><strong>Data field</strong>: Present if system uses data resources</label></li>
+<li><label><input type="checkbox"><strong>Workflows field</strong>: Present if system has operational workflows</label></li>
+</ul>
+</section>
+<section id="structural-validation-checklist" class="level3" data-number="16.5.2">
+<h3 data-number="16.5.2" class="anchored" data-anchor-id="structural-validation-checklist"><span class="header-section-number">16.5.2</span> Structural Validation Checklist</h3>
+<p>Verify structural correctness:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">All components have unique IDs</label></li>
+<li><label><input type="checkbox">All interfaces have clear specifications</label></li>
+<li><label><input type="checkbox">All data resources have defined schemas</label></li>
+<li><label><input type="checkbox">All workflows have clear steps</label></li>
+<li><label><input type="checkbox">Relationships between elements are clear</label></li>
+<li><label><input type="checkbox">No circular dependencies (unless intentional)</label></li>
+<li><label><input type="checkbox">No orphaned elements</label></li>
+</ul>
+</section>
+<section id="evidence-alignment-checklist" class="level3" data-number="16.5.3">
+<h3 data-number="16.5.3" class="anchored" data-anchor-id="evidence-alignment-checklist"><span class="header-section-number">16.5.3</span> Evidence Alignment Checklist</h3>
+<p>Verify evidence supports assertions:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Each component has at least one evidence reference</label></li>
+<li><label><input type="checkbox">Each interface has supporting evidence</label></li>
+<li><label><input type="checkbox">Each workflow step has evidence</label></li>
+<li><label><input type="checkbox">Evidence sources are accessible</label></li>
+<li><label><input type="checkbox">Evidence strength is adequate</label></li>
+<li><label><input type="checkbox">Evidence is current and relevant</label></li>
+</ul>
+</section>
+<section id="label-consistency-checklist" class="level3" data-number="16.5.4">
+<h3 data-number="16.5.4" class="anchored" data-anchor-id="label-consistency-checklist"><span class="header-section-number">16.5.4</span> Label Consistency Checklist</h3>
+<p>Verify labels are consistent:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">System type label matches architectural structure</label></li>
+<li><label><input type="checkbox">Architecture style label is appropriate</label></li>
+<li><label><input type="checkbox">Domain tags are accurate</label></li>
+<li><label><input type="checkbox">Complexity tier is reasonable</label></li>
+<li><label><input type="checkbox">Quality levels are justified</label></li>
+<li><label><input type="checkbox">Labels match Notation definitions</label></li>
+</ul>
+</section>
+<section id="quality-assessment-checklist" class="level3" data-number="16.5.5">
+<h3 data-number="16.5.5" class="anchored" data-anchor-id="quality-assessment-checklist"><span class="header-section-number">16.5.5</span> Quality Assessment Checklist</h3>
+<p>Assess overall quality:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Accuracy</strong>: Blueprint accurately represents the system</label></li>
+<li><label><input type="checkbox"><strong>Completeness</strong>: All important aspects are captured</label></li>
+<li><label><input type="checkbox"><strong>Clarity</strong>: Blueprint is clear and understandable</label></li>
+<li><label><input type="checkbox"><strong>Documentation</strong>: Supporting documentation is adequate</label></li>
+<li><label><input type="checkbox"><strong>Consistency</strong>: Blueprint is internally consistent</label></li>
+</ul>
+</section>
+<section id="issue-identification-checklist" class="level3" data-number="16.5.6">
+<h3 data-number="16.5.6" class="anchored" data-anchor-id="issue-identification-checklist"><span class="header-section-number">16.5.6</span> Issue Identification Checklist</h3>
+<p>Identify specific issues:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Missing required fields</label></li>
+<li><label><input type="checkbox">Incorrect field values</label></li>
+<li><label><input type="checkbox">Ambiguous representations</label></li>
+<li><label><input type="checkbox">Insufficient evidence</label></li>
+<li><label><input type="checkbox">Structural conflicts</label></li>
+<li><label><input type="checkbox">Inconsistent terminology</label></li>
+<li><label><input type="checkbox">Missing labels</label></li>
+</ul>
+</section>
+<section id="recommendation-checklist" class="level3" data-number="16.5.7">
+<h3 data-number="16.5.7" class="anchored" data-anchor-id="recommendation-checklist"><span class="header-section-number">16.5.7</span> Recommendation Checklist</h3>
+<p>Provide recommendations:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Required corrections are clearly identified</label></li>
+<li><label><input type="checkbox">Priority is assigned to each recommendation</label></li>
+<li><label><input type="checkbox">Suggestions are actionable</label></li>
+<li><label><input type="checkbox">Evidence supports recommendations</label></li>
+<li><label><input type="checkbox">Rationale is provided</label></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="review-documentation-template" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="review-documentation-template"><span class="header-section-number">16.6</span> Review Documentation Template</h2>
+<p>Use this template to document review decisions.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">review_documentation</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # Review Information</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">review</span><span class="kw">:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">review_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"rev_2024_001"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">artifact_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"bp_kafka_3.5.0"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">artifact_type</span><span class="kw">:</span><span class="at"> </span><span class="st">"blueprint"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">reviewer_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"reviewer_001"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">review_date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-08T10:30:00Z"</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">review_duration</span><span class="kw">:</span><span class="at"> </span><span class="dv">45</span><span class="co">  # minutes</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">review_type</span><span class="kw">:</span><span class="at"> </span><span class="st">"initial"</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">  # Structural Validation</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">structural_validation</span><span class="kw">:</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">kernel_completeness</span><span class="kw">:</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">goal</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">capabilities</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">components</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">interfaces</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">workflows</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">schema_compliance</span><span class="kw">:</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">passed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">issues</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">consistency</span><span class="kw">:</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">passed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">issues</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">evidence_alignment</span><span class="kw">:</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">passed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">issues</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co">  # Quality Assessment</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">quality_assessment</span><span class="kw">:</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">accuracy</span><span class="kw">:</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.9</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">notes</span><span class="kw">:</span><span class="at"> </span><span class="st">"Accurate representation of Kafka architecture"</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">completeness</span><span class="kw">:</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.85</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">notes</span><span class="kw">:</span><span class="at"> </span><span class="st">"Minor gaps in deployment configuration"</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">clarity</span><span class="kw">:</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.9</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">notes</span><span class="kw">:</span><span class="at"> </span><span class="st">"Clear and well-structured"</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">documentation</span><span class="kw">:</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.8</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">notes</span><span class="kw">:</span><span class="at"> </span><span class="st">"Good documentation, could be more detailed"</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="co">  # Issues Identified</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">issues</span><span class="kw">:</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">issue_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"iss_001"</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"missing_field"</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity</span><span class="kw">:</span><span class="at"> </span><span class="st">"medium"</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Missing deployment configuration"</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">location</span><span class="kw">:</span><span class="at"> </span><span class="st">"projections.ops_view"</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">evidence</span><span class="kw">:</span><span class="at"> </span><span class="st">"No evidence for deployment settings"</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">recommendation</span><span class="kw">:</span><span class="at"> </span><span class="st">"Add deployment configuration from Dockerfile"</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">priority</span><span class="kw">:</span><span class="at"> </span><span class="st">"high"</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">issue_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"iss_002"</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"insufficient_evidence"</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity</span><span class="kw">:</span><span class="at"> </span><span class="st">"low"</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Weak evidence for workflow step"</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">location</span><span class="kw">:</span><span class="at"> </span><span class="st">"workflows.consumer_processing"</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">evidence</span><span class="kw">:</span><span class="at"> </span><span class="st">"Limited code references"</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">recommendation</span><span class="kw">:</span><span class="at"> </span><span class="st">"Add more code references for workflow step"</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">priority</span><span class="kw">:</span><span class="at"> </span><span class="st">"low"</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="co">  # Recommendations</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">recommendations</span><span class="kw">:</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">rec_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"rec_001"</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"required_correction"</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">priority</span><span class="kw">:</span><span class="at"> </span><span class="st">"high"</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Add missing deployment configuration"</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">action</span><span class="kw">:</span><span class="at"> </span><span class="st">"Extract deployment configuration from Dockerfile and docker-compose.yml"</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">estimated_effort</span><span class="kw">:</span><span class="at"> </span><span class="st">"medium"</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dependencies</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">rec_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"rec_002"</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"suggested_improvement"</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">priority</span><span class="kw">:</span><span class="at"> </span><span class="st">"medium"</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Enhance workflow documentation"</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">action</span><span class="kw">:</span><span class="at"> </span><span class="st">"Add more detailed documentation for consumer processing workflow"</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">estimated_effort</span><span class="kw">:</span><span class="at"> </span><span class="st">"low"</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dependencies</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="co">  # Review Decision</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">decision</span><span class="kw">:</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">outcome</span><span class="kw">:</span><span class="at"> </span><span class="st">"conditional_pass"</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">target_gate</span><span class="kw">:</span><span class="at"> </span><span class="st">"usable"</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">confidence</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.85</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">conditions</span><span class="kw">:</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"Add deployment configuration"</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"Enhance workflow documentation"</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">next_review</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-06-08T10:00:00Z"</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="co">  # Reviewer Notes</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="fu">  notes</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>    Blueprint accurately represents Kafka 3.5.0 architecture.</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>    Good coverage of core components and workflows.</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>    Minor issues with deployment configuration and workflow documentation.</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>    Overall high quality, suitable for usable tier after corrections.</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="co">  # Signature</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">signed_by</span><span class="kw">:</span><span class="at"> </span><span class="st">"reviewer_001"</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">signed_date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-08T10:30:00Z"</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">approved_by</span><span class="kw">:</span><span class="at"> </span><span class="st">"maintainer_001"</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">approved_date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-08T11:00:00Z"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="adjudication-template" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="adjudication-template"><span class="header-section-number">16.7</span> Adjudication Template</h2>
+<p>Use this template for adjudication when reviewers disagree.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">adjudication</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # Adjudication Information</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">adjudication</span><span class="kw">:</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">adjudication_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"adj_2024_001"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">artifact_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"bp_kafka_3.5.0"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">issue_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"iss_001"</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">adjudication_date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-08T12:00:00Z"</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">  # Conflicting Views</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">conflicting_views</span><span class="kw">:</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">reviewer_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"reviewer_001"</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">decision</span><span class="kw">:</span><span class="at"> </span><span class="st">"conditional_pass"</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">rationale</span><span class="kw">:</span><span class="at"> </span><span class="st">"Deployment configuration missing but can be added"</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">confidence</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.85</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">reviewer_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"reviewer_002"</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">decision</span><span class="kw">:</span><span class="at"> </span><span class="st">"fail"</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">rationale</span><span class="kw">:</span><span class="at"> </span><span class="st">"Missing deployment configuration is critical omission"</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">confidence</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.9</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co">  # Evidence Review</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evidence_review</span><span class="kw">:</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">available_evidence</span><span class="kw">:</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"Dockerfile present in repository"</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"docker-compose.yml present"</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"Configuration files for deployment"</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">evidence_quality</span><span class="kw">:</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">clarity</span><span class="kw">:</span><span class="at"> </span><span class="st">"high"</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">completeness</span><span class="kw">:</span><span class="at"> </span><span class="st">"high"</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">accessibility</span><span class="kw">:</span><span class="at"> </span><span class="st">"high"</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co">  # Expert Consultation</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">expert_consultation</span><span class="kw">:</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">experts</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"expert_001"</span><span class="kw">,</span><span class="at"> </span><span class="st">"expert_002"</span><span class="kw">]</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">opinions</span><span class="kw">:</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">expert_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"expert_001"</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">opinion</span><span class="kw">:</span><span class="at"> </span><span class="st">"Conditional pass acceptable, configuration can be extracted"</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">confidence</span><span class="kw">:</span><span class="at"> </span><span class="st">"high"</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="at">      </span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">expert_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"expert_002"</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">opinion</span><span class="kw">:</span><span class="at"> </span><span class="st">"Conditional pass acceptable, follow-up required"</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">confidence</span><span class="kw">:</span><span class="at"> </span><span class="st">"high"</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="co">  # Decision</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">decision</span><span class="kw">:</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">outcome</span><span class="kw">:</span><span class="at"> </span><span class="st">"conditional_pass"</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rationale</span><span class="kw">:</span><span class="at"> </span><span class="st">"Deployment configuration can be extracted from existing files"</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">required_actions</span><span class="kw">:</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"Extract deployment configuration from Dockerfile"</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"Validate configuration completeness"</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">confidence</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.9</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">consensus</span><span class="kw">:</span><span class="at"> </span><span class="st">"unanimous"</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="co">  # Follow-up</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">follow_up</span><span class="kw">:</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">required</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">deadline</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-15T10:00:00Z"</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">responsible</span><span class="kw">:</span><span class="at"> </span><span class="st">"reviewer_001"</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">verification_method</span><span class="kw">:</span><span class="at"> </span><span class="st">"Re-review after extraction"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="review-quality-metrics" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="review-quality-metrics"><span class="header-section-number">16.8</span> Review Quality Metrics</h2>
+<p>Track review quality metrics:</p>
+<section id="review-statistics" class="level3" data-number="16.8.1">
+<h3 data-number="16.8.1" class="anchored" data-anchor-id="review-statistics"><span class="header-section-number">16.8.1</span> Review Statistics</h3>
+<ul>
+<li><strong>Reviews completed</strong>: Number of reviews completed</li>
+<li><strong>Reviews pending</strong>: Number of reviews pending</li>
+<li><strong>Average review time</strong>: Average time to complete a review</li>
+<li><strong>Review completion rate</strong>: Percentage of reviews completed on time</li>
+</ul>
+</section>
+<section id="decision-statistics" class="level3" data-number="16.8.2">
+<h3 data-number="16.8.2" class="anchored" data-anchor-id="decision-statistics"><span class="header-section-number">16.8.2</span> Decision Statistics</h3>
+<ul>
+<li><strong>Pass rate</strong>: Percentage of artifacts passing review</li>
+<li><strong>Conditional pass rate</strong>: Percentage of artifacts conditionally passing</li>
+<li><strong>Fail rate</strong>: Percentage of artifacts failing review</li>
+<li><strong>Re-review rate</strong>: Percentage of artifacts requiring re-review</li>
+</ul>
+</section>
+<section id="issue-statistics" class="level3" data-number="16.8.3">
+<h3 data-number="16.8.3" class="anchored" data-anchor-id="issue-statistics"><span class="header-section-number">16.8.3</span> Issue Statistics</h3>
+<ul>
+<li><strong>Issues identified</strong>: Total number of issues identified</li>
+<li><strong>Issue types</strong>: Distribution of issue types</li>
+<li><strong>Issue severity</strong>: Distribution of issue severities</li>
+<li><strong>Issue resolution rate</strong>: Percentage of issues resolved</li>
+</ul>
+</section>
+<section id="reviewer-performance" class="level3" data-number="16.8.4">
+<h3 data-number="16.8.4" class="anchored" data-anchor-id="reviewer-performance"><span class="header-section-number">16.8.4</span> Reviewer Performance</h3>
+<ul>
+<li><strong>Reviewer productivity</strong>: Reviews completed per reviewer</li>
+<li><strong>Reviewer accuracy</strong>: Accuracy of reviewer decisions</li>
+<li><strong>Reviewer consistency</strong>: Consistency across reviews</li>
+<li><strong>Reviewer agreement</strong>: Agreement with expert validation</li>
+</ul>
+</section>
+<section id="template-structure" class="level3" data-number="16.8.5">
+<h3 data-number="16.8.5" class="anchored" data-anchor-id="template-structure"><span class="header-section-number">16.8.5</span> Template Structure</h3>
+<section id="basic-information" class="level4" data-number="16.8.5.1">
+<h4 data-number="16.8.5.1" class="anchored" data-anchor-id="basic-information"><span class="header-section-number">16.8.5.1</span> Basic Information</h4>
+<ul>
+<li><p><strong>Artifact ID</strong>: Unique identifier of the artifact being reviewed</p></li>
+<li><p><strong>Artifact Type</strong>: Type of artifact (blueprint, pattern, evaluation)</p></li>
+<li><p><strong>Reviewer ID</strong>: Identifier of the reviewer</p></li>
+<li><p><strong>Review Date</strong>: Date and time of the review</p></li>
+<li><p><strong>Review Duration</strong>: Time taken to complete the review</p></li>
+</ul>
+</section>
+<section id="structural-validation" class="level4" data-number="16.8.5.2">
+<h4 data-number="16.8.5.2" class="anchored" data-anchor-id="structural-validation"><span class="header-section-number">16.8.5.2</span> Structural Validation</h4>
+<p>Check for structural issues:</p>
+<ul>
+<li><p><strong>Kernel completeness</strong>: Are all kernel slots populated?</p></li>
+<li><p><strong>Schema compliance</strong>: Does the artifact follow the schema?</p></li>
+<li><p><strong>Consistency</strong>: Is the artifact internally consistent?</p></li>
+<li><p><strong>Evidence alignment</strong>: Do evidence references align with assertions?</p></li>
+</ul>
+</section>
+<section id="quality-assessment" class="level4" data-number="16.8.5.3">
+<h4 data-number="16.8.5.3" class="anchored" data-anchor-id="quality-assessment"><span class="header-section-number">16.8.5.3</span> Quality Assessment</h4>
+<p>Assess overall quality:</p>
+<ul>
+<li><p><strong>Accuracy</strong>: How accurately does the artifact represent the system?</p></li>
+<li><p><strong>Completeness</strong>: How complete is the architectural description?</p></li>
+<li><p><strong>Clarity</strong>: How clear is the architectural representation?</p></li>
+<li><p><strong>Documentation</strong>: How well-documented is the architecture?</p></li>
+</ul>
+</section>
+<section id="issue-identification" class="level4" data-number="16.8.5.4">
+<h4 data-number="16.8.5.4" class="anchored" data-anchor-id="issue-identification"><span class="header-section-number">16.8.5.4</span> Issue Identification</h4>
+<p>Identify specific issues:</p>
+<ul>
+<li><p><strong>Missing fields</strong>: Required or important fields that are missing</p></li>
+<li><p><strong>Incorrect values</strong>: Field values that are incorrect</p></li>
+<li><p><strong>Ambiguous representations</strong>: Representations that are ambiguous</p></li>
+<li><p><strong>Insufficient evidence</strong>: Assertions with insufficient evidence</p></li>
+<li><p><strong>Structural conflicts</strong>: Conflicts between different parts of the representation</p></li>
+</ul>
+</section>
+<section id="recommendations" class="level4" data-number="16.8.5.5">
+<h4 data-number="16.8.5.5" class="anchored" data-anchor-id="recommendations"><span class="header-section-number">16.8.5.5</span> Recommendations</h4>
+<p>Provide recommendations:</p>
+<ul>
+<li><p><strong>Required corrections</strong>: Corrections that must be made</p></li>
+<li><p><strong>Suggested improvements</strong>: Improvements that would enhance quality</p></li>
+<li><p><strong>Additional evidence</strong>: Evidence that should be collected</p></li>
+<li><p><strong>Documentation additions</strong>: Documentation that should be added</p></li>
+</ul>
+</section>
+<section id="review-decision" class="level4" data-number="16.8.5.6">
+<h4 data-number="16.8.5.6" class="anchored" data-anchor-id="review-decision"><span class="header-section-number">16.8.5.6</span> Review Decision</h4>
+<p>Make a review decision:</p>
+<ul>
+<li><p><strong>Pass</strong>: Artifact passes review and can be promoted</p></li>
+<li><p><strong>Conditional pass</strong>: Artifact passes with conditions</p></li>
+<li><p><strong>Fail</strong>: Artifact fails review and requires correction</p></li>
+<li><p><strong>Refer</strong>: Artifact requires additional expertise or review</p></li>
+</ul>
+</section>
+</section>
+<section id="review-template-examples" class="level3" data-number="16.8.6">
+<h3 data-number="16.8.6" class="anchored" data-anchor-id="review-template-examples"><span class="header-section-number">16.8.6</span> Review Template Examples</h3>
+<section id="blueprint-review-template" class="level4" data-number="16.8.6.1">
+<h4 data-number="16.8.6.1" class="anchored" data-anchor-id="blueprint-review-template"><span class="header-section-number">16.8.6.1</span> Blueprint Review Template</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">artifact_id</span><span class="kw">:</span><span class="at"> bp_kafka_3.5.0</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">reviewer_id</span><span class="kw">:</span><span class="at"> rev_001</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">review_date</span><span class="kw">:</span><span class="at"> 2024-03-08T10:30:00Z</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">structural_validation</span><span class="kw">:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">kernel_slots</span><span class="kw">:</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">goal</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">capabilities</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">components</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">interfaces</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">data</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">workflows</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">populated</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">correct</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">schema_compliance</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">passed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">issues</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]}</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">consistency</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">passed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">issues</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]}</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evidence_alignment</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">passed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">issues</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]}</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="fu">quality_assessment</span><span class="kw">:</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">accuracy</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.9</span><span class="kw">,</span><span class="at"> </span><span class="fu">notes</span><span class="kw">:</span><span class="at"> </span><span class="st">"Accurate representation"</span><span class="kw">}</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">completeness</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.85</span><span class="kw">,</span><span class="at"> </span><span class="fu">notes</span><span class="kw">:</span><span class="at"> </span><span class="st">"Minor gaps in documentation"</span><span class="kw">}</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">clarity</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.9</span><span class="kw">,</span><span class="at"> </span><span class="fu">notes</span><span class="kw">:</span><span class="at"> </span><span class="st">"Clear and well-structured"</span><span class="kw">}</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">documentation</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.8</span><span class="kw">,</span><span class="at"> </span><span class="fu">notes</span><span class="kw">:</span><span class="at"> </span><span class="st">"Good, could be more detailed"</span><span class="kw">}</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="fu">issues_identified</span><span class="kw">:</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> missing_field</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">severity</span><span class="kw">:</span><span class="at"> medium</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Missing deployment configuration"</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">recommendation</span><span class="kw">:</span><span class="at"> </span><span class="st">"Add deployment configuration from Dockerfile"</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> insufficient_evidence</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">severity</span><span class="kw">:</span><span class="at"> low</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Weak evidence for workflow step"</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">recommendation</span><span class="kw">:</span><span class="at"> </span><span class="st">"Add code references for workflow step"</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="fu">recommendations</span><span class="kw">:</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> required_correction</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">priority</span><span class="kw">:</span><span class="at"> high</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Add missing deployment configuration"</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> suggested_improvement</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">priority</span><span class="kw">:</span><span class="at"> medium</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Enhance workflow documentation"</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> additional_evidence</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">priority</span><span class="kw">:</span><span class="at"> low</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Add code references for all workflow steps"</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="fu">review_decision</span><span class="kw">:</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">decision</span><span class="kw">:</span><span class="at"> conditional_pass</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">conditions</span><span class="kw">:</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"Add deployment configuration"</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"Enhance workflow documentation"</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">target_gate</span><span class="kw">:</span><span class="at"> usable</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">estimated_review_time</span><span class="kw">:</span><span class="at"> 30 minutes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="adjudication" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="adjudication"><span class="header-section-number">16.9</span> Adjudication</h2>
+<p>In some cases, reviewers may disagree about the interpretation of architectural structures or the correctness of extracted fields.</p>
+<p>To resolve such situations, the dataset governance framework includes an <strong>adjudication process</strong>.</p>
+<section id="when-adjudication-is-needed" class="level3" data-number="16.9.1">
+<h3 data-number="16.9.1" class="anchored" data-anchor-id="when-adjudication-is-needed"><span class="header-section-number">16.9.1</span> When Adjudication Is Needed</h3>
+<p>Adjudication is triggered when:</p>
+<ul>
+<li><p><strong>Reviewer disagreement</strong>: Two or more reviewers disagree on a significant issue</p></li>
+<li><p><strong>Ambiguous interpretation</strong>: The correct interpretation is genuinely unclear</p></li>
+<li><p><strong>Conflicting evidence</strong>: Evidence points to different conclusions</p></li>
+<li><p><strong>Novel patterns</strong>: The artifact contains patterns not previously seen</p></li>
+<li><p><strong>Edge cases</strong>: The artifact tests the boundaries of the schema or ontology</p></li>
+</ul>
+</section>
+<section id="adjudication-process" class="level3" data-number="16.9.2">
+<h3 data-number="16.9.2" class="anchored" data-anchor-id="adjudication-process"><span class="header-section-number">16.9.2</span> Adjudication Process</h3>
+<section id="issue-identification-1" class="level4" data-number="16.9.2.1">
+<h4 data-number="16.9.2.1" class="anchored" data-anchor-id="issue-identification-1"><span class="header-section-number">16.9.2.1</span> Issue Identification</h4>
+<p>Identify the adjudication issue:</p>
+<ul>
+<li><p><strong>Issue description</strong>: Clear description of what needs adjudication</p></li>
+<li><p><strong>Conflicting views</strong>: Description of the conflicting interpretations</p></li>
+<li><p><strong>Supporting evidence</strong>: Evidence supporting each view</p></li>
+<li><p><strong>Impact assessment</strong>: Impact of different possible resolutions</p></li>
+</ul>
+</section>
+<section id="expert-consultation" class="level4" data-number="16.9.2.2">
+<h4 data-number="16.9.2.2" class="anchored" data-anchor-id="expert-consultation"><span class="header-section-number">16.9.2.2</span> Expert Consultation</h4>
+<p>Consult domain experts:</p>
+<ul>
+<li><p><strong>Expert selection</strong>: Select appropriate experts based on domain</p></li>
+<li><p><strong>Expert briefing</strong>: Brief experts on the issue and context</p></li>
+<li><p><strong>Expert analysis</strong>: Experts analyze the issue independently</p></li>
+<li><p><strong>Expert opinions</strong>: Collect expert opinions and rationale</p></li>
+</ul>
+</section>
+<section id="consensus-building" class="level4" data-number="16.9.2.3">
+<h4 data-number="16.9.2.3" class="anchored" data-anchor-id="consensus-building"><span class="header-section-number">16.9.2.3</span> Consensus Building</h4>
+<p>Build consensus among experts:</p>
+<ul>
+<li><p><strong>Discussion</strong>: Facilitate discussion among experts</p></li>
+<li><p><strong>Evidence review</strong>: Review additional evidence if needed</p></li>
+<li><p><strong>Option evaluation</strong>: Evaluate possible resolutions</p></li>
+<li><p><strong>Decision</strong>: Reach consensus or majority decision</p></li>
+</ul>
+</section>
+<section id="decision-documentation" class="level4" data-number="16.9.2.4">
+<h4 data-number="16.9.2.4" class="anchored" data-anchor-id="decision-documentation"><span class="header-section-number">16.9.2.4</span> Decision Documentation</h4>
+<p>Document the adjudication decision:</p>
+<ul>
+<li><p><strong>Decision</strong>: The final decision reached</p></li>
+<li><p><strong>Rationale</strong>: Rationale for the decision</p></li>
+<li><p><strong>Evidence</strong>: Evidence supporting the decision</p></li>
+<li><p><strong>Expert opinions</strong>: Expert opinions considered</p></li>
+<li><p><strong>Future guidance</strong>: Guidance for similar cases in the future</p></li>
+</ul>
+</section>
+</section>
+<section id="adjudication-outcomes" class="level3" data-number="16.9.3">
+<h3 data-number="16.9.3" class="anchored" data-anchor-id="adjudication-outcomes"><span class="header-section-number">16.9.3</span> Adjudication Outcomes</h3>
+<p>Possible adjudication outcomes:</p>
+<ul>
+<li><p><strong>Clear decision</strong>: Clear decision with strong consensus</p></li>
+<li><p><strong>Conditional decision</strong>: Decision with conditions or qualifications</p></li>
+<li><p><strong>Split decision</strong>: Decision with minority opinions documented</p></li>
+<li><p><strong>Defer</strong>: Decision deferred pending additional information</p></li>
+<li><p><strong>Escalate</strong>: Issue escalated to higher authority or different experts</p></li>
+</ul>
+</section>
+</section>
+<section id="governance" class="level2" data-number="16.10">
+<h2 data-number="16.10" class="anchored" data-anchor-id="governance"><span class="header-section-number">16.10</span> Governance</h2>
+<p>The review process operates within a defined <strong>governance structure</strong>.</p>
+<p>Different participants may hold different responsibilities within the validation workflow.</p>
+<section id="governance-roles" class="level3" data-number="16.10.1">
+<h3 data-number="16.10.1" class="anchored" data-anchor-id="governance-roles"><span class="header-section-number">16.10.1</span> Governance Roles</h3>
+<section id="reviewers" class="level4" data-number="16.10.1.1">
+<h4 data-number="16.10.1.1" class="anchored" data-anchor-id="reviewers"><span class="header-section-number">16.10.1.1</span> Reviewers</h4>
+<p>Reviewers are responsible for:</p>
+<ul>
+<li><p><strong>Artifact validation</strong>: Validating artifacts according to templates</p></li>
+<li><p><strong>Issue identification</strong>: Identifying issues in artifacts</p></li>
+<li><p><strong>Recommendation provision</strong>: Providing recommendations for improvement</p></li>
+<li><p><strong>Review completion</strong>: Completing reviews in a timely manner</p></li>
+<li><p><strong>Quality maintenance</strong>: Maintaining quality standards</p></li>
+</ul>
+<p>Reviewer qualifications: - Understanding of architectural concepts - Familiarity with dataset schema and ontology - Ability to follow review templates - Attention to detail - Objectivity and fairness</p>
+</section>
+<section id="maintainers" class="level4" data-number="16.10.1.2">
+<h4 data-number="16.10.1.2" class="anchored" data-anchor-id="maintainers"><span class="header-section-number">16.10.1.2</span> Maintainers</h4>
+<p>Maintainers are responsible for:</p>
+<ul>
+<li><p><strong>Gate approval</strong>: Approving artifacts for promotion to higher gates</p></li>
+<li><p><strong>Policy enforcement</strong>: Enforcing review policies and standards</p></li>
+<li><p><strong>Template maintenance</strong>: Maintaining and updating review templates</p></li>
+<li><p><strong>Reviewer training</strong>: Training new reviewers</p></li>
+<li><p><strong>Quality assurance</strong>: Ensuring overall quality of the review process</p></li>
+</ul>
+<p>Maintainer qualifications: - Extensive architectural knowledge - Deep understanding of dataset requirements - Experience with review processes - Leadership and mentorship skills - Commitment to quality</p>
+</section>
+<section id="domain-experts" class="level4" data-number="16.10.1.3">
+<h4 data-number="16.10.1.3" class="anchored" data-anchor-id="domain-experts"><span class="header-section-number">16.10.1.3</span> Domain Experts</h4>
+<p>Domain experts are responsible for:</p>
+<ul>
+<li><p><strong>Expert consultation</strong>: Providing expert opinion on complex cases</p></li>
+<li><p><strong>Adjudication</strong>: Participating in adjudication processes</p></li>
+<li><p><strong>Pattern identification</strong>: Identifying and validating architectural patterns</p></li>
+<li><p><strong>Standard development</strong>: Contributing to the development of standards</p></li>
+<li><p><strong>Training</strong>: Training reviewers and maintainers</p></li>
+</ul>
+<p>Domain expert qualifications: - Deep expertise in specific architectural domains - Recognition as an expert in the field - Experience with complex architectural systems - Ability to communicate complex concepts - Objectivity and fairness</p>
+</section>
+</section>
+<section id="governance-processes" class="level3" data-number="16.10.2">
+<h3 data-number="16.10.2" class="anchored" data-anchor-id="governance-processes"><span class="header-section-number">16.10.2</span> Governance Processes</h3>
+<section id="authorization" class="level4" data-number="16.10.2.1">
+<h4 data-number="16.10.2.1" class="anchored" data-anchor-id="authorization"><span class="header-section-number">16.10.2.1</span> Authorization</h4>
+<p>Control who can perform review actions:</p>
+<ul>
+<li><p><strong>Review authorization</strong>: Who can review artifacts</p></li>
+<li><p><strong>Gate approval authorization</strong>: Who can approve gate promotion</p></li>
+<li><p><strong>Adjudication authorization</strong>: Who can participate in adjudication</p></li>
+<li><p><strong>Policy modification authorization</strong>: Who can modify review policies</p></li>
+</ul>
+</section>
+<section id="accountability" class="level4" data-number="16.10.2.2">
+<h4 data-number="16.10.2.2" class="anchored" data-anchor-id="accountability"><span class="header-section-number">16.10.2.2</span> Accountability</h4>
+<p>Ensure accountability for review decisions:</p>
+<ul>
+<li><p><strong>Reviewer attribution</strong>: All review decisions are attributed to reviewers</p></li>
+<li><p><strong>Review tracking</strong>: All review activities are tracked</p></li>
+<li><p><strong>Decision logging</strong>: All decisions are logged with rationale</p></li>
+<li><p><strong>Performance monitoring</strong>: Reviewer performance is monitored</p></li>
+</ul>
+</section>
+<section id="dispute-resolution" class="level4" data-number="16.10.2.3">
+<h4 data-number="16.10.2.3" class="anchored" data-anchor-id="dispute-resolution"><span class="header-section-number">16.10.2.3</span> Dispute Resolution</h4>
+<p>Provide mechanisms for resolving disputes:</p>
+<ul>
+<li><p><strong>Appeal process</strong>: Process for appealing review decisions</p></li>
+<li><p><strong>Mediation</strong>: Mediation for resolving conflicts</p></li>
+<li><p><strong>Escalation</strong>: Escalation to higher authority when needed</p></li>
+<li><p><strong>Documentation</strong>: All disputes and resolutions are documented</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="audit-trail" class="level2" data-number="16.11">
+<h2 data-number="16.11" class="anchored" data-anchor-id="audit-trail"><span class="header-section-number">16.11</span> Audit Trail</h2>
+<p>Every modification applied to a dataset artifact must be recorded.</p>
+<p>The dataset therefore maintains a complete <strong>audit trail</strong> documenting the sequence of changes made to each artifact.</p>
+<section id="audit-trail-components" class="level3" data-number="16.11.1">
+<h3 data-number="16.11.1" class="anchored" data-anchor-id="audit-trail-components"><span class="header-section-number">16.11.1</span> Audit Trail Components</h3>
+<section id="modification-records" class="level4" data-number="16.11.1.1">
+<h4 data-number="16.11.1.1" class="anchored" data-anchor-id="modification-records"><span class="header-section-number">16.11.1.1</span> Modification Records</h4>
+<p>Each modification is recorded:</p>
+<ul>
+<li><p><strong>Modification ID</strong>: Unique identifier for the modification</p></li>
+<li><p><strong>Artifact ID</strong>: ID of the artifact being modified</p></li>
+<li><p><strong>Modifier ID</strong>: ID of the reviewer or system making the modification</p></li>
+<li><p><strong>Timestamp</strong>: When the modification was made</p></li>
+<li><p><strong>Modification type</strong>: Type of modification (add, update, delete, etc.)</p></li>
+<li><p><strong>Old value</strong>: Value before modification</p></li>
+<li><p><strong>New value</strong>: Value after modification</p></li>
+<li><p><strong>Rationale</strong>: Reason for the modification</p></li>
+<li><p><strong>Confidence</strong>: Confidence in the correctness of the modification</p></li>
+</ul>
+</section>
+<section id="review-records" class="level4" data-number="16.11.1.2">
+<h4 data-number="16.11.1.2" class="anchored" data-anchor-id="review-records"><span class="header-section-number">16.11.1.2</span> Review Records</h4>
+<p>Each review is recorded:</p>
+<ul>
+<li><p><strong>Review ID</strong>: Unique identifier for the review</p></li>
+<li><p><strong>Artifact ID</strong>: ID of the artifact being reviewed</p></li>
+<li><p><strong>Reviewer ID</strong>: ID of the reviewer</p></li>
+<li><p><strong>Timestamp</strong>: When the review was conducted</p></li>
+<li><p><strong>Review type</strong>: Type of review (initial, thorough, adjudication)</p></li>
+<li><p><strong>Review results</strong>: Results of the review</p></li>
+<li><p><strong>Issues identified</strong>: Issues identified during review</p></li>
+<li><p><strong>Recommendations made</strong>: Recommendations made during review</p></li>
+<li><p><strong>Review decision</strong>: Decision reached</p></li>
+</ul>
+</section>
+<section id="approval-records" class="level4" data-number="16.11.1.3">
+<h4 data-number="16.11.1.3" class="anchored" data-anchor-id="approval-records"><span class="header-section-number">16.11.1.3</span> Approval Records</h4>
+<p>Each approval is recorded:</p>
+<ul>
+<li><p><strong>Approval ID</strong>: Unique identifier for the approval</p></li>
+<li><p><strong>Artifact ID</strong>: ID of the artifact being approved</p></li>
+<li><p><strong>Approver ID</strong>: ID of the approver</p></li>
+<li><p><strong>Timestamp</strong>: When the approval was made</p></li>
+<li><p><strong>Gate</strong>: Gate being approved for</p></li>
+<li><p><strong>Approval conditions</strong>: Any conditions on the approval</p></li>
+<li><p><strong>Rationale</strong>: Reason for the approval</p></li>
+</ul>
+</section>
+</section>
+<section id="audit-trail-querying" class="level3" data-number="16.11.2">
+<h3 data-number="16.11.2" class="anchored" data-anchor-id="audit-trail-querying"><span class="header-section-number">16.11.2</span> Audit Trail Querying</h3>
+<p>The audit trail supports various queries:</p>
+<ul>
+<li><p><strong>Artifact history</strong>: History of all modifications to an artifact</p></li>
+<li><p><strong>Reviewer history</strong>: All reviews performed by a specific reviewer</p></li>
+<li><p><strong>Modification history</strong>: All modifications of a specific type</p></li>
+<li><p><strong>Time-based queries</strong>: Modifications or reviews within a time period</p></li>
+<li><p><strong>Pattern queries</strong>: Patterns in modifications or reviews</p></li>
+</ul>
+</section>
+<section id="audit-trail-uses" class="level3" data-number="16.11.3">
+<h3 data-number="16.11.3" class="anchored" data-anchor-id="audit-trail-uses"><span class="header-section-number">16.11.3</span> Audit Trail Uses</h3>
+<p>The audit trail enables:</p>
+<ul>
+<li><p><strong>Transparency</strong>: All changes are transparent and traceable</p></li>
+<li><p><strong>Accountability</strong>: All modifications can be attributed</p></li>
+<li><p><strong>Debugging</strong>: Issues can be debugged by examining history</p></li>
+<li><p><strong>Rollback</strong>: Changes can be rolled back if necessary</p></li>
+<li><p><strong>Analysis</strong>: Analysis of modification patterns</p></li>
+<li><p><strong>Learning</strong>: Learning from modification history</p></li>
+</ul>
+</section>
+</section>
+<section id="quality-metrics" class="level2" data-number="16.12">
+<h2 data-number="16.12" class="anchored" data-anchor-id="quality-metrics"><span class="header-section-number">16.12</span> Quality Metrics</h2>
+<p>The review process tracks various quality metrics to monitor and improve the process.</p>
+<section id="review-metrics" class="level3" data-number="16.12.1">
+<h3 data-number="16.12.1" class="anchored" data-anchor-id="review-metrics"><span class="header-section-number">16.12.1</span> Review Metrics</h3>
+<section id="review-volume" class="level4" data-number="16.12.1.1">
+<h4 data-number="16.12.1.1" class="anchored" data-anchor-id="review-volume"><span class="header-section-number">16.12.1.1</span> Review Volume</h4>
+<ul>
+<li><p><strong>Reviews completed</strong>: Number of reviews completed</p></li>
+<li><p><strong>Reviews pending</strong>: Number of reviews pending</p></li>
+<li><p><strong>Reviews in progress</strong>: Number of reviews currently in progress</p></li>
+<li><p><strong>Review backlog</strong>: Number of artifacts awaiting review</p></li>
+</ul>
+</section>
+<section id="review-performance" class="level4" data-number="16.12.1.2">
+<h4 data-number="16.12.1.2" class="anchored" data-anchor-id="review-performance"><span class="header-section-number">16.12.1.2</span> Review Performance</h4>
+<ul>
+<li><p><strong>Average review time</strong>: Average time to complete a review</p></li>
+<li><p><strong>Review time distribution</strong>: Distribution of review times</p></li>
+<li><p><strong>Review completion rate</strong>: Percentage of reviews completed on time</p></li>
+<li><p><strong>Reviewer productivity</strong>: Reviews completed per reviewer</p></li>
+</ul>
+</section>
+<section id="review-quality" class="level4" data-number="16.12.1.3">
+<h4 data-number="16.12.1.3" class="anchored" data-anchor-id="review-quality"><span class="header-section-number">16.12.1.3</span> Review Quality</h4>
+<ul>
+<li><p><strong>Pass rate</strong>: Percentage of artifacts passing review</p></li>
+<li><p><strong>Fail rate</strong>: Percentage of artifacts failing review</p></li>
+<li><p><strong>Conditional pass rate</strong>: Percentage of artifacts conditionally passing</p></li>
+<li><p><strong>Re-review rate</strong>: Percentage of artifacts requiring re-review</p></li>
+</ul>
+</section>
+<section id="issue-metrics" class="level4" data-number="16.12.1.4">
+<h4 data-number="16.12.1.4" class="anchored" data-anchor-id="issue-metrics"><span class="header-section-number">16.12.1.4</span> Issue Metrics</h4>
+<ul>
+<li><p><strong>Issues identified</strong>: Number of issues identified</p></li>
+<li><p><strong>Issue types</strong>: Distribution of issue types</p></li>
+<li><p><strong>Issue severity</strong>: Distribution of issue severities</p></li>
+<li><p><strong>Issue resolution time</strong>: Average time to resolve issues</p></li>
+</ul>
+</section>
+</section>
+<section id="artifact-metrics" class="level3" data-number="16.12.2">
+<h3 data-number="16.12.2" class="anchored" data-anchor-id="artifact-metrics"><span class="header-section-number">16.12.2</span> Artifact Metrics</h3>
+<section id="quality-distribution" class="level4" data-number="16.12.2.1">
+<h4 data-number="16.12.2.1" class="anchored" data-anchor-id="quality-distribution"><span class="header-section-number">16.12.2.1</span> Quality Distribution</h4>
+<ul>
+<li><p><strong>Quality tier distribution</strong>: Distribution across quality tiers</p></li>
+<li><p><strong>Quality score distribution</strong>: Distribution of quality scores</p></li>
+<li><p><strong>Quality trend</strong>: How quality changes over time</p></li>
+<li><p><strong>Quality by type</strong>: Quality metrics by artifact type</p></li>
+</ul>
+</section>
+<section id="completeness-metrics" class="level4" data-number="16.12.2.2">
+<h4 data-number="16.12.2.2" class="anchored" data-anchor-id="completeness-metrics"><span class="header-section-number">16.12.2.2</span> Completeness Metrics</h4>
+<ul>
+<li><p><strong>Field completeness</strong>: Percentage of required fields populated</p></li>
+<li><p><strong>Evidence completeness</strong>: Percentage of assertions with evidence</p></li>
+<li><p><strong>Documentation completeness</strong>: Percentage of artifacts with documentation</p></li>
+<li><p><strong>Completeness trend</strong>: How completeness changes over time</p></li>
+</ul>
+</section>
+<section id="accuracy-metrics" class="level4" data-number="16.12.2.3">
+<h4 data-number="16.12.2.3" class="anchored" data-anchor-id="accuracy-metrics"><span class="header-section-number">16.12.2.3</span> Accuracy Metrics</h4>
+<ul>
+<li><p><strong>Correction rate</strong>: Percentage of artifacts requiring correction</p></li>
+<li><p><strong>Error rate</strong>: Number of errors per artifact</p></li>
+<li><p><strong>Error type distribution</strong>: Distribution of error types</p></li>
+<li><p><strong>Accuracy trend</strong>: How accuracy changes over time</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="workflow-optimization" class="level2" data-number="16.13">
+<h2 data-number="16.13" class="anchored" data-anchor-id="workflow-optimization"><span class="header-section-number">16.13</span> Workflow Optimization</h2>
+<p>The review workflow should be continuously optimized to improve efficiency and quality.</p>
+<section id="automation-opportunities" class="level3" data-number="16.13.1">
+<h3 data-number="16.13.1" class="anchored" data-anchor-id="automation-opportunities"><span class="header-section-number">16.13.1</span> Automation Opportunities</h3>
+<p>Automate where possible:</p>
+<ul>
+<li><p><strong>Automated quality checks</strong>: Automated validation of objective criteria</p></li>
+<li><p><strong>Automated issue detection</strong>: Automated detection of common issues</p></li>
+<li><p><strong>Automated triage</strong>: Automated prioritization of reviews</p></li>
+<li><p><strong>Automated routing</strong>: Automated routing of artifacts to appropriate reviewers</p></li>
+<li><p><strong>Automated reminders</strong>: Automated reminders for pending reviews</p></li>
+</ul>
+</section>
+<section id="review-prioritization" class="level3" data-number="16.13.2">
+<h3 data-number="16.13.2" class="anchored" data-anchor-id="review-prioritization"><span class="header-section-number">16.13.2</span> Review Prioritization</h3>
+<p>Prioritize reviews based on:</p>
+<ul>
+<li><p><strong>Impact</strong>: Impact of the artifact on the dataset</p></li>
+<li><p><strong>Urgency</strong>: How quickly the review is needed</p></li>
+<li><p><strong>Reviewer expertise</strong>: Match artifacts to appropriate reviewers</p></li>
+<li><p><strong>Quality expectations</strong>: Expected quality level for the artifact</p></li>
+<li><p><strong>Resource availability</strong>: Availability of reviewers</p></li>
+</ul>
+</section>
+<section id="process-improvement" class="level3" data-number="16.13.3">
+<h3 data-number="16.13.3" class="anchored" data-anchor-id="process-improvement"><span class="header-section-number">16.13.3</span> Process Improvement</h3>
+<p>Continuously improve the process:</p>
+<ul>
+<li><p><strong>Feedback collection</strong>: Collect feedback from reviewers and users</p></li>
+<li><p><strong>Issue analysis</strong>: Analyze issues to identify patterns</p></li>
+<li><p><strong>Process optimization</strong>: Optimize processes based on analysis</p></li>
+<li><p><strong>Tool improvement</strong>: Improve tools based on user needs</p></li>
+<li><p><strong>Training</strong>: Train reviewers based on common issues</p></li>
+</ul>
+</section>
+</section>
+<section id="review-challenges" class="level2" data-number="16.14">
+<h2 data-number="16.14" class="anchored" data-anchor-id="review-challenges"><span class="header-section-number">16.14</span> Review Challenges</h2>
+<p>The review process faces several challenges:</p>
+<section id="scalability" class="level3" data-number="16.14.1">
+<h3 data-number="16.14.1" class="anchored" data-anchor-id="scalability"><span class="header-section-number">16.14.1</span> Scalability</h3>
+<p><strong>Challenge:</strong> Large datasets may have thousands of artifacts requiring review.</p>
+<p><strong>Solutions:</strong> - Automated pre-filtering to identify high-priority artifacts - Tiered review process with different review levels - Crowd-sourced review with expert validation - Incremental review as artifacts are added</p>
+</section>
+<section id="consistency" class="level3" data-number="16.14.2">
+<h3 data-number="16.14.2" class="anchored" data-anchor-id="consistency"><span class="header-section-number">16.14.2</span> Consistency</h3>
+<p><strong>Challenge:</strong> Ensuring consistent reviews across different reviewers.</p>
+<p><strong>Solutions:</strong> - Standardized review templates - Reviewer training and calibration - Inter-rater reliability measurement - Review spot-checking and feedback</p>
+</section>
+<section id="expertise-requirements" class="level3" data-number="16.14.3">
+<h3 data-number="16.14.3" class="anchored" data-anchor-id="expertise-requirements"><span class="header-section-number">16.14.3</span> Expertise Requirements</h3>
+<p><strong>Challenge:</strong> Some artifacts require deep domain expertise.</p>
+<p><strong>Solutions:</strong> - Expert network with specialized expertise - Adjudication process for complex cases - Community review and validation - Knowledge capture from experts</p>
+</section>
+<section id="subjectivity" class="level3" data-number="16.14.4">
+<h3 data-number="16.14.4" class="anchored" data-anchor-id="subjectivity"><span class="header-section-number">16.14.4</span> Subjectivity</h3>
+<p><strong>Challenge:</strong> Some review aspects are inherently subjective.</p>
+<p><strong>Solutions:</strong> - Clear guidelines for subjective judgments - Multiple reviewers for critical artifacts - Documented rationale for subjective decisions - Appeals process for disputed decisions</p>
+</section>
+</section>
+<section id="summary" class="level2" data-number="16.15">
+<h2 data-number="16.15" class="anchored" data-anchor-id="summary"><span class="header-section-number">16.15</span> Summary</h2>
+<p>The human review and validation workflow provides the final verification layer in the dataset construction process.</p>
+<p>The workflow consists of:</p>
+<ul>
+<li><p><strong>Review gates</strong>: Progressive levels of validation (Draft, Usable, Reference)</p></li>
+<li><p><strong>Review templates</strong>: Standardized guides for consistent reviews</p></li>
+<li><p><strong>Adjudication process</strong>: Resolution of disagreements and ambiguities</p></li>
+<li><p><strong>Governance structure</strong>: Clear roles and responsibilities (Reviewers, Maintainers, Domain Experts)</p></li>
+<li><p><strong>Audit trail</strong>: Complete documentation of all modifications and reviews</p></li>
+<li><p><strong>Quality metrics</strong>: Tracking of process and artifact quality</p></li>
+</ul>
+<p>By combining automated extraction with structured human oversight, the dataset maintains both <strong>scalability and reliability</strong>, ensuring that architectural knowledge captured in the corpus remains trustworthy and well-documented.</p>
+<p>The human review process is not merely a quality control step but an essential component of dataset construction that:</p>
+<ul>
+<li>Validates automated processes</li>
+<li>Resolves ambiguities that automation cannot handle</li>
+<li>Captures expert knowledge and judgment</li>
+<li>Provides feedback for improving automated processes</li>
+<li>Ensures the dataset remains a reliable resource for architectural analysis and research</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter9.html" class="pagination-link" aria-label="Normalization &amp; Canonicalization Pipeline">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter11.html" class="pagination-link" aria-label="Taxonomy Labels (Types &amp; Domains)">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

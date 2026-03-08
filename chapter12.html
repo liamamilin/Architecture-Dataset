@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; Quality &amp; Readiness Labels – Architecture_Dataset</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter13.html" rel="next">
+<link href="./chapter11.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter9.html">Part III: Infrastructure</a></li><li class="breadcrumb-item"><a href="./chapter12.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Dataset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture_Dataset</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Data Is the Bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title"><strong>Reader Contract</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title"><strong>Notation</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DatasetasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dataset as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Schemas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pattern Entry Schema (Catalog View)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Evaluation Artifact Schema</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linkage Objects: Connecting the Corpus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Infrastructure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Governance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: Usage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Splits, Benchmarks, and Gold Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI: Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Dataset Object Schemas v0.1 (YAML/JSON)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Storage Layout Standard (Repository / Dataset Directory)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Index Fields &amp; Query Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Label Taxonomy v0.1 (Types / Tags / Levels)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — Benchmark Task Definitions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Drift Monitoring Checklist</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Sample Dataset Release (Mini Corpus: 50 Blueprints + 30 Patterns)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-role-of-quality-labels" id="toc-the-role-of-quality-labels" class="nav-link active" data-scroll-target="#the-role-of-quality-labels"><span class="header-section-number">18.1</span> The Role of Quality Labels</a>
+  <ul class="collapse">
+  <li><a href="#why-quality-labels-matter" id="toc-why-quality-labels-matter" class="nav-link" data-scroll-target="#why-quality-labels-matter"><span class="header-section-number">18.1.1</span> Why Quality Labels Matter</a></li>
+  <li><a href="#quality-dimensions" id="toc-quality-dimensions" class="nav-link" data-scroll-target="#quality-dimensions"><span class="header-section-number">18.1.2</span> Quality Dimensions</a></li>
+  </ul></li>
+  <li><a href="#extraction-maturity-level-eml" id="toc-extraction-maturity-level-eml" class="nav-link" data-scroll-target="#extraction-maturity-level-eml"><span class="header-section-number">18.2</span> Extraction Maturity Level (EML)</a>
+  <ul class="collapse">
+  <li><a href="#eml-definition" id="toc-eml-definition" class="nav-link" data-scroll-target="#eml-definition"><span class="header-section-number">18.2.1</span> EML Definition</a></li>
+  <li><a href="#eml-scale" id="toc-eml-scale" class="nav-link" data-scroll-target="#eml-scale"><span class="header-section-number">18.2.2</span> EML Scale</a></li>
+  <li><a href="#eml-determination" id="toc-eml-determination" class="nav-link" data-scroll-target="#eml-determination"><span class="header-section-number">18.2.3</span> EML Determination</a></li>
+  </ul></li>
+  <li><a href="#composition-readiness-level-crl" id="toc-composition-readiness-level-crl" class="nav-link" data-scroll-target="#composition-readiness-level-crl"><span class="header-section-number">18.3</span> Composition Readiness Level (CRL)</a>
+  <ul class="collapse">
+  <li><a href="#crl-definition" id="toc-crl-definition" class="nav-link" data-scroll-target="#crl-definition"><span class="header-section-number">18.3.1</span> CRL Definition</a></li>
+  <li><a href="#crl-scale" id="toc-crl-scale" class="nav-link" data-scroll-target="#crl-scale"><span class="header-section-number">18.3.2</span> CRL Scale</a></li>
+  <li><a href="#crl-criteria" id="toc-crl-criteria" class="nav-link" data-scroll-target="#crl-criteria"><span class="header-section-number">18.3.3</span> CRL Criteria</a></li>
+  </ul></li>
+  <li><a href="#architecture-quality-level-aql" id="toc-architecture-quality-level-aql" class="nav-link" data-scroll-target="#architecture-quality-level-aql"><span class="header-section-number">18.4</span> Architecture Quality Level (AQL)</a>
+  <ul class="collapse">
+  <li><a href="#aql-definition" id="toc-aql-definition" class="nav-link" data-scroll-target="#aql-definition"><span class="header-section-number">18.4.1</span> AQL Definition</a></li>
+  <li><a href="#aql-scale" id="toc-aql-scale" class="nav-link" data-scroll-target="#aql-scale"><span class="header-section-number">18.4.2</span> AQL Scale</a></li>
+  <li><a href="#aql-metrics" id="toc-aql-metrics" class="nav-link" data-scroll-target="#aql-metrics"><span class="header-section-number">18.4.3</span> AQL Metrics</a></li>
+  <li><a href="#aql-calculation" id="toc-aql-calculation" class="nav-link" data-scroll-target="#aql-calculation"><span class="header-section-number">18.4.4</span> AQL Calculation</a></li>
+  </ul></li>
+  <li><a href="#resilience-readiness-level-rrl" id="toc-resilience-readiness-level-rrl" class="nav-link" data-scroll-target="#resilience-readiness-level-rrl"><span class="header-section-number">18.5</span> Resilience Readiness Level (RRL)</a>
+  <ul class="collapse">
+  <li><a href="#rrl-definition" id="toc-rrl-definition" class="nav-link" data-scroll-target="#rrl-definition"><span class="header-section-number">18.5.1</span> RRL Definition</a></li>
+  <li><a href="#rrl-scale" id="toc-rrl-scale" class="nav-link" data-scroll-target="#rrl-scale"><span class="header-section-number">18.5.2</span> RRL Scale</a></li>
+  <li><a href="#rrl-indicators" id="toc-rrl-indicators" class="nav-link" data-scroll-target="#rrl-indicators"><span class="header-section-number">18.5.3</span> RRL Indicators</a></li>
+  <li><a href="#rrl-assessment" id="toc-rrl-assessment" class="nav-link" data-scroll-target="#rrl-assessment"><span class="header-section-number">18.5.4</span> RRL Assessment</a></li>
+  </ul></li>
+  <li><a href="#label-relationships" id="toc-label-relationships" class="nav-link" data-scroll-target="#label-relationships"><span class="header-section-number">18.6</span> Label Relationships</a>
+  <ul class="collapse">
+  <li><a href="#label-correlations" id="toc-label-correlations" class="nav-link" data-scroll-target="#label-correlations"><span class="header-section-number">18.6.1</span> Label Correlations</a></li>
+  <li><a href="#label-combination-examples" id="toc-label-combination-examples" class="nav-link" data-scroll-target="#label-combination-examples"><span class="header-section-number">18.6.2</span> Label Combination Examples</a></li>
+  </ul></li>
+  <li><a href="#label-propagation" id="toc-label-propagation" class="nav-link" data-scroll-target="#label-propagation"><span class="header-section-number">18.7</span> Label Propagation</a>
+  <ul class="collapse">
+  <li><a href="#propagation-rules" id="toc-propagation-rules" class="nav-link" data-scroll-target="#propagation-rules"><span class="header-section-number">18.7.1</span> Propagation Rules</a></li>
+  <li><a href="#label-invalidation" id="toc-label-invalidation" class="nav-link" data-scroll-target="#label-invalidation"><span class="header-section-number">18.7.2</span> Label Invalidation</a></li>
+  </ul></li>
+  <li><a href="#label-quality-assurance" id="toc-label-quality-assurance" class="nav-link" data-scroll-target="#label-quality-assurance"><span class="header-section-number">18.8</span> Label Quality Assurance</a>
+  <ul class="collapse">
+  <li><a href="#validation-checks" id="toc-validation-checks" class="nav-link" data-scroll-target="#validation-checks"><span class="header-section-number">18.8.1</span> Validation Checks</a></li>
+  <li><a href="#label-calibration" id="toc-label-calibration" class="nav-link" data-scroll-target="#label-calibration"><span class="header-section-number">18.8.2</span> Label Calibration</a></li>
+  </ul></li>
+  <li><a href="#label-use-cases" id="toc-label-use-cases" class="nav-link" data-scroll-target="#label-use-cases"><span class="header-section-number">18.9</span> Label Use Cases</a>
+  <ul class="collapse">
+  <li><a href="#artifact-selection" id="toc-artifact-selection" class="nav-link" data-scroll-target="#artifact-selection"><span class="header-section-number">18.9.1</span> Artifact Selection</a></li>
+  <li><a href="#quality-tracking" id="toc-quality-tracking" class="nav-link" data-scroll-target="#quality-tracking"><span class="header-section-number">18.9.2</span> Quality Tracking</a></li>
+  <li><a href="#resource-allocation" id="toc-resource-allocation" class="nav-link" data-scroll-target="#resource-allocation"><span class="header-section-number">18.9.3</span> Resource Allocation</a></li>
+  <li><a href="#benchmarking" id="toc-benchmarking" class="nav-link" data-scroll-target="#benchmarking"><span class="header-section-number">18.9.4</span> Benchmarking</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">18.10</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter9.html">Part III: Infrastructure</a></li><li class="breadcrumb-item"><a href="./chapter12.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In addition to taxonomy labels, the dataset includes a set of <strong>quality and readiness indicators</strong>.<br>
+These labels describe the reliability, completeness, and operational maturity of architectural artifacts.</p>
+<p>Where taxonomy labels classify <em>what a system is</em>, quality and readiness labels indicate <em>how trustworthy or usable the architectural representation is</em>.</p>
+<p>The labels defined in this section are derived from evaluation frameworks introduced in earlier volumes of the series.<br>
+They provide a consistent method for assessing dataset artifacts across multiple stages of the architecture lifecycle.</p>
+<section id="the-role-of-quality-labels" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="the-role-of-quality-labels"><span class="header-section-number">18.1</span> The Role of Quality Labels</h2>
+<p>Quality labels serve several critical purposes:</p>
+<section id="why-quality-labels-matter" class="level3" data-number="18.1.1">
+<h3 data-number="18.1.1" class="anchored" data-anchor-id="why-quality-labels-matter"><span class="header-section-number">18.1.1</span> Why Quality Labels Matter</h3>
+<p>Quality labels enable:</p>
+<ul>
+<li><p><strong>Trust assessment</strong>: Quickly assess the reliability of artifacts</p></li>
+<li><p><strong>Suitability evaluation</strong>: Determine suitability for specific tasks</p></li>
+<li><p><strong>Quality tracking</strong>: Track quality improvements over time</p></li>
+<li><p><strong>Resource allocation</strong>: Prioritize high-quality artifacts for high-stakes uses</p></li>
+<li><p><strong>Quality improvement</strong>: Identify areas needing improvement</p></li>
+<li><p><strong>Benchmarking</strong>: Create standardized quality benchmarks</p></li>
+</ul>
+<p>Without quality labels, it would be difficult to determine which artifacts are reliable enough for different use cases.</p>
+</section>
+<section id="quality-dimensions" class="level3" data-number="18.1.2">
+<h3 data-number="18.1.2" class="anchored" data-anchor-id="quality-dimensions"><span class="header-section-number">18.1.2</span> Quality Dimensions</h3>
+<p>Quality labels assess multiple dimensions:</p>
+<ul>
+<li><p><strong>Extraction quality</strong>: How completely and accurately the architecture was extracted</p></li>
+<li><p><strong>Composition readiness</strong>: How suitable the architecture is for composition</p></li>
+<li><p><strong>Architectural quality</strong>: The inherent quality of the architecture</p></li>
+<li><p><strong>Resilience readiness</strong>: How prepared the system is for operational resilience</p></li>
+</ul>
+<p>Each dimension provides different insights into artifact quality.</p>
+</section>
+</section>
+<section id="extraction-maturity-level-eml" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="extraction-maturity-level-eml"><span class="header-section-number">18.2</span> Extraction Maturity Level (EML)</h2>
+<p>The <strong>Extraction Maturity Level (EML)</strong> measures the maturity of the extraction process that produced a blueprint instance.</p>
+<p>Extraction maturity reflects how completely and reliably the system architecture has been reconstructed from repository signals.</p>
+<section id="eml-definition" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="eml-definition"><span class="header-section-number">18.2.1</span> EML Definition</h3>
+<p>EML is defined in <strong>Volume 5 — Spec Extraction</strong> and provides a standardized indicator of extraction quality.</p>
+</section>
+<section id="eml-scale" class="level3" data-number="18.2.2">
+<h3 data-number="18.2.2" class="anchored" data-anchor-id="eml-scale"><span class="header-section-number">18.2.2</span> EML Scale</h3>
+<section id="level-0-unextracted" class="level4" data-number="18.2.2.1">
+<h4 data-number="18.2.2.1" class="anchored" data-anchor-id="level-0-unextracted"><span class="header-section-number">18.2.2.1</span> Level 0: Unextracted</h4>
+<p>No extraction has been performed.</p>
+<p><strong>Characteristics:</strong> - No architectural information has been extracted - Only raw repository signals are available - No blueprint exists</p>
+<p><strong>Use Cases:</strong> - Initial repository discovery - Testing extraction tools - Reference for extraction development</p>
+<p><strong>Not Suitable For:</strong> - Any architectural analysis</p>
+</section>
+<section id="level-1-preliminary-extraction" class="level4" data-number="18.2.2.2">
+<h4 data-number="18.2.2.2" class="anchored" data-anchor-id="level-1-preliminary-extraction"><span class="header-section-number">18.2.2.2</span> Level 1: Preliminary Extraction</h4>
+<p>Initial, incomplete extraction.</p>
+<p><strong>Characteristics:</strong> - Basic structural information extracted - Some kernel slots populated - Limited evidence references - May contain errors or omissions</p>
+<p><strong>Use Cases:</strong> - Initial exploration - Testing and development - Training extraction systems</p>
+<p><strong>Not Suitable For:</strong> - Reliable architectural analysis - Decision-making</p>
+</section>
+<section id="level-2-basic-extraction" class="level4" data-number="18.2.2.3">
+<h4 data-number="18.2.2.3" class="anchored" data-anchor-id="level-2-basic-extraction"><span class="header-section-number">18.2.2.3</span> Level 2: Basic Extraction</h4>
+<p>Fundamental extraction with moderate completeness.</p>
+<p><strong>Characteristics:</strong> - Most kernel slots populated - Reasonable evidence coverage - Some ambiguity or uncertainty - Minor errors possible</p>
+<p><strong>Use Cases:</strong> - Exploratory analysis - Research and development - Preliminary assessments</p>
+<p><strong>Suitable For:</strong> - Low-stakes analysis - Development environments - Research experiments</p>
+</section>
+<section id="level-3-advanced-extraction" class="level4" data-number="18.2.2.4">
+<h4 data-number="18.2.2.4" class="anchored" data-anchor-id="level-3-advanced-extraction"><span class="header-section-number">18.2.2.4</span> Level 3: Advanced Extraction</h4>
+<p>High-quality extraction with strong confidence.</p>
+<p><strong>Characteristics:</strong> - All kernel slots populated - Strong evidence coverage - High confidence in most fields - Minimal errors or omissions</p>
+<p><strong>Use Cases:</strong> - Production analysis - Benchmarking - Architecture evaluation</p>
+<p><strong>Suitable For:</strong> - Most architectural analysis tasks - High-confidence applications - Decision support</p>
+</section>
+<section id="level-4-expert-extraction" class="level4" data-number="18.2.2.5">
+<h4 data-number="18.2.2.5" class="anchored" data-anchor-id="level-4-expert-extraction"><span class="header-section-number">18.2.2.5</span> Level 4: Expert Extraction</h4>
+<p>Expert-level extraction with human validation.</p>
+<p><strong>Characteristics:</strong> - Complete and accurate extraction - Comprehensive evidence - Very high confidence - Validated by domain experts</p>
+<p><strong>Use Cases:</strong> - Reference architectures - High-stakes applications - Training and education</p>
+<p><strong>Suitable For:</strong> - Critical decision-making - Reference examples - Training data for machine learning</p>
+</section>
+</section>
+<section id="eml-determination" class="level3" data-number="18.2.3">
+<h3 data-number="18.2.3" class="anchored" data-anchor-id="eml-determination"><span class="header-section-number">18.2.3</span> EML Determination</h3>
+<p><strong>Factors Considered:</strong></p>
+<ol type="1">
+<li><p><strong>Kernel completeness</strong>: Percentage of kernel slots populated</p></li>
+<li><p><strong>Evidence coverage</strong>: Percentage of assertions with evidence</p></li>
+<li><p><strong>Confidence scores</strong>: Average confidence across all fields</p></li>
+<li><p><strong>Error rate</strong>: Number of errors or inconsistencies</p></li>
+<li><p><strong>Validation status</strong>: Whether validation checks passed</p></li>
+</ol>
+<p><strong>Assessment Process:</strong></p>
+<ol type="1">
+<li><p><strong>Assess completeness</strong>: Evaluate kernel slot population</p></li>
+<li><p><strong>Assess evidence</strong>: Evaluate evidence coverage and quality</p></li>
+<li><p><strong>Assess confidence</strong>: Evaluate confidence scores</p></li>
+<li><p><strong>Check for errors</strong>: Identify any errors or inconsistencies</p></li>
+<li><p><strong>Determine level</strong>: Determine appropriate EML level</p></li>
+</ol>
+<p><strong>EML Promotion:</strong></p>
+<p>Artifacts may be promoted to higher EML levels through:</p>
+<ul>
+<li><p><strong>Additional extraction</strong>: Performing additional extraction work</p></li>
+<li><p><strong>Evidence collection</strong>: Collecting additional evidence</p></li>
+<li><p><strong>Human review</strong>: Human validation and correction</p></li>
+<li><p><strong>Quality improvement</strong>: Improving extraction quality</p></li>
+</ul>
+</section>
+</section>
+<section id="composition-readiness-level-crl" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="composition-readiness-level-crl"><span class="header-section-number">18.3</span> Composition Readiness Level (CRL)</h2>
+<p>The <strong>Composition Readiness Level (CRL)</strong> measures whether a blueprint instance is suitable for use in system composition tasks.</p>
+<p>Composition readiness reflects the clarity and completeness of architectural interfaces, component boundaries, and dependency structures.</p>
+<section id="crl-definition" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="crl-definition"><span class="header-section-number">18.3.1</span> CRL Definition</h3>
+<p>CRL is defined in <strong>Volume 4 — System Composition</strong> and indicates whether the blueprint can be safely reused as a building block in larger architectures.</p>
+</section>
+<section id="crl-scale" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="crl-scale"><span class="header-section-number">18.3.2</span> CRL Scale</h3>
+<section id="level-0-not-composable" class="level4" data-number="18.3.2.1">
+<h4 data-number="18.3.2.1" class="anchored" data-anchor-id="level-0-not-composable"><span class="header-section-number">18.3.2.1</span> Level 0: Not Composable</h4>
+<p>Not suitable for composition.</p>
+<p><strong>Characteristics:</strong> - Unclear or missing interfaces - Undefined component boundaries - Ambiguous dependencies - No composition documentation</p>
+<p><strong>Use Cases:</strong> - Reference only - Not suitable for composition</p>
+<p><strong>Not Suitable For:</strong> - Any composition tasks</p>
+</section>
+<section id="level-1-basic-composition" class="level4" data-number="18.3.2.2">
+<h4 data-number="18.3.2.2" class="anchored" data-anchor-id="level-1-basic-composition"><span class="header-section-number">18.3.2.2</span> Level 1: Basic Composition</h4>
+<p>Limited composition capability.</p>
+<p><strong>Characteristics:</strong> - Some interfaces defined - Basic component boundaries - Partial dependency information - Minimal composition documentation</p>
+<p><strong>Use Cases:</strong> - Simple composition scenarios - Experimental composition</p>
+<p><strong>Suitable For:</strong> - Low-risk composition - Prototyping</p>
+</section>
+<section id="level-2-moderate-composition" class="level4" data-number="18.3.2.3">
+<h4 data-number="18.3.2.3" class="anchored" data-anchor-id="level-2-moderate-composition"><span class="header-section-number">18.3.2.3</span> Level 2: Moderate Composition</h4>
+<p>Good composition capability with some limitations.</p>
+<p><strong>Characteristics:</strong> - Most interfaces defined - Clear component boundaries - Well-documented dependencies - Composition documentation available</p>
+<p><strong>Use Cases:</strong> - Standard composition scenarios - Building moderate-complexity systems</p>
+<p><strong>Suitable For:</strong> - Most composition tasks - System integration</p>
+</section>
+<section id="level-3-high-composition" class="level4" data-number="18.3.2.4">
+<h4 data-number="18.3.2.4" class="anchored" data-anchor-id="level-3-high-composition"><span class="header-section-number">18.3.2.4</span> Level 3: High Composition</h4>
+<p>Excellent composition capability.</p>
+<p><strong>Characteristics:</strong> - All interfaces clearly defined - Very clear component boundaries - Comprehensive dependency information - Detailed composition documentation</p>
+<p><strong>Use Cases:</strong> - Complex composition scenarios - Building large systems - Multi-system integration</p>
+<p><strong>Suitable For:</strong> - High-stakes composition - Critical system integration</p>
+</section>
+<section id="level-4-expert-composition" class="level4" data-number="18.3.2.5">
+<h4 data-number="18.3.2.5" class="anchored" data-anchor-id="level-4-expert-composition"><span class="header-section-number">18.3.2.5</span> Level 4: Expert Composition</h4>
+<p>Expert-level composition capability.</p>
+<p><strong>Characteristics:</strong> - Perfectly defined interfaces - Explicit composition contracts - Version compatibility information - Automated composition support</p>
+<p><strong>Use Cases:</strong> - Automated composition - Large-scale system integration - Composition frameworks</p>
+<p><strong>Suitable For:</strong> - Automated composition systems - Enterprise integration - Platform development</p>
+</section>
+</section>
+<section id="crl-criteria" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="crl-criteria"><span class="header-section-number">18.3.3</span> CRL Criteria</h3>
+<p><strong>Key Criteria:</strong></p>
+<ol type="1">
+<li><p><strong>Interface clarity</strong>: How clear and complete interfaces are defined</p></li>
+<li><p><strong>Component boundaries</strong>: How clearly component boundaries are defined</p></li>
+<li><p><strong>Dependency specification</strong>: How well dependencies are specified</p></li>
+<li><p><strong>Composition documentation</strong>: Quality of composition documentation</p></li>
+<li><p><strong>Version compatibility</strong>: Whether version compatibility is specified</p></li>
+</ol>
+<p><strong>Assessment Process:</strong></p>
+<ol type="1">
+<li><p><strong>Evaluate interfaces</strong>: Assess interface definitions</p></li>
+<li><p><strong>Evaluate boundaries</strong>: Assess component boundary clarity</p></li>
+<li><p><strong>Evaluate dependencies</strong>: Assess dependency specifications</p></li>
+<li><p><strong>Evaluate documentation</strong>: Assess composition documentation</p></li>
+<li><p><strong>Determine level</strong>: Determine appropriate CRL level</p></li>
+</ol>
+</section>
+</section>
+<section id="architecture-quality-level-aql" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="architecture-quality-level-aql"><span class="header-section-number">18.4</span> Architecture Quality Level (AQL)</h2>
+<p>The <strong>Architecture Quality Level (AQL)</strong> represents the overall architectural quality of a blueprint instance.</p>
+<p>AQL values are derived from the evaluation metrics and scoring models defined in <strong>Volume 6 — Architecture Evaluation</strong>.</p>
+<section id="aql-definition" class="level3" data-number="18.4.1">
+<h3 data-number="18.4.1" class="anchored" data-anchor-id="aql-definition"><span class="header-section-number">18.4.1</span> AQL Definition</h3>
+<p>AQL provides a comprehensive assessment of architectural quality based on multiple dimensions.</p>
+</section>
+<section id="aql-scale" class="level3" data-number="18.4.2">
+<h3 data-number="18.4.2" class="anchored" data-anchor-id="aql-scale"><span class="header-section-number">18.4.2</span> AQL Scale</h3>
+<section id="level-0-undefined" class="level4" data-number="18.4.2.1">
+<h4 data-number="18.4.2.1" class="anchored" data-anchor-id="level-0-undefined"><span class="header-section-number">18.4.2.1</span> Level 0: Undefined</h4>
+<p>Architecture is undefined or incomplete.</p>
+<p><strong>Characteristics:</strong> - No clear architectural structure - Missing or incomplete components - Undefined interfaces - No documentation</p>
+<p><strong>Use Cases:</strong> - Not suitable for use</p>
+<p><strong>Not Suitable For:</strong> - Any use requiring architectural quality</p>
+</section>
+<section id="level-1-basic-quality" class="level4" data-number="18.4.2.2">
+<h4 data-number="18.4.2.2" class="anchored" data-anchor-id="level-1-basic-quality"><span class="header-section-number">18.4.2.2</span> Level 1: Basic Quality</h4>
+<p>Minimal architectural quality with significant issues.</p>
+<p><strong>Characteristics:</strong> - Basic architectural structure present - Significant quality issues - Poor modularity - Unclear interfaces</p>
+<p><strong>Use Cases:</strong> - Reference only - Educational examples of what to avoid</p>
+<p><strong>Not Suitable For:</strong> - Production use - Decision-making</p>
+</section>
+<section id="level-2-functional-quality" class="level4" data-number="18.4.2.3">
+<h4 data-number="18.4.2.3" class="anchored" data-anchor-id="level-2-functional-quality"><span class="header-section-number">18.4.2.3</span> Level 2: Functional Quality</h4>
+<p>Functional architecture with some quality concerns.</p>
+<p><strong>Characteristics:</strong> - Functional architecture - Some quality issues - Moderate modularity - Adequate interfaces</p>
+<p><strong>Use Cases:</strong> - Internal tools - Non-critical systems - Development environments</p>
+<p><strong>Suitable For:</strong> - Low-stakes applications - Development and testing</p>
+</section>
+<section id="level-3-good-quality" class="level4" data-number="18.4.2.4">
+<h4 data-number="18.4.2.4" class="anchored" data-anchor-id="level-3-good-quality"><span class="header-section-number">18.4.2.4</span> Level 3: Good Quality</h4>
+<p>Good architecture meeting most quality criteria.</p>
+<p><strong>Characteristics:</strong> - Well-structured architecture - Good modularity - Clear interfaces - Good documentation</p>
+<p><strong>Use Cases:</strong> - Production systems - Business applications - Standard software</p>
+<p><strong>Suitable For:</strong> - Most applications - Production use - Business operations</p>
+</section>
+<section id="level-4-excellent-quality" class="level4" data-number="18.4.2.5">
+<h4 data-number="18.4.2.5" class="anchored" data-anchor-id="level-4-excellent-quality"><span class="header-section-number">18.4.2.5</span> Level 4: Excellent Quality</h4>
+<p>Excellent architecture exemplifying best practices.</p>
+<p><strong>Characteristics:</strong> - Exceptional architectural structure - Excellent modularity - Very clear interfaces - Comprehensive documentation</p>
+<p><strong>Use Cases:</strong> - Reference architectures - High-stakes systems - Critical infrastructure</p>
+<p><strong>Suitable For:</strong> - Critical applications - Reference examples - High-reliability systems</p>
+</section>
+</section>
+<section id="aql-metrics" class="level3" data-number="18.4.3">
+<h3 data-number="18.4.3" class="anchored" data-anchor-id="aql-metrics"><span class="header-section-number">18.4.3</span> AQL Metrics</h3>
+<p>AQL is derived from multiple quality metrics:</p>
+<section id="modularity-metrics" class="level4" data-number="18.4.3.1">
+<h4 data-number="18.4.3.1" class="anchored" data-anchor-id="modularity-metrics"><span class="header-section-number">18.4.3.1</span> Modularity Metrics</h4>
+<ul>
+<li><p><strong>Module cohesion</strong>: How closely related elements are within modules</p></li>
+<li><p><strong>Module coupling</strong>: How tightly modules depend on each other</p></li>
+<li><p><strong>Separation of concerns</strong>: How well different concerns are separated</p></li>
+</ul>
+</section>
+<section id="interface-quality-metrics" class="level4" data-number="18.4.3.2">
+<h4 data-number="18.4.3.2" class="anchored" data-anchor-id="interface-quality-metrics"><span class="header-section-number">18.4.3.2</span> Interface Quality Metrics</h4>
+<ul>
+<li><p><strong>Interface clarity</strong>: How clear interfaces are defined</p></li>
+<li><p><strong>Interface consistency</strong>: Consistency of interface patterns</p></li>
+<li><p><strong>Interface completeness</strong>: Completeness of interface specifications</p></li>
+</ul>
+</section>
+<section id="dependency-metrics" class="level4" data-number="18.4.3.3">
+<h4 data-number="18.4.3.3" class="anchored" data-anchor-id="dependency-metrics"><span class="header-section-number">18.4.3.3</span> Dependency Metrics</h4>
+<ul>
+<li><p><strong>Dependency cycles</strong>: Presence of circular dependencies</p></li>
+<li><p><strong>Dependency depth</strong>: Length of dependency chains</p></li>
+<li><p><strong>Dependency direction</strong>: Appropriate dependency directions</p></li>
+</ul>
+</section>
+<section id="workflow-metrics" class="level4" data-number="18.4.3.4">
+<h4 data-number="18.4.3.4" class="anchored" data-anchor-id="workflow-metrics"><span class="header-section-number">18.4.3.4</span> Workflow Metrics</h4>
+<ul>
+<li><p><strong>Workflow completeness</strong>: Completeness of workflow definitions</p></li>
+<li><p><strong>Workflow efficiency</strong>: Efficiency of workflow processes</p></li>
+<li><p><strong>Error handling</strong>: Quality of error handling</p></li>
+</ul>
+</section>
+<section id="resilience-metrics" class="level4" data-number="18.4.3.5">
+<h4 data-number="18.4.3.5" class="anchored" data-anchor-id="resilience-metrics"><span class="header-section-number">18.4.3.5</span> Resilience Metrics</h4>
+<ul>
+<li><p><strong>Fault tolerance</strong>: Ability to tolerate faults</p></li>
+<li><p><strong>Recovery mechanisms</strong>: Presence of recovery mechanisms</p></li>
+<li><p><strong>Observability</strong>: Observability of system behavior</p></li>
+</ul>
+</section>
+</section>
+<section id="aql-calculation" class="level3" data-number="18.4.4">
+<h3 data-number="18.4.4" class="anchored" data-anchor-id="aql-calculation"><span class="header-section-number">18.4.4</span> AQL Calculation</h3>
+<p>AQL is calculated as:</p>
+<ol type="1">
+<li><p><strong>Collect metrics</strong>: Collect all relevant quality metrics</p></li>
+<li><p><strong>Normalize metrics</strong>: Normalize metrics to common scale</p></li>
+<li><p><strong>Apply weights</strong>: Apply weights based on importance</p></li>
+<li><p><strong>Aggregate scores</strong>: Aggregate scores into overall quality score</p></li>
+<li><p><strong>Map to level</strong>: Map aggregated score to AQL level</p></li>
+</ol>
+<p><strong>Example Calculation:</strong></p>
+<pre><code>Modularity Score: 0.85
+Interface Quality Score: 0.90
+Dependency Score: 0.80
+Workflow Score: 0.75
+Resilience Score: 0.70
+
+Weighted Average:
+(0.85 * 0.25) + (0.90 * 0.25) + (0.80 * 0.20) + (0.75 * 0.15) + (0.70 * 0.15)
+= 0.2125 + 0.225 + 0.16 + 0.1125 + 0.105
+= 0.815
+
+AQL Level 3 (Good Quality)</code></pre>
+</section>
+</section>
+<section id="resilience-readiness-level-rrl" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="resilience-readiness-level-rrl"><span class="header-section-number">18.5</span> Resilience Readiness Level (RRL)</h2>
+<p>The <strong>Resilience Readiness Level (RRL)</strong> measures the system’s preparedness for operational resilience.</p>
+<p>Resilience readiness reflects architectural mechanisms that support fault tolerance, recovery, and operational robustness.</p>
+<section id="rrl-definition" class="level3" data-number="18.5.1">
+<h3 data-number="18.5.1" class="anchored" data-anchor-id="rrl-definition"><span class="header-section-number">18.5.1</span> RRL Definition</h3>
+<p>RRL classifications are defined in <strong>Volume 6 — Architecture Evaluation</strong> and provide an indicator of the system’s operational robustness.</p>
+</section>
+<section id="rrl-scale" class="level3" data-number="18.5.2">
+<h3 data-number="18.5.2" class="anchored" data-anchor-id="rrl-scale"><span class="header-section-number">18.5.2</span> RRL Scale</h3>
+<section id="level-0-no-resilience" class="level4" data-number="18.5.2.1">
+<h4 data-number="18.5.2.1" class="anchored" data-anchor-id="level-0-no-resilience"><span class="header-section-number">18.5.2.1</span> Level 0: No Resilience</h4>
+<p>No resilience mechanisms.</p>
+<p><strong>Characteristics:</strong> - No fault tolerance - No recovery mechanisms - No monitoring - Single point of failure likely</p>
+<p><strong>Use Cases:</strong> - Non-critical prototypes - Experimental systems</p>
+<p><strong>Not Suitable For:</strong> - Production use - Critical systems</p>
+</section>
+<section id="level-1-basic-resilience" class="level4" data-number="18.5.2.2">
+<h4 data-number="18.5.2.2" class="anchored" data-anchor-id="level-1-basic-resilience"><span class="header-section-number">18.5.2.2</span> Level 1: Basic Resilience</h4>
+<p>Minimal resilience mechanisms.</p>
+<p><strong>Characteristics:</strong> - Basic error handling - Simple recovery - Minimal monitoring - Some redundancy possible</p>
+<p><strong>Use Cases:</strong> - Non-critical applications - Development environments</p>
+<p><strong>Suitable For:</strong> - Low-stakes applications - Development and testing</p>
+</section>
+<section id="level-2-moderate-resilience" class="level4" data-number="18.5.2.3">
+<h4 data-number="18.5.2.3" class="anchored" data-anchor-id="level-2-moderate-resilience"><span class="header-section-number">18.5.2.3</span> Level 2: Moderate Resilience</h4>
+<p>Good resilience with some limitations.</p>
+<p><strong>Characteristics:</strong> - Good error handling - Automated recovery - Basic monitoring - Some redundancy</p>
+<p><strong>Use Cases:</strong> - Standard applications - Business systems</p>
+<p><strong>Suitable For:</strong> - Most applications - Production use</p>
+</section>
+<section id="level-3-high-resilience" class="level4" data-number="18.5.2.4">
+<h4 data-number="18.5.2.4" class="anchored" data-anchor-id="level-3-high-resilience"><span class="header-section-number">18.5.2.4</span> Level 3: High Resilience</h4>
+<p>Strong resilience mechanisms.</p>
+<p><strong>Characteristics:</strong> - Comprehensive error handling - Advanced recovery - Full observability - Significant redundancy</p>
+<p><strong>Use Cases:</strong> - Critical applications - High-availability systems</p>
+<p><strong>Suitable For:</strong> - Critical systems - High-reliability applications</p>
+</section>
+<section id="level-4-expert-resilience" class="level4" data-number="18.5.2.5">
+<h4 data-number="18.5.2.5" class="anchored" data-anchor-id="level-4-expert-resilience"><span class="header-section-number">18.5.2.5</span> Level 4: Expert Resilience</h4>
+<p>Expert-level resilience.</p>
+<p><strong>Characteristics:</strong> - Sophisticated error handling - Self-healing capabilities - Comprehensive observability - Complete redundancy</p>
+<p><strong>Use Cases:</strong> - Mission-critical systems - Distributed systems - High-availability infrastructure</p>
+<p><strong>Suitable For:</strong> - Mission-critical applications - Distributed systems - High-availability platforms</p>
+</section>
+</section>
+<section id="rrl-indicators" class="level3" data-number="18.5.3">
+<h3 data-number="18.5.3" class="anchored" data-anchor-id="rrl-indicators"><span class="header-section-number">18.5.3</span> RRL Indicators</h3>
+<p>RRL is assessed based on resilience indicators:</p>
+<section id="fault-tolerance-indicators" class="level4" data-number="18.5.3.1">
+<h4 data-number="18.5.3.1" class="anchored" data-anchor-id="fault-tolerance-indicators"><span class="header-section-number">18.5.3.1</span> Fault Tolerance Indicators</h4>
+<ul>
+<li><p><strong>Error handling</strong>: Quality of error handling mechanisms</p></li>
+<li><p><strong>Fallback mechanisms</strong>: Presence of fallback mechanisms</p></li>
+<li><p><strong>Degradation strategies</strong>: Strategies for graceful degradation</p></li>
+</ul>
+</section>
+<section id="recovery-indicators" class="level4" data-number="18.5.3.2">
+<h4 data-number="18.5.3.2" class="anchored" data-anchor-id="recovery-indicators"><span class="header-section-number">18.5.3.2</span> Recovery Indicators</h4>
+<ul>
+<li><p><strong>Recovery mechanisms</strong>: Presence of automated recovery</p></li>
+<li><p><strong>Recovery time</strong>: Time to recover from failures</p></li>
+<li><p><strong>Recovery completeness</strong>: Completeness of recovery processes</p></li>
+</ul>
+</section>
+<section id="observability-indicators" class="level4" data-number="18.5.3.3">
+<h4 data-number="18.5.3.3" class="anchored" data-anchor-id="observability-indicators"><span class="header-section-number">18.5.3.3</span> Observability Indicators</h4>
+<ul>
+<li><p><strong>Monitoring</strong>: Quality and completeness of monitoring</p></li>
+<li><p><strong>Logging</strong>: Quality and completeness of logging</p></li>
+<li><p><strong>Tracing</strong>: Presence of distributed tracing</p></li>
+</ul>
+</section>
+<section id="redundancy-indicators" class="level4" data-number="18.5.3.4">
+<h4 data-number="18.5.3.4" class="anchored" data-anchor-id="redundancy-indicators"><span class="header-section-number">18.5.3.4</span> Redundancy Indicators</h4>
+<ul>
+<li><p><strong>Component redundancy</strong>: Redundancy of critical components</p></li>
+<li><p><strong>Data redundancy</strong>: Redundancy of critical data</p></li>
+<li><p><strong>Service redundancy</strong>: Redundancy of critical services</p></li>
+</ul>
+</section>
+</section>
+<section id="rrl-assessment" class="level3" data-number="18.5.4">
+<h3 data-number="18.5.4" class="anchored" data-anchor-id="rrl-assessment"><span class="header-section-number">18.5.4</span> RRL Assessment</h3>
+<p><strong>Assessment Process:</strong></p>
+<ol type="1">
+<li><p><strong>Evaluate fault tolerance</strong>: Assess fault tolerance mechanisms</p></li>
+<li><p><strong>Evaluate recovery</strong>: Assess recovery capabilities</p></li>
+<li><p><strong>Evaluate observability</strong>: Assess observability features</p></li>
+<li><p><strong>Evaluate redundancy</strong>: Assess redundancy mechanisms</p></li>
+<li><p><strong>Determine level</strong>: Determine appropriate RRL level</p></li>
+</ol>
+</section>
+</section>
+<section id="label-relationships" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="label-relationships"><span class="header-section-number">18.6</span> Label Relationships</h2>
+<p>Quality labels are interrelated and should be considered together.</p>
+<section id="label-correlations" class="level3" data-number="18.6.1">
+<h3 data-number="18.6.1" class="anchored" data-anchor-id="label-correlations"><span class="header-section-number">18.6.1</span> Label Correlations</h3>
+<section id="eml-vs.-crl" class="level4" data-number="18.6.1.1">
+<h4 data-number="18.6.1.1" class="anchored" data-anchor-id="eml-vs.-crl"><span class="header-section-number">18.6.1.1</span> EML vs.&nbsp;CRL</h4>
+<p><strong>Positive Correlation:</strong></p>
+<ul>
+<li><p>Higher EML generally leads to higher CRL</p></li>
+<li><p>Better extraction reveals clearer interfaces and boundaries</p></li>
+<li><p>More complete information supports composition</p></li>
+</ul>
+<p><strong>Exceptions:</strong></p>
+<ul>
+<li><p>Well-extracted architecture may still be poorly designed for composition</p></li>
+<li><p>Architectural design limitations may affect CRL regardless of EML</p></li>
+</ul>
+</section>
+<section id="eml-vs.-aql" class="level4" data-number="18.6.1.2">
+<h4 data-number="18.6.1.2" class="anchored" data-anchor-id="eml-vs.-aql"><span class="header-section-number">18.6.1.2</span> EML vs.&nbsp;AQL</h4>
+<p><strong>Positive Correlation:</strong></p>
+<ul>
+<li><p>Higher EML enables more accurate AQL assessment</p></li>
+<li><p>Complete extraction reveals architectural quality</p></li>
+</ul>
+<p><strong>Independence:</strong></p>
+<ul>
+<li><p>EML measures extraction quality, AQL measures architectural quality</p></li>
+<li><p>Well-extracted architecture may still have poor quality</p></li>
+<li><p>Poorly extracted architecture may still be high quality (but unobservable)</p></li>
+</ul>
+</section>
+<section id="crl-vs.-aql" class="level4" data-number="18.6.1.3">
+<h4 data-number="18.6.1.3" class="anchored" data-anchor-id="crl-vs.-aql"><span class="header-section-number">18.6.1.3</span> CRL vs.&nbsp;AQL</h4>
+<p><strong>Positive Correlation:</strong></p>
+<ul>
+<li><p>Higher architectural quality often leads to better composition readiness</p></li>
+<li><p>Well-designed architectures are easier to compose</p></li>
+</ul>
+<p><strong>Independence:</strong></p>
+<ul>
+<li><p>An architecture may be well-designed but not designed for composition</p></li>
+<li><p>An architecture may be composition-ready but have other quality issues</p></li>
+</ul>
+</section>
+<section id="aql-vs.-rrl" class="level4" data-number="18.6.1.4">
+<h4 data-number="18.6.1.4" class="anchored" data-anchor-id="aql-vs.-rrl"><span class="header-section-number">18.6.1.4</span> AQL vs.&nbsp;RRL</h4>
+<p><strong>Positive Correlation:</strong></p>
+<ul>
+<li><p>Higher architectural quality often includes resilience mechanisms</p></li>
+<li><p>Well-designed architectures consider resilience</p></li>
+</ul>
+<p><strong>Independence:</strong></p>
+<ul>
+<li><p>An architecture may be well-designed in other dimensions but lack resilience</p></li>
+<li><p>An architecture may have strong resilience but other quality issues</p></li>
+</ul>
+</section>
+</section>
+<section id="label-combination-examples" class="level3" data-number="18.6.2">
+<h3 data-number="18.6.2" class="anchored" data-anchor-id="label-combination-examples"><span class="header-section-number">18.6.2</span> Label Combination Examples</h3>
+<p><strong>Example 1: High-Quality Blueprint</strong></p>
+<ul>
+<li>EML: 4 (Expert Extraction)</li>
+<li>CRL: 4 (Expert Composition)</li>
+<li>AQL: 4 (Excellent Quality)</li>
+<li>RRL: 3 (High Resilience)</li>
+</ul>
+<p><strong>Interpretation:</strong> - Very high quality across all dimensions - Suitable for all use cases - Can be used as reference architecture</p>
+<p><strong>Example 2: Good but Not Composable</strong></p>
+<ul>
+<li>EML: 3 (Advanced Extraction)</li>
+<li>CRL: 1 (Basic Composition)</li>
+<li>AQL: 3 (Good Quality)</li>
+<li>RRL: 2 (Moderate Resilience)</li>
+</ul>
+<p><strong>Interpretation:</strong> - Good architecture quality and extraction - Not designed for composition - Suitable for analysis but not composition</p>
+<p><strong>Example 3: High Quality but Low Resilience</strong></p>
+<ul>
+<li>EML: 3 (Advanced Extraction)</li>
+<li>CRL: 3 (High Composition)</li>
+<li>AQL: 4 (Excellent Quality)</li>
+<li>RRL: 1 (Basic Resilience)</li>
+</ul>
+<p><strong>Interpretation:</strong> - Excellent architecture and composition readiness - Lacks resilience mechanisms - Suitable for non-critical applications</p>
+</section>
+</section>
+<section id="label-propagation" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="label-propagation"><span class="header-section-number">18.7</span> Label Propagation</h2>
+<p>When blueprint instances are derived from other artifacts through extraction updates, composition operations, or dataset merges, associated labels may need to be updated.</p>
+<p>The dataset therefore defines rules for <strong>label propagation</strong>.</p>
+<section id="propagation-rules" class="level3" data-number="18.7.1">
+<h3 data-number="18.7.1" class="anchored" data-anchor-id="propagation-rules"><span class="header-section-number">18.7.1</span> Propagation Rules</h3>
+<section id="derived-blueprints" class="level4" data-number="18.7.1.1">
+<h4 data-number="18.7.1.1" class="anchored" data-anchor-id="derived-blueprints"><span class="header-section-number">18.7.1.1</span> Derived Blueprints</h4>
+<p>When a blueprint is derived from another:</p>
+<ul>
+<li><p><strong>EML</strong>: Inherit or recalculate based on extraction method</p></li>
+<li><p><strong>CRL</strong>: Recalculate based on new structure</p></li>
+<li><p><strong>AQL</strong>: Recalculate based on new quality metrics</p></li>
+<li><p><strong>RRL</strong>: Recalculate based on new resilience mechanisms</p></li>
+</ul>
+<p><strong>Rationale:</strong> - Derived artifacts may have different quality characteristics - Extraction method may differ from source</p>
+</section>
+<section id="composed-blueprints" class="level4" data-number="18.7.1.2">
+<h4 data-number="18.7.1.2" class="anchored" data-anchor-id="composed-blueprints"><span class="header-section-number">18.7.1.2</span> Composed Blueprints</h4>
+<p>When blueprints are composed:</p>
+<ul>
+<li><p><strong>EML</strong>: Inherit minimum of source EMLs</p></li>
+<li><p><strong>CRL</strong>: Recalculate based on composition quality</p></li>
+<li><p><strong>AQL</strong>: Recalculate based on composed architecture</p></li>
+<li><p><strong>RRL</strong>: Recalculate based on composed resilience</p></li>
+</ul>
+<p><strong>Rationale:</strong> - Composition may introduce new quality issues - Composition quality depends on integration quality</p>
+</section>
+<section id="updated-blueprints" class="level4" data-number="18.7.1.3">
+<h4 data-number="18.7.1.3" class="anchored" data-anchor-id="updated-blueprints"><span class="header-section-number">18.7.1.3</span> Updated Blueprints</h4>
+<p>When a blueprint is updated:</p>
+<ul>
+<li><p><strong>EML</strong>: Recalculate based on new extraction</p></li>
+<li><p><strong>CRL</strong>: Recalculate if interfaces changed</p></li>
+<li><p><strong>AQL</strong>: Recalculate based on new metrics</p></li>
+<li><p><strong>RRL</strong>: Recalculate if resilience mechanisms changed</p></li>
+</ul>
+<p><strong>Rationale:</strong> - Updates may improve or degrade quality - Need reassessment after significant changes</p>
+</section>
+<section id="dataset-merges" class="level4" data-number="18.7.1.4">
+<h4 data-number="18.7.1.4" class="anchored" data-anchor-id="dataset-merges"><span class="header-section-number">18.7.1.4</span> Dataset Merges</h4>
+<p>When datasets are merged:</p>
+<ul>
+<li><p><strong>EML</strong>: Maintain original EML values</p></li>
+<li><p><strong>CRL</strong>: Maintain original CRL values</p></li>
+<li><p><strong>AQL</strong>: Maintain original AQL values</p></li>
+<li><p><strong>RRL</strong>: Maintain original RRL values</p></li>
+</ul>
+<p><strong>Rationale:</strong> - Preserve original quality assessments - Standardization may be applied post-merge</p>
+</section>
+</section>
+<section id="label-invalidation" class="level3" data-number="18.7.2">
+<h3 data-number="18.7.2" class="anchored" data-anchor-id="label-invalidation"><span class="header-section-number">18.7.2</span> Label Invalidation</h3>
+<p>Labels may be invalidated if:</p>
+<ul>
+<li><p><strong>Significant changes</strong>: Blueprint structure significantly changes</p></li>
+<li><p><strong>Schema updates</strong>: Dataset schema changes affect label calculations</p></li>
+<li><p><strong>Method updates</strong>: Evaluation methods are updated</p></li>
+<li><p><strong>Evidence changes</strong>: New evidence invalidates previous assessments</p></li>
+</ul>
+<p><strong>Invalidation Process:</strong></p>
+<ol type="1">
+<li><p><strong>Identify trigger</strong>: Identify what triggered invalidation</p></li>
+<li><p><strong>Assess impact</strong>: Assess which labels are affected</p></li>
+<li><p><strong>Invalidate labels</strong>: Mark affected labels as invalid</p></li>
+<li><p><strong>Recalculate labels</strong>: Recalculate affected labels</p></li>
+<li><p><strong>Document changes</strong>: Document label changes</p></li>
+</ol>
+</section>
+</section>
+<section id="label-quality-assurance" class="level2" data-number="18.8">
+<h2 data-number="18.8" class="anchored" data-anchor-id="label-quality-assurance"><span class="header-section-number">18.8</span> Label Quality Assurance</h2>
+<p>Ensure labels are accurate and consistent.</p>
+<section id="validation-checks" class="level3" data-number="18.8.1">
+<h3 data-number="18.8.1" class="anchored" data-anchor-id="validation-checks"><span class="header-section-number">18.8.1</span> Validation Checks</h3>
+<section id="automated-validation" class="level4" data-number="18.8.1.1">
+<h4 data-number="18.8.1.1" class="anchored" data-anchor-id="automated-validation"><span class="header-section-number">18.8.1.1</span> Automated Validation</h4>
+<ul>
+<li><p><strong>Range validation</strong>: Ensure labels are within valid ranges</p></li>
+<li><p><strong>Consistency validation</strong>: Ensure labels are internally consistent</p></li>
+<li><p><strong>Cross-reference validation</strong>: Ensure labels match artifact content</p></li>
+<li><p><strong>Trend validation</strong>: Ensure label changes are reasonable</p></li>
+</ul>
+</section>
+<section id="manual-review" class="level4" data-number="18.8.1.2">
+<h4 data-number="18.8.1.2" class="anchored" data-anchor-id="manual-review"><span class="header-section-number">18.8.1.2</span> Manual Review</h4>
+<ul>
+<li><p><strong>Sample review</strong>: Periodically review sample of labels</p></li>
+<li><p><strong>Outlier review</strong>: Review labels that are statistical outliers</p></li>
+<li><p><strong>High-stakes review</strong>: Review labels for high-stakes artifacts</p></li>
+<li><p><strong>Expert review</strong>: Have experts review critical labels</p></li>
+</ul>
+</section>
+</section>
+<section id="label-calibration" class="level3" data-number="18.8.2">
+<h3 data-number="18.8.2" class="anchored" data-anchor-id="label-calibration"><span class="header-section-number">18.8.2</span> Label Calibration</h3>
+<p>Ensure labels are calibrated consistently:</p>
+<ul>
+<li><p><strong>Inter-rater reliability</strong>: Measure consistency across reviewers</p></li>
+<li><p><strong>Benchmark calibration</strong>: Calibrate against benchmark sets</p></li>
+<li><p><strong>Expert calibration</strong>: Calibrate against expert assessments</p></li>
+<li><p><strong>Temporal consistency</strong>: Ensure consistency over time</p></li>
+</ul>
+</section>
+</section>
+<section id="label-use-cases" class="level2" data-number="18.9">
+<h2 data-number="18.9" class="anchored" data-anchor-id="label-use-cases"><span class="header-section-number">18.9</span> Label Use Cases</h2>
+<p>Quality labels support various use cases:</p>
+<section id="artifact-selection" class="level3" data-number="18.9.1">
+<h3 data-number="18.9.1" class="anchored" data-anchor-id="artifact-selection"><span class="header-section-number">18.9.1</span> Artifact Selection</h3>
+<p>Select artifacts based on quality requirements:</p>
+<ul>
+<li><p><strong>Research</strong>: Select high-quality artifacts for research</p></li>
+<li><p><strong>Development</strong>: Select appropriate quality for development</p></li>
+<li><p><strong>Production</strong>: Select high-quality artifacts for production</p></li>
+<li><p><strong>Training</strong>: Select appropriate quality for training data</p></li>
+</ul>
+</section>
+<section id="quality-tracking" class="level3" data-number="18.9.2">
+<h3 data-number="18.9.2" class="anchored" data-anchor-id="quality-tracking"><span class="header-section-number">18.9.2</span> Quality Tracking</h3>
+<p>Track quality over time:</p>
+<ul>
+<li><p><strong>Improvement tracking</strong>: Track quality improvements</p></li>
+<li><p><strong>Regression detection</strong>: Detect quality regressions</p></li>
+<li><p><strong>Trend analysis</strong>: Analyze quality trends</p></li>
+<li><p><strong>Comparison</strong>: Compare quality across artifacts</p></li>
+</ul>
+</section>
+<section id="resource-allocation" class="level3" data-number="18.9.3">
+<h3 data-number="18.9.3" class="anchored" data-anchor-id="resource-allocation"><span class="header-section-number">18.9.3</span> Resource Allocation</h3>
+<p>Allocate resources based on quality:</p>
+<ul>
+<li><p><strong>Priority</strong>: Prioritize high-quality artifacts</p></li>
+<li><p><strong>Effort</strong>: Allocate more effort to lower-quality artifacts</p></li>
+<li><p><strong>Review</strong>: Focus review on borderline cases</p></li>
+<li><p><strong>Investment</strong>: Invest in improving quality</p></li>
+</ul>
+</section>
+<section id="benchmarking" class="level3" data-number="18.9.4">
+<h3 data-number="18.9.4" class="anchored" data-anchor-id="benchmarking"><span class="header-section-number">18.9.4</span> Benchmarking</h3>
+<p>Create quality-based benchmarks:</p>
+<ul>
+<li><p><strong>Quality tiers</strong>: Create benchmarks by quality tier</p></li>
+<li><p><strong>Progressive difficulty</strong>: Create progressively difficult benchmarks</p></li>
+<li><p><strong>Quality-based evaluation</strong>: Evaluate systems by quality tier</p></li>
+<li><p><strong>Improvement measurement</strong>: Measure improvement across quality tiers</p></li>
+</ul>
+</section>
+</section>
+<section id="summary" class="level2" data-number="18.10">
+<h2 data-number="18.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">18.10</span> Summary</h2>
+<p>Quality and readiness labels provide an operational view of architectural artifacts within the dataset.</p>
+<p>The labels include:</p>
+<ul>
+<li><p><strong>EML (Extraction Maturity Level)</strong>: Measures extraction quality and completeness</p></li>
+<li><p><strong>CRL (Composition Readiness Level)</strong>: Measures suitability for composition</p></li>
+<li><p><strong>AQL (Architecture Quality Level)</strong>: Measures overall architectural quality</p></li>
+<li><p><strong>RRL (Resilience Readiness Level)</strong>: Measures operational resilience readiness</p></li>
+</ul>
+<p>These labels enable:</p>
+<ul>
+<li><p><strong>Trust assessment</strong>: Quickly assess artifact reliability</p></li>
+<li><p><strong>Suitability evaluation</strong>: Determine suitability for specific tasks</p></li>
+<li><p><strong>Quality tracking</strong>: Track quality improvements over time</p></li>
+<li><p><strong>Resource allocation</strong>: Prioritize high-quality artifacts</p></li>
+<li><p><strong>Benchmarking</strong>: Create quality-based benchmarks</p></li>
+</ul>
+<p>By capturing extraction maturity, composition readiness, architectural quality, and resilience preparedness, quality labels enable systematic assessment of dataset artifacts and support informed selection for analysis, benchmarking, and system composition tasks.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter11.html" class="pagination-link" aria-label="Taxonomy Labels (Types &amp; Domains)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter13.html" class="pagination-link" aria-label="Pattern Presence Labels">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

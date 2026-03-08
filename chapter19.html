@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>25&nbsp; Dataset Versioning &amp; Lineage – Architecture_Dataset</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter20.html" rel="next">
+<link href="./chapter18.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter17.html">Part V: Usage</a></li><li class="breadcrumb-item"><a href="./chapter19.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Dataset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture_Dataset</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Data Is the Bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title"><strong>Reader Contract</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title"><strong>Notation</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DatasetasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dataset as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Schemas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pattern Entry Schema (Catalog View)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Evaluation Artifact Schema</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linkage Objects: Connecting the Corpus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Infrastructure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Governance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: Usage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Splits, Benchmarks, and Gold Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI: Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Dataset Object Schemas v0.1 (YAML/JSON)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Storage Layout Standard (Repository / Dataset Directory)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Index Fields &amp; Query Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Label Taxonomy v0.1 (Types / Tags / Levels)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — Benchmark Task Definitions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Drift Monitoring Checklist</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Sample Dataset Release (Mini Corpus: 50 Blueprints + 30 Patterns)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-need-for-versioning" id="toc-the-need-for-versioning" class="nav-link active" data-scroll-target="#the-need-for-versioning"><span class="header-section-number">25.1</span> The Need for Versioning</a>
+  <ul class="collapse">
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">25.1.1</span> Reproducibility</a></li>
+  <li><a href="#traceability" id="toc-traceability" class="nav-link" data-scroll-target="#traceability"><span class="header-section-number">25.1.2</span> Traceability</a></li>
+  <li><a href="#collaboration" id="toc-collaboration" class="nav-link" data-scroll-target="#collaboration"><span class="header-section-number">25.1.3</span> Collaboration</a></li>
+  <li><a href="#stability" id="toc-stability" class="nav-link" data-scroll-target="#stability"><span class="header-section-number">25.1.4</span> Stability</a></li>
+  </ul></li>
+  <li><a href="#dataset-versioning" id="toc-dataset-versioning" class="nav-link" data-scroll-target="#dataset-versioning"><span class="header-section-number">25.2</span> Dataset Versioning</a>
+  <ul class="collapse">
+  <li><a href="#semantic-versioning" id="toc-semantic-versioning" class="nav-link" data-scroll-target="#semantic-versioning"><span class="header-section-number">25.2.1</span> Semantic Versioning</a></li>
+  <li><a href="#version-examples" id="toc-version-examples" class="nav-link" data-scroll-target="#version-examples"><span class="header-section-number">25.2.2</span> Version Examples</a></li>
+  <li><a href="#version-lifecycle" id="toc-version-lifecycle" class="nav-link" data-scroll-target="#version-lifecycle"><span class="header-section-number">25.2.3</span> Version Lifecycle</a></li>
+  </ul></li>
+  <li><a href="#provenance-graph" id="toc-provenance-graph" class="nav-link" data-scroll-target="#provenance-graph"><span class="header-section-number">25.3</span> Provenance Graph</a>
+  <ul class="collapse">
+  <li><a href="#provenance-components" id="toc-provenance-components" class="nav-link" data-scroll-target="#provenance-components"><span class="header-section-number">25.3.1</span> Provenance Components</a></li>
+  <li><a href="#provenance-graph-structure" id="toc-provenance-graph-structure" class="nav-link" data-scroll-target="#provenance-graph-structure"><span class="header-section-number">25.3.2</span> Provenance Graph Structure</a></li>
+  <li><a href="#provenance-queries" id="toc-provenance-queries" class="nav-link" data-scroll-target="#provenance-queries"><span class="header-section-number">25.3.3</span> Provenance Queries</a></li>
+  </ul></li>
+  <li><a href="#reproducible-builds" id="toc-reproducible-builds" class="nav-link" data-scroll-target="#reproducible-builds"><span class="header-section-number">25.4</span> Reproducible Builds</a>
+  <ul class="collapse">
+  <li><a href="#reproducibility-requirements" id="toc-reproducibility-requirements" class="nav-link" data-scroll-target="#reproducibility-requirements"><span class="header-section-number">25.4.1</span> Reproducibility Requirements</a></li>
+  <li><a href="#reproducibility-verification" id="toc-reproducibility-verification" class="nav-link" data-scroll-target="#reproducibility-verification"><span class="header-section-number">25.4.2</span> Reproducibility Verification</a></li>
+  <li><a href="#reproducibility-report" id="toc-reproducibility-report" class="nav-link" data-scroll-target="#reproducibility-report"><span class="header-section-number">25.4.3</span> Reproducibility Report</a></li>
+  </ul></li>
+  <li><a href="#deprecation" id="toc-deprecation" class="nav-link" data-scroll-target="#deprecation"><span class="header-section-number">25.5</span> Deprecation</a>
+  <ul class="collapse">
+  <li><a href="#deprecation-criteria" id="toc-deprecation-criteria" class="nav-link" data-scroll-target="#deprecation-criteria"><span class="header-section-number">25.5.1</span> Deprecation Criteria</a></li>
+  <li><a href="#deprecation-process" id="toc-deprecation-process" class="nav-link" data-scroll-target="#deprecation-process"><span class="header-section-number">25.5.2</span> Deprecation Process</a></li>
+  <li><a href="#deprecation-timeline" id="toc-deprecation-timeline" class="nav-link" data-scroll-target="#deprecation-timeline"><span class="header-section-number">25.5.3</span> Deprecation Timeline</a></li>
+  </ul></li>
+  <li><a href="#long-term-maintenance" id="toc-long-term-maintenance" class="nav-link" data-scroll-target="#long-term-maintenance"><span class="header-section-number">25.6</span> Long-Term Maintenance</a>
+  <ul class="collapse">
+  <li><a href="#maintenance-activities" id="toc-maintenance-activities" class="nav-link" data-scroll-target="#maintenance-activities"><span class="header-section-number">25.6.1</span> Maintenance Activities</a></li>
+  <li><a href="#maintenance-governance" id="toc-maintenance-governance" class="nav-link" data-scroll-target="#maintenance-governance"><span class="header-section-number">25.6.2</span> Maintenance Governance</a></li>
+  <li><a href="#sustainability-considerations" id="toc-sustainability-considerations" class="nav-link" data-scroll-target="#sustainability-considerations"><span class="header-section-number">25.6.3</span> Sustainability Considerations</a></li>
+  </ul></li>
+  <li><a href="#version-management-api" id="toc-version-management-api" class="nav-link" data-scroll-target="#version-management-api"><span class="header-section-number">25.7</span> Version Management API</a>
+  <ul class="collapse">
+  <li><a href="#version-information" id="toc-version-information" class="nav-link" data-scroll-target="#version-information"><span class="header-section-number">25.7.1</span> Version Information</a></li>
+  <li><a href="#version-history" id="toc-version-history" class="nav-link" data-scroll-target="#version-history"><span class="header-section-number">25.7.2</span> Version History</a></li>
+  <li><a href="#version-comparison" id="toc-version-comparison" class="nav-link" data-scroll-target="#version-comparison"><span class="header-section-number">25.7.3</span> Version Comparison</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">25.8</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter17.html">Part V: Usage</a></li><li class="breadcrumb-item"><a href="./chapter19.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Because the architecture dataset evolves over time, mechanisms are required to track changes, preserve reproducibility, and maintain historical traceability.</p>
+<p>Dataset versioning and lineage management provide the structural framework needed to support these requirements.<br>
+Together, they ensure that every dataset release can be identified, reconstructed, and interpreted in relation to earlier versions.</p>
+<section id="the-need-for-versioning" class="level2" data-number="25.1">
+<h2 data-number="25.1" class="anchored" data-anchor-id="the-need-for-versioning"><span class="header-section-number">25.1</span> The Need for Versioning</h2>
+<p>Dataset versioning is essential for:</p>
+<section id="reproducibility" class="level3" data-number="25.1.1">
+<h3 data-number="25.1.1" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">25.1.1</span> Reproducibility</h3>
+<ul>
+<li><p><strong>Exact reconstruction</strong>: Ability to reconstruct exact dataset versions</p></li>
+<li><p><strong>Experimental validation</strong>: Validate experiments against specific versions</p></li>
+<li><p><strong>Result verification</strong>: Verify results with original data</p></li>
+<li><p><strong>Scientific rigor</strong>: Maintain scientific standards</p></li>
+</ul>
+</section>
+<section id="traceability" class="level3" data-number="25.1.2">
+<h3 data-number="25.1.2" class="anchored" data-anchor-id="traceability"><span class="header-section-number">25.1.2</span> Traceability</h3>
+<ul>
+<li><p><strong>Change tracking</strong>: Track all changes over time</p></li>
+<li><p><strong>Impact analysis</strong>: Understand impact of changes</p></li>
+<li><p><strong>Auditability</strong>: Audit dataset evolution</p></li>
+<li><p><strong>Transparency</strong>: Transparent evolution process</p></li>
+</ul>
+</section>
+<section id="collaboration" class="level3" data-number="25.1.3">
+<h3 data-number="25.1.3" class="anchored" data-anchor-id="collaboration"><span class="header-section-number">25.1.3</span> Collaboration</h3>
+<ul>
+<li><p><strong>Multiple contributors</strong>: Support multiple contributors</p></li>
+<li><p><strong>Concurrent work</strong>: Enable concurrent work on different versions</p></li>
+<li><p><strong>Integration</strong>: Integrate changes from multiple sources</p></li>
+<li><p><strong>Coordination</strong>: Coordinate work across teams</p></li>
+</ul>
+</section>
+<section id="stability" class="level3" data-number="25.1.4">
+<h3 data-number="25.1.4" class="anchored" data-anchor-id="stability"><span class="header-section-number">25.1.4</span> Stability</h3>
+<ul>
+<li><p><strong>Reference stability</strong>: Stable references for publications</p></li>
+<li><p><strong>Benchmark stability</strong>: Stable benchmarks for evaluation</p></li>
+<li><p><strong>API stability</strong>: Stable APIs for consumers</p></li>
+<li><p><strong>Predictability</strong>: Predictable evolution</p></li>
+</ul>
+</section>
+</section>
+<section id="dataset-versioning" class="level2" data-number="25.2">
+<h2 data-number="25.2" class="anchored" data-anchor-id="dataset-versioning"><span class="header-section-number">25.2</span> Dataset Versioning</h2>
+<p>The dataset follows a <strong>semantic versioning scheme</strong>.</p>
+<section id="semantic-versioning" class="level3" data-number="25.2.1">
+<h3 data-number="25.2.1" class="anchored" data-anchor-id="semantic-versioning"><span class="header-section-number">25.2.1</span> Semantic Versioning</h3>
+<p>Each dataset release is identified using a version number composed of three components:</p>
+<section id="major-version-x.0.0" class="level4" data-number="25.2.1.1">
+<h4 data-number="25.2.1.1" class="anchored" data-anchor-id="major-version-x.0.0"><span class="header-section-number">25.2.1.1</span> Major Version (X.0.0)</h4>
+<p>Represents structural changes to schemas, ontology dependencies, or dataset organization.</p>
+<p><strong>Examples:</strong> - New schema version - Breaking changes to API - Major reorganization of dataset structure - Changes to artifact definitions</p>
+<p><strong>Backward compatibility:</strong> Not guaranteed</p>
+<p><strong>Migration:</strong> May require migration</p>
+</section>
+<section id="minor-version-0.x.0" class="level4" data-number="25.2.1.2">
+<h4 data-number="25.2.1.2" class="anchored" data-anchor-id="minor-version-0.x.0"><span class="header-section-number">25.2.1.2</span> Minor Version (0.X.0)</h4>
+<p>Represents the addition of new artifacts or extensions to existing metadata.</p>
+<p><strong>Examples:</strong> - New artifact types added - New labels added - New patterns added - Extensions to existing schemas</p>
+<p><strong>Backward compatibility:</strong> Maintained</p>
+<p><strong>Migration:</strong> Not required</p>
+</section>
+<section id="patch-version-0.0.x" class="level4" data-number="25.2.1.3">
+<h4 data-number="25.2.1.3" class="anchored" data-anchor-id="patch-version-0.0.x"><span class="header-section-number">25.2.1.3</span> Patch Version (0.0.X)</h4>
+<p>Represents corrections to artifacts, metadata adjustments, or minor documentation updates.</p>
+<p><strong>Examples:</strong> - Bug fixes - Metadata corrections - Documentation updates - Performance improvements</p>
+<p><strong>Backward compatibility:</strong> Maintained</p>
+<p><strong>Migration:</strong> Not required</p>
+</section>
+</section>
+<section id="version-examples" class="level3" data-number="25.2.2">
+<h3 data-number="25.2.2" class="anchored" data-anchor-id="version-examples"><span class="header-section-number">25.2.2</span> Version Examples</h3>
+<pre><code>1.0.0 → 1.1.0: Minor version (new artifacts added)
+1.1.0 → 1.1.1: Patch version (bug fixes)
+1.1.1 → 2.0.0: Major version (schema changes)
+2.0.0 → 2.1.0: Minor version (new features)
+2.1.0 → 2.1.1: Patch version (corrections)</code></pre>
+</section>
+<section id="version-lifecycle" class="level3" data-number="25.2.3">
+<h3 data-number="25.2.3" class="anchored" data-anchor-id="version-lifecycle"><span class="header-section-number">25.2.3</span> Version Lifecycle</h3>
+<pre><code>Development → Testing → Release → Supported → Deprecated → Archived</code></pre>
+<section id="development" class="level4" data-number="25.2.3.1">
+<h4 data-number="25.2.3.1" class="anchored" data-anchor-id="development"><span class="header-section-number">25.2.3.1</span> Development</h4>
+<ul>
+<li><p><strong>Version</strong>: X.Y.Z-alpha, X.Y.Z-beta, X.Y.Z-rc</p></li>
+<li><p><strong>Purpose</strong>: Development and testing</p></li>
+<li><p><strong>Stability</strong>: Not guaranteed</p></li>
+</ul>
+</section>
+<section id="testing" class="level4" data-number="25.2.3.2">
+<h4 data-number="25.2.3.2" class="anchored" data-anchor-id="testing"><span class="header-section-number">25.2.3.2</span> Testing</h4>
+<ul>
+<li><p><strong>Version</strong>: X.Y.Z-rc</p></li>
+<li><p><strong>Purpose</strong>: Release candidate testing</p></li>
+<li><p><strong>Stability</strong>: Mostly stable</p></li>
+</ul>
+</section>
+<section id="release" class="level4" data-number="25.2.3.3">
+<h4 data-number="25.2.3.3" class="anchored" data-anchor-id="release"><span class="header-section-number">25.2.3.3</span> Release</h4>
+<ul>
+<li><p><strong>Version</strong>: X.Y.Z</p></li>
+<li><p><strong>Purpose</strong>: Production release</p></li>
+<li><p><strong>Stability</strong>: Stable</p></li>
+</ul>
+</section>
+<section id="supported" class="level4" data-number="25.2.3.4">
+<h4 data-number="25.2.3.4" class="anchored" data-anchor-id="supported"><span class="header-section-number">25.2.3.4</span> Supported</h4>
+<ul>
+<li><p><strong>Version</strong>: X.Y.Z</p></li>
+<li><p><strong>Purpose</strong>: Supported production version</p></li>
+<li><p><strong>Stability</strong>: Stable</p></li>
+<li><p><strong>Support</strong>: Active support</p></li>
+</ul>
+</section>
+<section id="deprecated" class="level4" data-number="25.2.3.5">
+<h4 data-number="25.2.3.5" class="anchored" data-anchor-id="deprecated"><span class="header-section-number">25.2.3.5</span> Deprecated</h4>
+<ul>
+<li><p><strong>Version</strong>: X.Y.Z</p></li>
+<li><p><strong>Purpose</strong>: Deprecated version</p></li>
+<li><p><strong>Stability</strong>: Stable</p></li>
+<li><p><strong>Support</strong>: No new features, security fixes only</p></li>
+</ul>
+</section>
+<section id="archived" class="level4" data-number="25.2.3.6">
+<h4 data-number="25.2.3.6" class="anchored" data-anchor-id="archived"><span class="header-section-number">25.2.3.6</span> Archived</h4>
+<ul>
+<li><p><strong>Version</strong>: X.Y.Z</p></li>
+<li><p><strong>Purpose</strong>: Archived version</p></li>
+<li><p><strong>Stability</strong>: Stable</p></li>
+<li><p><strong>Support</strong>: No support</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="provenance-graph" class="level2" data-number="25.3">
+<h2 data-number="25.3" class="anchored" data-anchor-id="provenance-graph"><span class="header-section-number">25.3</span> Provenance Graph</h2>
+<p>To ensure traceability, the dataset records the <strong>provenance of each artifact</strong>.</p>
+<p>Provenance describes the origin of an artifact and the sequence of processes that produced it.<br>
+These relationships are represented as a <strong>provenance graph</strong> linking source systems, extraction processes, and resulting dataset artifacts.</p>
+<section id="provenance-components" class="level3" data-number="25.3.1">
+<h3 data-number="25.3.1" class="anchored" data-anchor-id="provenance-components"><span class="header-section-number">25.3.1</span> Provenance Components</h3>
+<section id="source-provenance" class="level4" data-number="25.3.1.1">
+<h4 data-number="25.3.1.1" class="anchored" data-anchor-id="source-provenance"><span class="header-section-number">25.3.1.1</span> Source Provenance</h4>
+<p>Where the artifact came from:</p>
+<ul>
+<li><p><strong>Source repository</strong>: Repository where system resides</p></li>
+<li><p><strong>Version</strong>: Specific version or commit</p></li>
+<li><p><strong>Timestamp</strong>: When source was captured</p></li>
+<li><p><strong>License</strong>: License of source</p></li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"source"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"repository"</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"url"</span><span class="fu">:</span> <span class="st">"https://github.com/apache/kafka"</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"version"</span><span class="fu">:</span> <span class="st">"3.5.0"</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"commit"</span><span class="fu">:</span> <span class="st">"abc123def456"</span><span class="fu">,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"timestamp"</span><span class="fu">:</span> <span class="st">"2024-03-08T10:00:00Z"</span><span class="fu">,</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"license"</span><span class="fu">:</span> <span class="st">"Apache-2.0"</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="process-provenance" class="level4" data-number="25.3.1.2">
+<h4 data-number="25.3.1.2" class="anchored" data-anchor-id="process-provenance"><span class="header-section-number">25.3.1.2</span> Process Provenance</h4>
+<p>How the artifact was created:</p>
+<ul>
+<li><p><strong>Extraction process</strong>: Extraction method and parameters</p></li>
+<li><p><strong>Normalization process</strong>: Normalization rules applied</p></li>
+<li><p><strong>Review process</strong>: Review workflow completed</p></li>
+<li><p><strong>Quality assurance</strong>: Quality checks performed</p></li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"process"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"step"</span><span class="fu">:</span> <span class="st">"extraction"</span><span class="fu">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"method"</span><span class="fu">:</span> <span class="st">"pattern_based"</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"version"</span><span class="fu">:</span> <span class="st">"1.2.0"</span><span class="fu">,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"timestamp"</span><span class="fu">:</span> <span class="st">"2024-03-08T10:05:00Z"</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"step"</span><span class="fu">:</span> <span class="st">"normalization"</span><span class="fu">,</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"rules"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"schema_normalization"</span><span class="ot">,</span> <span class="st">"semantic_normalization"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"version"</span><span class="fu">:</span> <span class="st">"1.0.0"</span><span class="fu">,</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"timestamp"</span><span class="fu">:</span> <span class="st">"2024-03-08T10:10:00Z"</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"step"</span><span class="fu">:</span> <span class="st">"review"</span><span class="fu">,</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"reviewer"</span><span class="fu">:</span> <span class="st">"rev_001"</span><span class="fu">,</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"decision"</span><span class="fu">:</span> <span class="st">"conditional_pass"</span><span class="fu">,</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"timestamp"</span><span class="fu">:</span> <span class="st">"2024-03-08T10:30:00Z"</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="transformation-provenance" class="level4" data-number="25.3.1.3">
+<h4 data-number="25.3.1.3" class="anchored" data-anchor-id="transformation-provenance"><span class="header-section-number">25.3.1.3</span> Transformation Provenance</h4>
+<p>Transformations applied to the artifact:</p>
+<ul>
+<li><p><strong>Field updates</strong>: Fields that were updated</p></li>
+<li><p><strong>Structural changes</strong>: Structural modifications</p></li>
+<li><p><strong>Label updates</strong>: Labels that were added or modified</p></li>
+<li><p><strong>Evidence updates</strong>: Evidence that was added or modified</p></li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"transformations"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"field_update"</span><span class="fu">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"field"</span><span class="fu">:</span> <span class="st">"components.AuthService"</span><span class="fu">,</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"old_value"</span><span class="fu">:</span> <span class="fu">{</span><span class="er">...</span><span class="fu">},</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"new_value"</span><span class="fu">:</span> <span class="fu">{</span><span class="er">...</span><span class="fu">},</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"timestamp"</span><span class="fu">:</span> <span class="st">"2024-03-08T10:20:00Z"</span><span class="fu">,</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"rationale"</span><span class="fu">:</span> <span class="st">"Updated service description"</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"label_update"</span><span class="fu">,</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"label_type"</span><span class="fu">:</span> <span class="st">"aql"</span><span class="fu">,</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"old_value"</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"new_value"</span><span class="fu">:</span> <span class="dv">4</span><span class="fu">,</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"timestamp"</span><span class="fu">:</span> <span class="st">"2024-03-08T10:25:00Z"</span><span class="fu">,</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"rationale"</span><span class="fu">:</span> <span class="st">"Re-evaluated with updated criteria"</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="provenance-graph-structure" class="level3" data-number="25.3.2">
+<h3 data-number="25.3.2" class="anchored" data-anchor-id="provenance-graph-structure"><span class="header-section-number">25.3.2</span> Provenance Graph Structure</h3>
+<p>The provenance graph contains:</p>
+<section id="nodes" class="level4" data-number="25.3.2.1">
+<h4 data-number="25.3.2.1" class="anchored" data-anchor-id="nodes"><span class="header-section-number">25.3.2.1</span> Nodes</h4>
+<ul>
+<li><p><strong>Source nodes</strong>: Represent source repositories or systems</p></li>
+<li><p><strong>Process nodes</strong>: Represent extraction or transformation processes</p></li>
+<li><p><strong>Artifact nodes</strong>: Represent dataset artifacts</p></li>
+<li><p><strong>Reviewer nodes</strong>: Represent reviewers or validators</p></li>
+</ul>
+</section>
+<section id="edges" class="level4" data-number="25.3.2.2">
+<h4 data-number="25.3.2.2" class="anchored" data-anchor-id="edges"><span class="header-section-number">25.3.2.2</span> Edges</h4>
+<ul>
+<li><p><strong>derived_from</strong>: Artifact derived from source or process</p></li>
+<li><p><strong>processed_by</strong>: Artifact processed by process</p></li>
+<li><p><strong>reviewed_by</strong>: Artifact reviewed by reviewer</p></li>
+<li><p><strong>updated_by</strong>: Artifact updated by reviewer</p></li>
+</ul>
+</section>
+</section>
+<section id="provenance-queries" class="level3" data-number="25.3.3">
+<h3 data-number="25.3.3" class="anchored" data-anchor-id="provenance-queries"><span class="header-section-number">25.3.3</span> Provenance Queries</h3>
+<section id="ancestry-query" class="level4" data-number="25.3.3.1">
+<h4 data-number="25.3.3.1" class="anchored" data-anchor-id="ancestry-query"><span class="header-section-number">25.3.3.1</span> Ancestry Query</h4>
+<p>Find all ancestors of an artifact:</p>
+<pre><code>GET /api/v1/artifacts/{artifact_id}/ancestry</code></pre>
+<p><strong>Response:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"artifact_id"</span><span class="fu">:</span> <span class="st">"bp_kafka_3.5.0"</span><span class="fu">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"ancestry"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"source"</span><span class="fu">,</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"repo://github.com/apache/kafka@3.5.0"</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"process"</span><span class="fu">,</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"extraction_001"</span><span class="fu">,</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"process"</span><span class="fu">:</span> <span class="st">"pattern_based_extraction"</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"process"</span><span class="fu">,</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"normalization_001"</span><span class="fu">,</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"process"</span><span class="fu">:</span> <span class="st">"schema_normalization"</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="transformation-history-query" class="level4" data-number="25.3.3.2">
+<h4 data-number="25.3.3.2" class="anchored" data-anchor-id="transformation-history-query"><span class="header-section-number">25.3.3.2</span> Transformation History Query</h4>
+<p>Find transformation history:</p>
+<pre><code>GET /api/v1/artifacts/{artifact_id}/transformations</code></pre>
+<p><strong>Response:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"artifact_id"</span><span class="fu">:</span> <span class="st">"bp_kafka_3.5.0"</span><span class="fu">,</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"transformations"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"transformation_id"</span><span class="fu">:</span> <span class="st">"trans_001"</span><span class="fu">,</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"field_update"</span><span class="fu">,</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"timestamp"</span><span class="fu">:</span> <span class="st">"2024-03-08T10:20:00Z"</span><span class="fu">,</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"actor"</span><span class="fu">:</span> <span class="st">"rev_001"</span><span class="fu">,</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"details"</span><span class="fu">:</span> <span class="fu">{</span><span class="er">...</span><span class="fu">}</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="full-provenance-query" class="level4" data-number="25.3.3.3">
+<h4 data-number="25.3.3.3" class="anchored" data-anchor-id="full-provenance-query"><span class="header-section-number">25.3.3.3</span> Full Provenance Query</h4>
+<p>Get complete provenance graph:</p>
+<pre><code>GET /api/v1/artifacts/{artifact_id}/provenance</code></pre>
+<p><strong>Response:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"artifact_id"</span><span class="fu">:</span> <span class="st">"bp_kafka_3.5.0"</span><span class="fu">,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"provenance_graph"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"nodes"</span><span class="fu">:</span> <span class="ot">[</span><span class="er">...</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"edges"</span><span class="fu">:</span> <span class="ot">[</span><span class="er">...</span><span class="ot">]</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="reproducible-builds" class="level2" data-number="25.4">
+<h2 data-number="25.4" class="anchored" data-anchor-id="reproducible-builds"><span class="header-section-number">25.4</span> Reproducible Builds</h2>
+<p>Each dataset version must be reproducible.</p>
+<p>Reproducibility means that given the dataset specification and the referenced source artifacts, it is possible to reconstruct the exact set of dataset artifacts associated with a specific version identifier.</p>
+<section id="reproducibility-requirements" class="level3" data-number="25.4.1">
+<h3 data-number="25.4.1" class="anchored" data-anchor-id="reproducibility-requirements"><span class="header-section-number">25.4.1</span> Reproducibility Requirements</h3>
+<section id="fixed-repository-snapshots" class="level4" data-number="25.4.1.1">
+<h4 data-number="25.4.1.1" class="anchored" data-anchor-id="fixed-repository-snapshots"><span class="header-section-number">25.4.1.1</span> Fixed Repository Snapshots</h4>
+<ul>
+<li><p><strong>Specific versions</strong>: Reference specific repository versions</p></li>
+<li><p><strong>Immutable references</strong>: Use immutable commit hashes</p></li>
+<li><p><strong>Checksums</strong>: Verify repository checksums</p></li>
+<li><p><strong>Verification</strong>: Verify repository integrity</p></li>
+</ul>
+</section>
+<section id="deterministic-extraction-pipelines" class="level4" data-number="25.4.1.2">
+<h4 data-number="25.4.1.2" class="anchored" data-anchor-id="deterministic-extraction-pipelines"><span class="header-section-number">25.4.1.2</span> Deterministic Extraction Pipelines</h4>
+<ul>
+<li><p><strong>Fixed versions</strong>: Use fixed versions of extraction tools</p></li>
+<li><p><strong>Deterministic algorithms</strong>: Use deterministic algorithms</p></li>
+<li><p><strong>Fixed parameters</strong>: Use fixed parameter values</p></li>
+<li><p><strong>No randomness</strong>: Avoid random processes</p></li>
+</ul>
+</section>
+<section id="stable-dataset-schemas" class="level4" data-number="25.4.1.3">
+<h4 data-number="25.4.1.3" class="anchored" data-anchor-id="stable-dataset-schemas"><span class="header-section-number">25.4.1.3</span> Stable Dataset Schemas</h4>
+<ul>
+<li><p><strong>Schema versioning</strong>: Version dataset schemas</p></li>
+<li><p><strong>Backward compatibility</strong>: Maintain compatibility</p></li>
+<li><p><strong>Migration paths</strong>: Provide migration paths</p></li>
+<li><p><strong>Clear documentation</strong>: Document schema changes</p></li>
+</ul>
+</section>
+<section id="versioned-artifact-storage" class="level4" data-number="25.4.1.4">
+<h4 data-number="25.4.1.4" class="anchored" data-anchor-id="versioned-artifact-storage"><span class="header-section-number">25.4.1.4</span> Versioned Artifact Storage</h4>
+<ul>
+<li><p><strong>Immutable storage</strong>: Store artifacts immutably</p></li>
+<li><p><strong>Checksums</strong>: Compute and verify checksums</p></li>
+<li><p><strong>Version identifiers</strong>: Assign unique version identifiers</p></li>
+<li><p><strong>Timestamps</strong>: Record creation timestamps</p></li>
+</ul>
+</section>
+</section>
+<section id="reproducibility-verification" class="level3" data-number="25.4.2">
+<h3 data-number="25.4.2" class="anchored" data-anchor-id="reproducibility-verification"><span class="header-section-number">25.4.2</span> Reproducibility Verification</h3>
+<p>Verify reproducibility:</p>
+<pre><code>1. Retrieve version specification
+2. Retrieve source repositories
+3. Verify repository versions
+4. Run extraction pipeline
+5. Compare outputs
+6. Verify checksums</code></pre>
+</section>
+<section id="reproducibility-report" class="level3" data-number="25.4.3">
+<h3 data-number="25.4.3" class="anchored" data-anchor-id="reproducibility-report"><span class="header-section-number">25.4.3</span> Reproducibility Report</h3>
+<p>Generate reproducibility report:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">reproducibility_report</span><span class="kw">:</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">dataset_version</span><span class="kw">:</span><span class="at"> </span><span class="st">"1.2.0"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">verification_date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-08T11:00:00Z"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">source_repositories</span><span class="kw">:</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">url</span><span class="kw">:</span><span class="at"> </span><span class="st">"https://github.com/apache/kafka"</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">"3.5.0"</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">commit</span><span class="kw">:</span><span class="at"> </span><span class="st">"abc123def456"</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">checksum</span><span class="kw">:</span><span class="at"> </span><span class="st">"sha256:..."</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">verified</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">extraction_pipeline</span><span class="kw">:</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tool</span><span class="kw">:</span><span class="at"> </span><span class="st">"extractor"</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">"1.2.0"</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">parameters</span><span class="kw">:</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">"comprehensive"</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">quality</span><span class="kw">:</span><span class="at"> </span><span class="st">"high"</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">deterministic</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">schema_version</span><span class="kw">:</span><span class="at"> </span><span class="st">"1.1.0"</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">verification_results</span><span class="kw">:</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">total_artifacts</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">matching_artifacts</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mismatched_artifacts</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">reproducibility</span><span class="kw">:</span><span class="at"> 100%</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="deprecation" class="level2" data-number="25.5">
+<h2 data-number="25.5" class="anchored" data-anchor-id="deprecation"><span class="header-section-number">25.5</span> Deprecation</h2>
+<p>As the dataset evolves, certain artifacts may become obsolete or replaced by improved representations.</p>
+<p>The dataset therefore supports <strong>deprecation mechanisms</strong>.</p>
+<section id="deprecation-criteria" class="level3" data-number="25.5.1">
+<h3 data-number="25.5.1" class="anchored" data-anchor-id="deprecation-criteria"><span class="header-section-number">25.5.1</span> Deprecation Criteria</h3>
+<p>Artifacts may be deprecated when:</p>
+<ul>
+<li><p><strong>Superseded</strong>: Replaced by improved versions</p></li>
+<li><p><strong>Obsolete</strong>: No longer relevant due to changes</p></li>
+<li><p><strong>Low quality</strong>: Quality below acceptable threshold</p></li>
+<li><p><strong>Errors</strong>: Contains significant errors</p></li>
+<li><p><strong>License issues</strong>: License prevents continued use</p></li>
+</ul>
+</section>
+<section id="deprecation-process" class="level3" data-number="25.5.2">
+<h3 data-number="25.5.2" class="anchored" data-anchor-id="deprecation-process"><span class="header-section-number">25.5.2</span> Deprecation Process</h3>
+<section id="identification" class="level4" data-number="25.5.2.1">
+<h4 data-number="25.5.2.1" class="anchored" data-anchor-id="identification"><span class="header-section-number">25.5.2.1</span> 1. Identification</h4>
+<p>Identify artifacts for deprecation:</p>
+<ul>
+<li><p><strong>Automated analysis</strong>: Automated analysis of artifacts</p></li>
+<li><p><strong>Manual review</strong>: Manual review by maintainers</p></li>
+<li><p><strong>User feedback</strong>: Feedback from users</p></li>
+<li><p><strong>Quality metrics</strong>: Quality metrics below threshold</p></li>
+</ul>
+</section>
+<section id="decision" class="level4" data-number="25.5.2.2">
+<h4 data-number="25.5.2.2" class="anchored" data-anchor-id="decision"><span class="header-section-number">25.5.2.2</span> 2. Decision</h4>
+<p>Make deprecation decision:</p>
+<ul>
+<li><p><strong>Impact assessment</strong>: Assess impact of deprecation</p></li>
+<li><p><strong>Replacement availability</strong>: Check for replacements</p></li>
+<li><p><strong>User notification</strong>: Notify affected users</p></li>
+<li><p><strong>Deprecation timeline</strong>: Set deprecation timeline</p></li>
+</ul>
+</section>
+<section id="deprecation-1" class="level4" data-number="25.5.2.3">
+<h4 data-number="25.5.2.3" class="anchored" data-anchor-id="deprecation-1"><span class="header-section-number">25.5.2.3</span> 3. Deprecation</h4>
+<p>Mark artifact as deprecated:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">artifact</span><span class="kw">:</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">artifact_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"bp_deprecated_001"</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> </span><span class="st">"deprecated"</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">deprecation_date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-08T10:00:00Z"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">deprecation_reason</span><span class="kw">:</span><span class="at"> </span><span class="st">"Superseded by bp_new_001"</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">replacement</span><span class="kw">:</span><span class="at"> </span><span class="st">"bp_new_001"</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">migration_guide</span><span class="kw">:</span><span class="at"> </span><span class="st">"Migrate to bp_new_001 using migration_script.py"</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">removal_date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2025-03-08T10:00:00Z"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="migration" class="level4" data-number="25.5.2.4">
+<h4 data-number="25.5.2.4" class="anchored" data-anchor-id="migration"><span class="header-section-number">25.5.2.4</span> 4. Migration</h4>
+<p>Support migration to replacements:</p>
+<ul>
+<li><p><strong>Migration scripts</strong>: Provide migration scripts</p></li>
+<li><p><strong>Documentation</strong>: Document migration process</p></li>
+<li><p><strong>Support</strong>: Provide migration support</p></li>
+<li><p><strong>Testing</strong>: Test migration procedures</p></li>
+</ul>
+</section>
+</section>
+<section id="deprecation-timeline" class="level3" data-number="25.5.3">
+<h3 data-number="25.5.3" class="anchored" data-anchor-id="deprecation-timeline"><span class="header-section-number">25.5.3</span> Deprecation Timeline</h3>
+<pre><code>Identified → Decision → Notified → Deprecated → Migrated → Removed</code></pre>
+<p><strong>Timeline:</strong></p>
+<ul>
+<li><p><strong>Notification</strong>: 6 months before deprecation</p></li>
+<li><p><strong>Deprecation</strong>: Mark as deprecated</p></li>
+<li><p><strong>Migration support</strong>: 6 months after deprecation</p></li>
+<li><p><strong>Removal</strong>: Remove after migration period</p></li>
+</ul>
+</section>
+</section>
+<section id="long-term-maintenance" class="level2" data-number="25.6">
+<h2 data-number="25.6" class="anchored" data-anchor-id="long-term-maintenance"><span class="header-section-number">25.6</span> Long-Term Maintenance</h2>
+<p>The architecture dataset is intended to function as a long-lived data infrastructure.</p>
+<p>Maintaining such an infrastructure requires ongoing stewardship.</p>
+<section id="maintenance-activities" class="level3" data-number="25.6.1">
+<h3 data-number="25.6.1" class="anchored" data-anchor-id="maintenance-activities"><span class="header-section-number">25.6.1</span> Maintenance Activities</h3>
+<section id="periodic-updates" class="level4" data-number="25.6.1.1">
+<h4 data-number="25.6.1.1" class="anchored" data-anchor-id="periodic-updates"><span class="header-section-number">25.6.1.1</span> Periodic Updates</h4>
+<ul>
+<li><p><strong>Schema updates</strong>: Update schemas as needed</p></li>
+<li><p><strong>Ontology updates</strong>: Update ontology definitions</p></li>
+<li><p><strong>Label updates</strong>: Update label criteria</p></li>
+<li><p><strong>Tool updates</strong>: Update extraction and analysis tools</p></li>
+</ul>
+</section>
+<section id="quality-assurance" class="level4" data-number="25.6.1.2">
+<h4 data-number="25.6.1.2" class="anchored" data-anchor-id="quality-assurance"><span class="header-section-number">25.6.1.2</span> Quality Assurance</h4>
+<ul>
+<li><p><strong>Quality monitoring</strong>: Monitor quality metrics</p></li>
+<li><p><strong>Validation</strong>: Validate artifact quality</p></li>
+<li><p><strong>Review</strong>: Periodic review of artifacts</p></li>
+<li><p><strong>Improvement</strong>: Continuously improve quality</p></li>
+</ul>
+</section>
+<section id="community-engagement" class="level4" data-number="25.6.1.3">
+<h4 data-number="25.6.1.3" class="anchored" data-anchor-id="community-engagement"><span class="header-section-number">25.6.1.3</span> Community Engagement</h4>
+<ul>
+<li><p><strong>Feedback collection</strong>: Collect community feedback</p></li>
+<li><p><strong>Issue resolution</strong>: Resolve reported issues</p></li>
+<li><p><strong>Feature requests</strong>: Consider feature requests</p></li>
+<li><p><strong>Documentation</strong>: Maintain documentation</p></li>
+</ul>
+</section>
+<section id="resource-management" class="level4" data-number="25.6.1.4">
+<h4 data-number="25.6.1.4" class="anchored" data-anchor-id="resource-management"><span class="header-section-number">25.6.1.4</span> Resource Management</h4>
+<ul>
+<li><p><strong>Storage management</strong>: Manage storage resources</p></li>
+<li><p><strong>Performance monitoring</strong>: Monitor performance metrics</p></li>
+<li><p><strong>Capacity planning</strong>: Plan for future capacity</p></li>
+<li><p><strong>Cost optimization</strong>: Optimize costs</p></li>
+</ul>
+</section>
+</section>
+<section id="maintenance-governance" class="level3" data-number="25.6.2">
+<h3 data-number="25.6.2" class="anchored" data-anchor-id="maintenance-governance"><span class="header-section-number">25.6.2</span> Maintenance Governance</h3>
+<section id="governance-structure" class="level4" data-number="25.6.2.1">
+<h4 data-number="25.6.2.1" class="anchored" data-anchor-id="governance-structure"><span class="header-section-number">25.6.2.1</span> Governance Structure</h4>
+<ul>
+<li><p><strong>Maintainers</strong>: Responsible for ongoing maintenance</p></li>
+<li><p><strong>Contributors</strong>: Community contributors</p></li>
+<li><p><strong>Users</strong>: Dataset users</p></li>
+<li><p><strong>Advisory board</strong>: Technical advisory board</p></li>
+</ul>
+</section>
+<section id="maintenance-policies" class="level4" data-number="25.6.2.2">
+<h4 data-number="25.6.2.2" class="anchored" data-anchor-id="maintenance-policies"><span class="header-section-number">25.6.2.2</span> Maintenance Policies</h4>
+<ul>
+<li><p><strong>Update frequency</strong>: Define update frequency</p></li>
+<li><p><strong>Quality standards</strong>: Define quality standards</p></li>
+<li><p><strong>Support policies</strong>: Define support policies</p></li>
+<li><p><strong>Deprecation policies</strong>: Define deprecation policies</p></li>
+</ul>
+</section>
+<section id="maintenance-roadmap" class="level4" data-number="25.6.2.3">
+<h4 data-number="25.6.2.3" class="anchored" data-anchor-id="maintenance-roadmap"><span class="header-section-number">25.6.2.3</span> Maintenance Roadmap</h4>
+<ul>
+<li><p><strong>Short-term</strong>: Immediate maintenance needs</p></li>
+<li><p><strong>Medium-term</strong>: Planned improvements</p></li>
+<li><p><strong>Long-term</strong>: Strategic direction</p></li>
+</ul>
+</section>
+</section>
+<section id="sustainability-considerations" class="level3" data-number="25.6.3">
+<h3 data-number="25.6.3" class="anchored" data-anchor-id="sustainability-considerations"><span class="header-section-number">25.6.3</span> Sustainability Considerations</h3>
+<section id="financial-sustainability" class="level4" data-number="25.6.3.1">
+<h4 data-number="25.6.3.1" class="anchored" data-anchor-id="financial-sustainability"><span class="header-section-number">25.6.3.1</span> Financial Sustainability</h4>
+<ul>
+<li><p><strong>Funding</strong>: Secure funding for maintenance</p></li>
+<li><p><strong>Cost recovery</strong>: Recover costs where appropriate</p></li>
+<li><p><strong>Resource allocation</strong>: Allocate resources efficiently</p></li>
+<li><p><strong>Value demonstration</strong>: Demonstrate value to stakeholders</p></li>
+</ul>
+</section>
+<section id="technical-sustainability" class="level4" data-number="25.6.3.2">
+<h4 data-number="25.6.3.2" class="anchored" data-anchor-id="technical-sustainability"><span class="header-section-number">25.6.3.2</span> Technical Sustainability</h4>
+<ul>
+<li><p><strong>Scalability</strong>: Ensure scalability</p></li>
+<li><p><strong>Maintainability</strong>: Ensure maintainability</p></li>
+<li><p><strong>Extensibility</strong>: Ensure extensibility</p></li>
+<li><p><strong>Compatibility</strong>: Ensure compatibility</p></li>
+</ul>
+</section>
+<section id="social-sustainability" class="level4" data-number="25.6.3.3">
+<h4 data-number="25.6.3.3" class="anchored" data-anchor-id="social-sustainability"><span class="header-section-number">25.6.3.3</span> Social Sustainability</h4>
+<ul>
+<li><p><strong>Community building</strong>: Build active community</p></li>
+<li><p><strong>Knowledge transfer</strong>: Transfer knowledge to maintainers</p></li>
+<li><p><strong>Documentation</strong>: Document all processes</p></li>
+<li><p><strong>Training</strong>: Train new maintainers</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="version-management-api" class="level2" data-number="25.7">
+<h2 data-number="25.7" class="anchored" data-anchor-id="version-management-api"><span class="header-section-number">25.7</span> Version Management API</h2>
+<p>API for version management:</p>
+<section id="version-information" class="level3" data-number="25.7.1">
+<h3 data-number="25.7.1" class="anchored" data-anchor-id="version-information"><span class="header-section-number">25.7.1</span> Version Information</h3>
+<p>Get current version:</p>
+<pre><code>GET /api/v1/version</code></pre>
+<p><strong>Response:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"version"</span><span class="fu">:</span> <span class="st">"1.2.0"</span><span class="fu">,</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"release_date"</span><span class="fu">:</span> <span class="st">"2024-03-08T10:00:00Z"</span><span class="fu">,</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"schema_version"</span><span class="fu">:</span> <span class="st">"1.1.0"</span><span class="fu">,</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"status"</span><span class="fu">:</span> <span class="st">"stable"</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="version-history" class="level3" data-number="25.7.2">
+<h3 data-number="25.7.2" class="anchored" data-anchor-id="version-history"><span class="header-section-number">25.7.2</span> Version History</h3>
+<p>Get version history:</p>
+<pre><code>GET /api/v1/versions</code></pre>
+<p><strong>Response:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"versions"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"version"</span><span class="fu">:</span> <span class="st">"1.2.0"</span><span class="fu">,</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"release_date"</span><span class="fu">:</span> <span class="st">"2024-03-08T10:00:00Z"</span><span class="fu">,</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"release_type"</span><span class="fu">:</span> <span class="st">"minor"</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"version"</span><span class="fu">:</span> <span class="st">"1.1.0"</span><span class="fu">,</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"release_date"</span><span class="fu">:</span> <span class="st">"2024-02-01T10:00:00Z"</span><span class="fu">,</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"release_type"</span><span class="fu">:</span> <span class="st">"minor"</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"version"</span><span class="fu">:</span> <span class="st">"1.0.0"</span><span class="fu">,</span></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"release_date"</span><span class="fu">:</span> <span class="st">"2024-01-01T10:00:00Z"</span><span class="fu">,</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"release_type"</span><span class="fu">:</span> <span class="st">"major"</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="version-comparison" class="level3" data-number="25.7.3">
+<h3 data-number="25.7.3" class="anchored" data-anchor-id="version-comparison"><span class="header-section-number">25.7.3</span> Version Comparison</h3>
+<p>Compare versions:</p>
+<pre><code>GET /api/v1/versions/compare?version1=1.1.0&amp;version2=1.2.0</code></pre>
+<p><strong>Response:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"version1"</span><span class="fu">:</span> <span class="st">"1.1.0"</span><span class="fu">,</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"version2"</span><span class="fu">:</span> <span class="st">"1.2.0"</span><span class="fu">,</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"differences"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"added_artifacts"</span><span class="fu">:</span> <span class="dv">50</span><span class="fu">,</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"updated_artifacts"</span><span class="fu">:</span> <span class="dv">20</span><span class="fu">,</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"removed_artifacts"</span><span class="fu">:</span> <span class="dv">5</span><span class="fu">,</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"schema_changes"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Added new field to blueprint schema"</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="summary" class="level2" data-number="25.8">
+<h2 data-number="25.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">25.8</span> Summary</h2>
+<p>The dataset versioning and lineage management described in this chapter maintains a transparent record of the dataset’s evolution.</p>
+<p>The framework includes:</p>
+<ul>
+<li><p><strong>Semantic versioning</strong>: Major, minor, and patch versioning</p></li>
+<li><p><strong>Provenance graph</strong>: Tracking artifact origins and transformations</p></li>
+<li><p><strong>Reproducible builds</strong>: Ensuring exact reconstruction of versions</p></li>
+<li><p><strong>Deprecation mechanisms</strong>: Managing obsolete artifacts</p></li>
+<li><p><strong>Long-term maintenance</strong>: Ongoing stewardship of the dataset</p></li>
+</ul>
+<p>Through versioning, provenance tracking, reproducible builds, and controlled deprecation, the dataset maintains a <strong>transparent record of its evolution</strong>.</p>
+<p>These mechanisms ensure that the architecture corpus can serve as a <strong>stable and trustworthy foundation</strong> for architecture analysis and research over extended periods of time.</p>
+<p>The versioning and lineage framework is essential for:</p>
+<ul>
+<li><p><strong>Reproducibility</strong>: Enabling exact reconstruction of dataset versions</p></li>
+<li><p><strong>Traceability</strong>: Tracking the origin and evolution of artifacts</p></li>
+<li><p><strong>Collaboration</strong>: Supporting collaborative development</p></li>
+<li><p><strong>Stability</strong>: Providing stable references for research and benchmarking</p></li>
+<li><p><strong>Transparency</strong>: Making dataset evolution transparent and auditable</p></li>
+</ul>
+<p>By implementing robust versioning and lineage management, the dataset becomes a reliable, maintainable, and trustworthy resource for the architectural community.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter18.html" class="pagination-link" aria-label="Drift Monitoring and Refresh Strategy">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter20.html" class="pagination-link" aria-label="Architecture Dataset Spec v0.1">
+        <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

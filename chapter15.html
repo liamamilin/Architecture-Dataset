@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>21&nbsp; Indexing &amp; Retrieval Interfaces – Architecture_Dataset</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter16.html" rel="next">
+<link href="./chapter14.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter13.html">Part IV: Governance</a></li><li class="breadcrumb-item"><a href="./chapter15.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Dataset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture_Dataset</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Data Is the Bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title"><strong>Reader Contract</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title"><strong>Notation</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DatasetasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dataset as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Schemas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pattern Entry Schema (Catalog View)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Evaluation Artifact Schema</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linkage Objects: Connecting the Corpus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Infrastructure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Governance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: Usage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Splits, Benchmarks, and Gold Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI: Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Dataset Object Schemas v0.1 (YAML/JSON)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Storage Layout Standard (Repository / Dataset Directory)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Index Fields &amp; Query Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Label Taxonomy v0.1 (Types / Tags / Levels)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — Benchmark Task Definitions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Drift Monitoring Checklist</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Sample Dataset Release (Mini Corpus: 50 Blueprints + 30 Patterns)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-retrieval-challenge" id="toc-the-retrieval-challenge" class="nav-link active" data-scroll-target="#the-retrieval-challenge"><span class="header-section-number">21.1</span> The Retrieval Challenge</a>
+  <ul class="collapse">
+  <li><a href="#structural-complexity" id="toc-structural-complexity" class="nav-link" data-scroll-target="#structural-complexity"><span class="header-section-number">21.1.1</span> Structural Complexity</a></li>
+  <li><a href="#semantic-diversity" id="toc-semantic-diversity" class="nav-link" data-scroll-target="#semantic-diversity"><span class="header-section-number">21.1.2</span> Semantic Diversity</a></li>
+  <li><a href="#scale-and-variety" id="toc-scale-and-variety" class="nav-link" data-scroll-target="#scale-and-variety"><span class="header-section-number">21.1.3</span> Scale and Variety</a></li>
+  <li><a href="#query-diversity" id="toc-query-diversity" class="nav-link" data-scroll-target="#query-diversity"><span class="header-section-number">21.1.4</span> Query Diversity</a></li>
+  </ul></li>
+  <li><a href="#indexing-layers" id="toc-indexing-layers" class="nav-link" data-scroll-target="#indexing-layers"><span class="header-section-number">21.2</span> Indexing Layers</a>
+  <ul class="collapse">
+  <li><a href="#layer-1-keyword-index" id="toc-layer-1-keyword-index" class="nav-link" data-scroll-target="#layer-1-keyword-index"><span class="header-section-number">21.2.1</span> Layer 1: Keyword Index</a></li>
+  <li><a href="#layer-2-structural-index" id="toc-layer-2-structural-index" class="nav-link" data-scroll-target="#layer-2-structural-index"><span class="header-section-number">21.2.2</span> Layer 2: Structural Index</a></li>
+  <li><a href="#layer-3-semantic-index" id="toc-layer-3-semantic-index" class="nav-link" data-scroll-target="#layer-3-semantic-index"><span class="header-section-number">21.2.3</span> Layer 3: Semantic Index</a></li>
+  </ul></li>
+  <li><a href="#multi-stage-retrieval" id="toc-multi-stage-retrieval" class="nav-link" data-scroll-target="#multi-stage-retrieval"><span class="header-section-number">21.3</span> Multi-Stage Retrieval</a>
+  <ul class="collapse">
+  <li><a href="#pipeline-architecture" id="toc-pipeline-architecture" class="nav-link" data-scroll-target="#pipeline-architecture"><span class="header-section-number">21.3.1</span> Pipeline Architecture</a></li>
+  <li><a href="#stage-1-filtering" id="toc-stage-1-filtering" class="nav-link" data-scroll-target="#stage-1-filtering"><span class="header-section-number">21.3.2</span> Stage 1: Filtering</a></li>
+  <li><a href="#stage-2-ranking" id="toc-stage-2-ranking" class="nav-link" data-scroll-target="#stage-2-ranking"><span class="header-section-number">21.3.3</span> Stage 2: Ranking</a></li>
+  <li><a href="#stage-3-refinement" id="toc-stage-3-refinement" class="nav-link" data-scroll-target="#stage-3-refinement"><span class="header-section-number">21.3.4</span> Stage 3: Refinement</a></li>
+  <li><a href="#pipeline-optimization" id="toc-pipeline-optimization" class="nav-link" data-scroll-target="#pipeline-optimization"><span class="header-section-number">21.3.5</span> Pipeline Optimization</a></li>
+  </ul></li>
+  <li><a href="#retrieval-evaluation" id="toc-retrieval-evaluation" class="nav-link" data-scroll-target="#retrieval-evaluation"><span class="header-section-number">21.4</span> Retrieval Evaluation</a>
+  <ul class="collapse">
+  <li><a href="#evaluation-tasks" id="toc-evaluation-tasks" class="nav-link" data-scroll-target="#evaluation-tasks"><span class="header-section-number">21.4.1</span> Evaluation Tasks</a></li>
+  <li><a href="#evaluation-datasets" id="toc-evaluation-datasets" class="nav-link" data-scroll-target="#evaluation-datasets"><span class="header-section-number">21.4.2</span> Evaluation Datasets</a></li>
+  <li><a href="#evaluation-procedure" id="toc-evaluation-procedure" class="nav-link" data-scroll-target="#evaluation-procedure"><span class="header-section-number">21.4.3</span> Evaluation Procedure</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">21.5</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter13.html">Part IV: Governance</a></li><li class="breadcrumb-item"><a href="./chapter15.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>An architecture dataset becomes operationally useful only when its artifacts can be efficiently located and compared.<br>
+Given the structural richness of architectural representations, retrieval cannot rely on a single indexing mechanism.</p>
+<p>The dataset therefore provides multiple <strong>indexing layers</strong>, each supporting a different type of query.<br>
+These layers enable retrieval based on metadata attributes, structural relationships, and semantic similarity.</p>
+<p>Together, they form the retrieval infrastructure used by analysis tools, architecture search systems, and architecture intelligence models.</p>
+<section id="the-retrieval-challenge" class="level2" data-number="21.1">
+<h2 data-number="21.1" class="anchored" data-anchor-id="the-retrieval-challenge"><span class="header-section-number">21.1</span> The Retrieval Challenge</h2>
+<p>Architectural retrieval presents unique challenges:</p>
+<section id="structural-complexity" class="level3" data-number="21.1.1">
+<h3 data-number="21.1.1" class="anchored" data-anchor-id="structural-complexity"><span class="header-section-number">21.1.1</span> Structural Complexity</h3>
+<p>Architectural descriptions are complex, multi-layered structures:</p>
+<ul>
+<li><p><strong>Multiple perspectives</strong>: Architecture can be viewed from different perspectives (structural, behavioral, operational)</p></li>
+<li><p><strong>Nested relationships</strong>: Components contain sub-components, which contain interfaces, etc.</p></li>
+<li><p><strong>Cross-cutting concerns</strong>: Security, performance, and reliability concerns cross component boundaries</p></li>
+<li><p><strong>Dynamic behavior</strong>: Architectures have runtime behavior that is not captured in static structure</p></li>
+</ul>
+</section>
+<section id="semantic-diversity" class="level3" data-number="21.1.2">
+<h3 data-number="21.1.2" class="anchored" data-anchor-id="semantic-diversity"><span class="header-section-number">21.1.2</span> Semantic Diversity</h3>
+<p>Architectural descriptions use diverse terminology:</p>
+<ul>
+<li><p><strong>Domain-specific terminology</strong>: Different domains use different terms</p></li>
+<li><p><strong>Evolutionary language</strong>: Architectural language evolves over time</p></li>
+<li><p><strong>Implicit knowledge</strong>: Much architectural knowledge is implicit rather than explicit</p></li>
+<li><p><strong>Context dependence</strong>: Meaning depends on context</p></li>
+</ul>
+</section>
+<section id="scale-and-variety" class="level3" data-number="21.1.3">
+<h3 data-number="21.1.3" class="anchored" data-anchor-id="scale-and-variety"><span class="header-section-number">21.1.3</span> Scale and Variety</h3>
+<p>The dataset contains artifacts at various scales and varieties:</p>
+<ul>
+<li><p><strong>Scale variation</strong>: From small utilities to enterprise systems</p></li>
+<li><p><strong>Domain variation</strong>: Across multiple application domains</p></li>
+<li><p><strong>Technology variation</strong>: Using different technology stacks</p></li>
+<li><p><strong>Style variation</strong>: Different architectural styles</p></li>
+</ul>
+</section>
+<section id="query-diversity" class="level3" data-number="21.1.4">
+<h3 data-number="21.1.4" class="anchored" data-anchor-id="query-diversity"><span class="header-section-number">21.1.4</span> Query Diversity</h3>
+<p>Users have diverse query needs:</p>
+<ul>
+<li><p><strong>Metadata queries</strong>: Filter by labels, types, quality levels</p></li>
+<li><p><strong>Structural queries</strong>: Find specific structural patterns</p></li>
+<li><p><strong>Semantic queries</strong>: Find architectures with similar concepts</p></li>
+<li><p><strong>Relationship queries</strong>: Find related architectures</p></li>
+<li><p><strong>Hybrid queries</strong>: Combine multiple query types</p></li>
+</ul>
+</section>
+</section>
+<section id="indexing-layers" class="level2" data-number="21.2">
+<h2 data-number="21.2" class="anchored" data-anchor-id="indexing-layers"><span class="header-section-number">21.2</span> Indexing Layers</h2>
+<p>The dataset provides multiple indexing layers to address these challenges:</p>
+<section id="layer-1-keyword-index" class="level3" data-number="21.2.1">
+<h3 data-number="21.2.1" class="anchored" data-anchor-id="layer-1-keyword-index"><span class="header-section-number">21.2.1</span> Layer 1: Keyword Index</h3>
+<p>The most direct retrieval mechanism is the <strong>keyword index</strong>.</p>
+<p>This index supports queries based on structured metadata fields associated with dataset artifacts.</p>
+<section id="indexed-fields" class="level4" data-number="21.2.1.1">
+<h4 data-number="21.2.1.1" class="anchored" data-anchor-id="indexed-fields"><span class="header-section-number">21.2.1.1</span> Indexed Fields</h4>
+<section id="artifact-identity-fields" class="level5" data-number="21.2.1.1.1">
+<h5 data-number="21.2.1.1.1" class="anchored" data-anchor-id="artifact-identity-fields"><span class="header-section-number">21.2.1.1.1</span> Artifact Identity Fields</h5>
+<ul>
+<li><p><code>artifact_id</code>: Unique identifier</p></li>
+<li><p><code>artifact_type</code>: Type of artifact (blueprint, pattern, evaluation)</p></li>
+<li><p><code>dataset_version</code>: Dataset version</p></li>
+<li><p><code>timestamp</code>: Creation or update timestamp</p></li>
+</ul>
+</section>
+<section id="source-metadata-fields" class="level5" data-number="21.2.1.1.2">
+<h5 data-number="21.2.1.1.2" class="anchored" data-anchor-id="source-metadata-fields"><span class="header-section-number">21.2.1.1.2</span> Source Metadata Fields</h5>
+<ul>
+<li><p><code>source_repo_url</code>: URL of source repository</p></li>
+<li><p><code>source_repo_domain</code>: Domain of source repository</p></li>
+<li><p><code>source_repo_owner</code>: Owner of source repository</p></li>
+<li><p><code>commit_hash</code>: Git commit hash</p></li>
+</ul>
+</section>
+<section id="taxonomy-label-fields" class="level5" data-number="21.2.1.1.3">
+<h5 data-number="21.2.1.1.3" class="anchored" data-anchor-id="taxonomy-label-fields"><span class="header-section-number">21.2.1.1.3</span> Taxonomy Label Fields</h5>
+<ul>
+<li><p><code>system_type</code>: Type of system (CLI tool, web service, etc.)</p></li>
+<li><p><code>architecture_style</code>: Architectural style (layered, microservices, etc.)</p></li>
+<li><p><code>domain_tags</code>: Application domain tags</p></li>
+<li><p><code>use_case_tags</code>: Use case tags</p></li>
+<li><p><code>complexity_tier</code>: Complexity level (toy, small, medium, large, enterprise)</p></li>
+</ul>
+</section>
+<section id="quality-label-fields" class="level5" data-number="21.2.1.1.4">
+<h5 data-number="21.2.1.1.4" class="anchored" data-anchor-id="quality-label-fields"><span class="header-section-number">21.2.1.1.4</span> Quality Label Fields</h5>
+<ul>
+<li><p><code>EML</code>: Extraction Maturity Level (0-4)</p></li>
+<li><p><code>CRL</code>: Composition Readiness Level (0-4)</p></li>
+<li><p><code>AQL</code>: Architecture Quality Level (0-4)</p></li>
+<li><p><code>RRL</code>: Resilience Readiness Level (0-4)</p></li>
+<li><p><code>review_status</code>: Draft, usable, reference</p></li>
+</ul>
+</section>
+<section id="pattern-presence-fields" class="level5" data-number="21.2.1.1.5">
+<h5 data-number="21.2.1.1.5" class="anchored" data-anchor-id="pattern-presence-fields"><span class="header-section-number">21.2.1.1.5</span> Pattern Presence Fields</h5>
+<ul>
+<li><p><code>pattern_present</code>: Patterns present in the architecture</p></li>
+<li><p><code>pattern_absent</code>: Patterns absent from the architecture</p></li>
+<li><p><code>pattern_uncertain</code>: Patterns with uncertain presence</p></li>
+<li><p><code>anti_pattern_labels</code>: Anti-patterns present</p></li>
+</ul>
+</section>
+</section>
+<section id="index-structure" class="level4" data-number="21.2.1.2">
+<h4 data-number="21.2.1.2" class="anchored" data-anchor-id="index-structure"><span class="header-section-number">21.2.1.2</span> Index Structure</h4>
+<p>The keyword index is typically implemented using:</p>
+<ul>
+<li><p><strong>Inverted index</strong>: Maps field values to artifact IDs</p></li>
+<li><p><strong>Multi-field index</strong>: Supports queries across multiple fields</p></li>
+<li><p><strong>Composite index</strong>: Supports queries on multiple fields together</p></li>
+<li><p><strong>Full-text index</strong>: Supports text search on text fields</p></li>
+</ul>
+</section>
+<section id="query-examples" class="level4" data-number="21.2.1.3">
+<h4 data-number="21.2.1.3" class="anchored" data-anchor-id="query-examples"><span class="header-section-number">21.2.1.3</span> Query Examples</h4>
+<section id="filter-by-system-type" class="level5" data-number="21.2.1.3.1">
+<h5 data-number="21.2.1.3.1" class="anchored" data-anchor-id="filter-by-system-type"><span class="header-section-number">21.2.1.3.1</span> Filter by System Type</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> artifact_id, system_type</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> taxonomy_labels</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> label_type <span class="op">=</span> <span class="st">'system_type'</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> label_value <span class="op">=</span> <span class="st">'web_service'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="filter-by-quality-level" class="level5" data-number="21.2.1.3.2">
+<h5 data-number="21.2.1.3.2" class="anchored" data-anchor-id="filter-by-quality-level"><span class="header-section-number">21.2.1.3.2</span> Filter by Quality Level</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> artifact_id, label_value</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> quality_labels</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> label_type <span class="op">=</span> <span class="st">'aql'</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> label_value <span class="op">&gt;=</span> <span class="dv">3</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="combined-filter" class="level5" data-number="21.2.1.3.3">
+<h5 data-number="21.2.1.3.3" class="anchored" data-anchor-id="combined-filter"><span class="header-section-number">21.2.1.3.3</span> Combined Filter</h5>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> a.artifact_id</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> artifacts a</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> taxonomy_labels tl1 <span class="kw">ON</span> a.artifact_id <span class="op">=</span> tl1.artifact_id</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> taxonomy_labels tl2 <span class="kw">ON</span> a.artifact_id <span class="op">=</span> tl2.artifact_id</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> quality_labels ql <span class="kw">ON</span> a.artifact_id <span class="op">=</span> ql.artifact_id</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> tl1.label_type <span class="op">=</span> <span class="st">'system_type'</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> tl1.label_value <span class="op">=</span> <span class="st">'web_service'</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> tl2.label_type <span class="op">=</span> <span class="st">'complexity_tier'</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> tl2.label_value <span class="op">=</span> <span class="st">'medium'</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> ql.label_type <span class="op">=</span> <span class="st">'aql'</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> ql.label_value <span class="op">&gt;=</span> <span class="dv">3</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="layer-2-structural-index" class="level3" data-number="21.2.2">
+<h3 data-number="21.2.2" class="anchored" data-anchor-id="layer-2-structural-index"><span class="header-section-number">21.2.2</span> Layer 2: Structural Index</h3>
+<p>Architectural artifacts contain rich structural information describing relationships among components, interfaces, data resources, and workflows.</p>
+<p>To support queries over these structures, the dataset provides a <strong>structural index</strong> based on the global architecture graph.</p>
+<section id="structural-query-types" class="level4" data-number="21.2.2.1">
+<h4 data-number="21.2.2.1" class="anchored" data-anchor-id="structural-query-types"><span class="header-section-number">21.2.2.1</span> Structural Query Types</h4>
+<section id="component-queries" class="level5" data-number="21.2.2.1.1">
+<h5 data-number="21.2.2.1.1" class="anchored" data-anchor-id="component-queries"><span class="header-section-number">21.2.2.1.1</span> Component Queries</h5>
+<p>Queries about components:</p>
+<ul>
+<li><p><strong>Component type</strong>: Find artifacts with specific component types</p></li>
+<li><p><strong>Component count</strong>: Find artifacts with specific number of components</p></li>
+<li><p><strong>Component role</strong>: Find artifacts with components in specific roles</p></li>
+<li><p><strong>Component relationships</strong>: Find artifacts with specific component relationships</p></li>
+</ul>
+<p><strong>Example:</strong> Find all blueprints with more than 10 components</p>
+<pre class="cypher"><code>MATCH (b:Blueprint)
+WHERE size((b)-[:CONTAINS]-&gt;(:Component)) &gt; 10
+RETURN b.id, b.name</code></pre>
+</section>
+<section id="interface-queries" class="level5" data-number="21.2.2.1.2">
+<h5 data-number="21.2.2.1.2" class="anchored" data-anchor-id="interface-queries"><span class="header-section-number">21.2.2.1.2</span> Interface Queries</h5>
+<p>Queries about interfaces:</p>
+<ul>
+<li><p><strong>Interface type</strong>: Find artifacts with specific interface types</p></li>
+<li><p><strong>Interface count</strong>: Find artifacts with specific number of interfaces</p></li>
+<li><p><strong>Interface protocols</strong>: Find artifacts using specific protocols</p></li>
+<li><p><strong>Interface complexity</strong>: Find artifacts with complex interfaces</p></li>
+</ul>
+<p><strong>Example:</strong> Find all blueprints with REST interfaces</p>
+<pre class="cypher"><code>MATCH (b:Blueprint)-[:CONTAINS]-&gt;(i:Interface)
+WHERE i.protocol = 'REST'
+RETURN DISTINCT b.id, b.name</code></pre>
+</section>
+<section id="workflow-queries" class="level5" data-number="21.2.2.1.3">
+<h5 data-number="21.2.2.1.3" class="anchored" data-anchor-id="workflow-queries"><span class="header-section-number">21.2.2.1.3</span> Workflow Queries</h5>
+<p>Queries about workflows:</p>
+<ul>
+<li><p><strong>Workflow type</strong>: Find artifacts with specific workflow types</p></li>
+<li><p><strong>Workflow complexity</strong>: Find artifacts with complex workflows</p></li>
+<li><p><strong>Workflow patterns</strong>: Find artifacts with specific workflow patterns</p></li>
+<li><p><strong>Workflow stages</strong>: Find artifacts with specific workflow stages</p></li>
+</ul>
+<p><strong>Example:</strong> Find all blueprints with pipeline workflows</p>
+<pre class="cypher"><code>MATCH (b:Blueprint)-[:CONTAINS]-&gt;(w:Workflow)
+WHERE w.type = 'pipeline'
+RETURN DISTINCT b.id, b.name</code></pre>
+</section>
+<section id="relationship-queries" class="level5" data-number="21.2.2.1.4">
+<h5 data-number="21.2.2.1.4" class="anchored" data-anchor-id="relationship-queries"><span class="header-section-number">21.2.2.1.4</span> Relationship Queries</h5>
+<p>Queries about relationships:</p>
+<ul>
+<li><p><strong>Dependency relationships</strong>: Find artifacts with specific dependencies</p></li>
+<li><p><strong>Interaction patterns</strong>: Find artifacts with specific interaction patterns</p></li>
+<li><p><strong>Communication patterns</strong>: Find artifacts with specific communication patterns</p></li>
+<li><p><strong>Data flow patterns</strong>: Find artifacts with specific data flow patterns</p></li>
+</ul>
+<p><strong>Example:</strong> Find all blueprints where OrderService depends on PaymentService</p>
+<pre class="cypher"><code>MATCH (b:Blueprint)-[:CONTAINS]-&gt;(c1:Component {name: 'OrderService'})
+MATCH (c1)-[:DEPENDS_ON]-&gt;(c2:Component {name: 'PaymentService'})
+MATCH (b)-[:CONTAINS]-&gt;(c2)
+RETURN DISTINCT b.id, b.name</code></pre>
+</section>
+<section id="subgraph-matching" class="level5" data-number="21.2.2.1.5">
+<h5 data-number="21.2.2.1.5" class="anchored" data-anchor-id="subgraph-matching"><span class="header-section-number">21.2.2.1.5</span> Subgraph Matching</h5>
+<p>Find artifacts containing specific subgraph patterns:</p>
+<p><strong>Example:</strong> Find all blueprints with API gateway pattern</p>
+<pre class="cypher"><code>MATCH (b:Blueprint)-[:CONTAINS]-&gt;(gw:Component {type: 'api_gateway'})
+MATCH (gw)-[:ROUTES_TO]-&gt;(service:Component)
+MATCH (b)-[:CONTAINS]-&gt;(service)
+RETURN DISTINCT b.id, b.name</code></pre>
+</section>
+</section>
+<section id="graph-query-optimization" class="level4" data-number="21.2.2.2">
+<h4 data-number="21.2.2.2" class="anchored" data-anchor-id="graph-query-optimization"><span class="header-section-number">21.2.2.2</span> Graph Query Optimization</h4>
+<ul>
+<li><p><strong>Indexing</strong>: Index nodes and edges by type and properties</p></li>
+<li><p><strong>Query planning</strong>: Optimize query execution plans</p></li>
+<li><p><strong>Caching</strong>: Cache frequently accessed graph data</p></li>
+<li><p><strong>Partitioning</strong>: Partition graph for distributed queries</p></li>
+</ul>
+</section>
+</section>
+<section id="layer-3-semantic-index" class="level3" data-number="21.2.3">
+<h3 data-number="21.2.3" class="anchored" data-anchor-id="layer-3-semantic-index"><span class="header-section-number">21.2.3</span> Layer 3: Semantic Index</h3>
+<p>In addition to explicit metadata and structural relationships, the dataset may support <strong>semantic indexing</strong>.</p>
+<p>Semantic indexing represents architectural artifacts using embedding vectors derived from blueprint descriptions, pattern structures, or associated documentation.</p>
+<p>Embedding representations allow similarity search across artifacts that share conceptual characteristics but may not share identical structural forms.</p>
+<section id="embedding-generation" class="level4" data-number="21.2.3.1">
+<h4 data-number="21.2.3.1" class="anchored" data-anchor-id="embedding-generation"><span class="header-section-number">21.2.3.1</span> Embedding Generation</h4>
+<section id="text-based-embeddings" class="level5" data-number="21.2.3.1.1">
+<h5 data-number="21.2.3.1.1" class="anchored" data-anchor-id="text-based-embeddings"><span class="header-section-number">21.2.3.1.1</span> Text-Based Embeddings</h5>
+<p>Generate embeddings from textual descriptions:</p>
+<ul>
+<li><p><strong>Blueprint descriptions</strong>: Text describing the architecture</p></li>
+<li><p><strong>Component descriptions</strong>: Text describing components</p></li>
+<li><p><strong>Documentation</strong>: Architectural documentation</p></li>
+<li><p><strong>Comments</strong>: Code comments revealing architecture</p></li>
+</ul>
+<p><strong>Model:</strong> Use language models (BERT, RoBERTa, etc.)</p>
+</section>
+<section id="structure-based-embeddings" class="level5" data-number="21.2.3.1.2">
+<h5 data-number="21.2.3.1.2" class="anchored" data-anchor-id="structure-based-embeddings"><span class="header-section-number">21.2.3.1.2</span> Structure-Based Embeddings</h5>
+<p>Generate embeddings from structural representations:</p>
+<ul>
+<li><p><strong>Graph embeddings</strong>: Learn embeddings from graph structure (node2vec, GraphSAGE)</p></li>
+<li><p><strong>Kernel structures</strong>: Learn embeddings from kernel slot structures</p></li>
+<li><p><strong>Pattern embeddings</strong>: Learn embeddings from pattern instances</p></li>
+</ul>
+<p><strong>Model:</strong> Use graph neural networks or graph embedding algorithms</p>
+</section>
+<section id="hybrid-embeddings" class="level5" data-number="21.2.3.1.3">
+<h5 data-number="21.2.3.1.3" class="anchored" data-anchor-id="hybrid-embeddings"><span class="header-section-number">21.2.3.1.3</span> Hybrid Embeddings</h5>
+<p>Combine text and structure embeddings:</p>
+<ul>
+<li><p><strong>Late fusion</strong>: Combine text and structure embeddings</p></li>
+<li><p><strong>Early fusion</strong>: Joint model of text and structure</p></li>
+<li><p><strong>Multi-modal embeddings</strong>: Learn embeddings from multiple modalities</p></li>
+</ul>
+<p><strong>Model:</strong> Use multi-modal neural networks</p>
+</section>
+</section>
+<section id="embedding-storage" class="level4" data-number="21.2.3.2">
+<h4 data-number="21.2.3.2" class="anchored" data-anchor-id="embedding-storage"><span class="header-section-number">21.2.3.2</span> Embedding Storage</h4>
+<p>Store embeddings efficiently:</p>
+<ul>
+<li><p><strong>Vector databases</strong>: Specialized databases for vector storage (Milvus, Pinecone, Weaviate)</p></li>
+<li><p><strong>Approximate nearest neighbor (ANN)</strong>: Efficient similarity search</p></li>
+<li><p><strong>Dimensionality reduction</strong>: Reduce embedding dimensionality for efficiency</p></li>
+<li><p><strong>Quantization</strong>: Quantize embeddings for compression</p></li>
+</ul>
+</section>
+<section id="semantic-query-types" class="level4" data-number="21.2.3.3">
+<h4 data-number="21.2.3.3" class="anchored" data-anchor-id="semantic-query-types"><span class="header-section-number">21.2.3.3</span> Semantic Query Types</h4>
+<section id="similarity-search" class="level5" data-number="21.2.3.3.1">
+<h5 data-number="21.2.3.3.1" class="anchored" data-anchor-id="similarity-search"><span class="header-section-number">21.2.3.3.1</span> Similarity Search</h5>
+<p>Find artifacts similar to a query artifact:</p>
+<p><strong>Example:</strong> Find blueprints similar to a given blueprint</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>query_embedding <span class="op">=</span> generate_embedding(query_blueprint)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>similar_artifacts <span class="op">=</span> vector_search(query_embedding, k<span class="op">=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="concept-search" class="level5" data-number="21.2.3.3.2">
+<h5 data-number="21.2.3.3.2" class="anchored" data-anchor-id="concept-search"><span class="header-section-number">21.2.3.3.2</span> Concept Search</h5>
+<p>Find artifacts related to a concept:</p>
+<p><strong>Example:</strong> Find blueprints related to “resilience”</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>concept_embedding <span class="op">=</span> generate_text_embedding(<span class="st">"resilience"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>related_artifacts <span class="op">=</span> vector_search(concept_embedding, k<span class="op">=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="hybrid-search" class="level5" data-number="21.2.3.3.3">
+<h5 data-number="21.2.3.3.3" class="anchored" data-anchor-id="hybrid-search"><span class="header-section-number">21.2.3.3.3</span> Hybrid Search</h5>
+<p>Combine semantic and structural search:</p>
+<p><strong>Example:</strong> Find blueprints with REST APIs that are similar to query</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Structural filter</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>rest_blueprints <span class="op">=</span> structural_query(<span class="st">"has REST interfaces"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Semantic similarity</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>query_embedding <span class="op">=</span> generate_embedding(query_blueprint)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>similar_rest <span class="op">=</span> semantic_similarity(query_embedding, rest_blueprints)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="optional-nature" class="level4" data-number="21.2.3.4">
+<h4 data-number="21.2.3.4" class="anchored" data-anchor-id="optional-nature"><span class="header-section-number">21.2.3.4</span> Optional Nature</h4>
+<p>Semantic indexing is treated as an <strong>optional component</strong> of the dataset infrastructure because:</p>
+<ul>
+<li><p><strong>Computational overhead</strong>: Requires additional computational resources</p></li>
+<li><p><strong>Accuracy limitations</strong>: Semantic similarity may not always align with structural similarity</p></li>
+<li><p><strong>Maintenance overhead</strong>: Requires ongoing maintenance and updating</p></li>
+<li><p><strong>Use case specific</strong>: Not all use cases require semantic search</p></li>
+</ul>
+<p>When implemented, semantic indexing provides approximate retrieval capabilities for architecture discovery tasks.</p>
+</section>
+</section>
+</section>
+<section id="multi-stage-retrieval" class="level2" data-number="21.3">
+<h2 data-number="21.3" class="anchored" data-anchor-id="multi-stage-retrieval"><span class="header-section-number">21.3</span> Multi-Stage Retrieval</h2>
+<p>In practice, architecture search often requires combining multiple retrieval mechanisms.</p>
+<p>The dataset therefore supports <strong>multi-stage retrieval pipelines</strong>.</p>
+<section id="pipeline-architecture" class="level3" data-number="21.3.1">
+<h3 data-number="21.3.1" class="anchored" data-anchor-id="pipeline-architecture"><span class="header-section-number">21.3.1</span> Pipeline Architecture</h3>
+<pre><code>Query Input
+    ↓
+Stage 1: Filtering
+    ↓
+Stage 2: Ranking
+    ↓
+Stage 3: Refinement
+    ↓
+Results</code></pre>
+</section>
+<section id="stage-1-filtering" class="level3" data-number="21.3.2">
+<h3 data-number="21.3.2" class="anchored" data-anchor-id="stage-1-filtering"><span class="header-section-number">21.3.2</span> Stage 1: Filtering</h3>
+<p><strong>Purpose:</strong> Narrow the search space using efficient metadata queries</p>
+<p><strong>Techniques:</strong> - <strong>Keyword filtering</strong>: Filter by metadata fields - <strong>Label filtering</strong>: Filter by taxonomy and quality labels - <strong>Range filtering</strong>: Filter by numeric ranges - <strong>Boolean filtering</strong>: Combine filters with AND/OR/NOT</p>
+<p><strong>Example:</strong> Find web services with AQL &gt;= 3</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>filtered_ids <span class="op">=</span> metadata_store.query(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    filters<span class="op">=</span>{</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">'system_type'</span>: <span class="st">'web_service'</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">'aql__gte'</span>: <span class="dv">3</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong> Reduced set of candidate artifacts</p>
+</section>
+<section id="stage-2-ranking" class="level3" data-number="21.3.3">
+<h3 data-number="21.3.3" class="anchored" data-anchor-id="stage-2-ranking"><span class="header-section-number">21.3.3</span> Stage 2: Ranking</h3>
+<p><strong>Purpose:</strong> Rank candidates by relevance to the query</p>
+<p><strong>Techniques:</strong> - <strong>Structural similarity</strong>: Compare structural similarity - <strong>Semantic similarity</strong>: Compare semantic similarity - <strong>Pattern matching</strong>: Score pattern matches - <strong>Multi-criteria ranking</strong>: Combine multiple ranking criteria</p>
+<p><strong>Example:</strong> Rank candidates by structural similarity to query</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>query_structure <span class="op">=</span> extract_structure(query_blueprint)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>ranked_candidates <span class="op">=</span> []</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> artifact_id <span class="kw">in</span> filtered_ids:</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    candidate_structure <span class="op">=</span> load_structure(artifact_id)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    similarity <span class="op">=</span> compute_similarity(query_structure, candidate_structure)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    ranked_candidates.append((artifact_id, similarity))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>ranked_candidates.sort(key<span class="op">=</span><span class="kw">lambda</span> x: x[<span class="dv">1</span>], reverse<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong> Ranked list of artifacts</p>
+</section>
+<section id="stage-3-refinement" class="level3" data-number="21.3.4">
+<h3 data-number="21.3.4" class="anchored" data-anchor-id="stage-3-refinement"><span class="header-section-number">21.3.4</span> Stage 3: Refinement</h3>
+<p><strong>Purpose:</strong> Refine results using more expensive operations</p>
+<p><strong>Techniques:</strong> - <strong>Detailed structural comparison</strong>: Detailed comparison of structures - <strong>Manual review</strong>: Manual review of top results - <strong>Context filtering</strong>: Filter based on additional context - <strong>Validation</strong>: Validate results against criteria</p>
+<p><strong>Example:</strong> Validate top 10 results</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>top_results <span class="op">=</span> ranked_candidates[:<span class="dv">10</span>]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>validated_results <span class="op">=</span> []</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> artifact_id, score <span class="kw">in</span> top_results:</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> validate_result(artifact_id, query):</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>        validated_results.append(artifact_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong> Final, validated results</p>
+</section>
+<section id="pipeline-optimization" class="level3" data-number="21.3.5">
+<h3 data-number="21.3.5" class="anchored" data-anchor-id="pipeline-optimization"><span class="header-section-number">21.3.5</span> Pipeline Optimization</h3>
+<ul>
+<li><p><strong>Early termination</strong>: Stop pipeline if results are satisfactory</p></li>
+<li><p><strong>Adaptive stages</strong>: Adapt pipeline based on results</p></li>
+<li><p><strong>Caching</strong>: Cache intermediate results</p></li>
+<li><p><strong>Parallel execution</strong>: Execute independent stages in parallel</p></li>
+</ul>
+</section>
+</section>
+<section id="retrieval-evaluation" class="level2" data-number="21.4">
+<h2 data-number="21.4" class="anchored" data-anchor-id="retrieval-evaluation"><span class="header-section-number">21.4</span> Retrieval Evaluation</h2>
+<p>To ensure that retrieval systems operate reliably, the dataset defines evaluation procedures for measuring retrieval performance.</p>
+<section id="evaluation-tasks" class="level3" data-number="21.4.1">
+<h3 data-number="21.4.1" class="anchored" data-anchor-id="evaluation-tasks"><span class="header-section-number">21.4.1</span> Evaluation Tasks</h3>
+<section id="architecture-retrieval-benchmark" class="level4" data-number="21.4.1.1">
+<h4 data-number="21.4.1.1" class="anchored" data-anchor-id="architecture-retrieval-benchmark"><span class="header-section-number">21.4.1.1</span> Architecture Retrieval Benchmark</h4>
+<p><strong>Task:</strong> Retrieve blueprints similar to a given architectural query</p>
+<p><strong>Inputs:</strong> - Query blueprint or query specification</p>
+<ul>
+<li>Candidate blueprint corpus</li>
+</ul>
+<p><strong>Outputs:</strong> - Ranked list of blueprint identifiers</p>
+<p><strong>Evaluation Metrics:</strong></p>
+<ul>
+<li><p><strong>Precision@k</strong>: Proportion of relevant results in top-k retrieved artifacts</p>
+<pre><code>Precision@k = |relevant ∩ retrieved| / |retrieved|</code></pre></li>
+<li><p><strong>Recall</strong>: Proportion of relevant artifacts successfully retrieved</p>
+<pre><code>Recall = |relevant ∩ retrieved| / |relevant|</code></pre></li>
+<li><p><strong>Mean Reciprocal Rank (MRR)</strong>: Measures ranking quality</p>
+<pre><code>MRR = mean(1 / rank_of_first_relevant)</code></pre></li>
+<li><p><strong>Normalized Discounted Cumulative Gain (NDCG)</strong>: Measures ranking quality with relevance grades</p></li>
+</ul>
+</section>
+<section id="architecture-classification-benchmark" class="level4" data-number="21.4.1.2">
+<h4 data-number="21.4.1.2" class="anchored" data-anchor-id="architecture-classification-benchmark"><span class="header-section-number">21.4.1.2</span> Architecture Classification Benchmark</h4>
+<p><strong>Task:</strong> Assign taxonomy or quality labels to blueprint instances</p>
+<p><strong>Inputs:</strong> - Blueprint instance representations</p>
+<ul>
+<li>Training label sets</li>
+</ul>
+<p><strong>Outputs:</strong> - Predicted labels for each blueprint instance</p>
+<p><strong>Evaluation Metrics:</strong></p>
+<ul>
+<li><p><strong>Accuracy</strong>: Proportion of correct predictions</p>
+<pre><code>Accuracy = |correct| / |total|</code></pre></li>
+<li><p><strong>Precision and Recall</strong>: For multi-class classification</p>
+<pre><code>Precision_i = TP_i / (TP_i + FP_i)
+Recall_i = TP_i / (TP_i + FN_i)</code></pre></li>
+<li><p><strong>F1 Score</strong>: Harmonic mean of precision and recall</p>
+<pre><code>F1 = 2 * (precision * recall) / (precision + recall)</code></pre></li>
+<li><p><strong>Macro/Micro averages</strong>: Average across classes</p></li>
+</ul>
+</section>
+</section>
+<section id="evaluation-datasets" class="level3" data-number="21.4.2">
+<h3 data-number="21.4.2" class="anchored" data-anchor-id="evaluation-datasets"><span class="header-section-number">21.4.2</span> Evaluation Datasets</h3>
+<section id="training-sets" class="level4" data-number="21.4.2.1">
+<h4 data-number="21.4.2.1" class="anchored" data-anchor-id="training-sets"><span class="header-section-number">21.4.2.1</span> Training Sets</h4>
+<ul>
+<li><p><strong>Purpose</strong>: Train retrieval or classification systems</p></li>
+<li><p><strong>Size</strong>: Typically 60-80% of dataset</p></li>
+<li><p><strong>Characteristics</strong>: Representative of full dataset</p></li>
+</ul>
+</section>
+<section id="validation-sets" class="level4" data-number="21.4.2.2">
+<h4 data-number="21.4.2.2" class="anchored" data-anchor-id="validation-sets"><span class="header-section-number">21.4.2.2</span> Validation Sets</h4>
+<ul>
+<li><p><strong>Purpose</strong>: Tune model parameters and select system configurations</p></li>
+<li><p><strong>Size</strong>: Typically 10-20% of dataset</p></li>
+<li><p><strong>Characteristics</strong>: Representative of full dataset</p></li>
+</ul>
+</section>
+<section id="test-sets" class="level4" data-number="21.4.2.3">
+<h4 data-number="21.4.2.3" class="anchored" data-anchor-id="test-sets"><span class="header-section-number">21.4.2.3</span> Test Sets</h4>
+<ul>
+<li><p><strong>Purpose</strong>: Final performance evaluation</p></li>
+<li><p><strong>Size</strong>: Typically 10-20% of dataset</p></li>
+<li><p><strong>Characteristics:</strong> Not used in training or validation</p></li>
+</ul>
+</section>
+<section id="gold-sets" class="level4" data-number="21.4.2.4">
+<h4 data-number="21.4.2.4" class="anchored" data-anchor-id="gold-sets"><span class="header-section-number">21.4.2.4</span> Gold Sets</h4>
+<ul>
+<li><p><strong>Purpose</strong>: High-confidence ground truth for evaluation</p></li>
+<li><p><strong>Size</strong>: Smaller subset with human validation</p></li>
+<li><p><strong>Characteristics:</strong> Highest quality artifacts</p></li>
+</ul>
+</section>
+</section>
+<section id="evaluation-procedure" class="level3" data-number="21.4.3">
+<h3 data-number="21.4.3" class="anchored" data-anchor-id="evaluation-procedure"><span class="header-section-number">21.4.3</span> Evaluation Procedure</h3>
+<ol type="1">
+<li><p><strong>Split dataset</strong>: Split dataset into training, validation, and test sets</p></li>
+<li><p><strong>Train system</strong>: Train retrieval or classification system on training set</p></li>
+<li><p><strong>Tune parameters</strong>: Tune parameters on validation set</p></li>
+<li><p><strong>Evaluate</strong>: Evaluate on test set using defined metrics</p></li>
+<li><p><strong>Report results</strong>: Report metrics and analysis</p></li>
+</ol>
+</section>
+</section>
+<section id="summary" class="level2" data-number="21.5">
+<h2 data-number="21.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">21.5</span> Summary</h2>
+<p>The indexing and retrieval interfaces described in this chapter transform the dataset from a passive storage system into an <strong>interactive architecture knowledge base</strong>, enabling efficient exploration and analysis of architectural structures across the corpus.</p>
+<p>The retrieval infrastructure includes:</p>
+<ul>
+<li><p><strong>Keyword index</strong>: Metadata-based filtering and search</p></li>
+<li><p><strong>Structural index</strong>: Graph-based structural queries</p></li>
+<li><p><strong>Semantic index</strong>: Embedding-based semantic similarity (optional)</p></li>
+<li><p><strong>Multi-stage retrieval</strong>: Combining multiple retrieval mechanisms</p></li>
+<li><p><strong>Evaluation procedures</strong>: Standardized evaluation of retrieval performance</p></li>
+</ul>
+<p>These interfaces enable:</p>
+<ul>
+<li><p><strong>Efficient search</strong>: Fast and accurate retrieval of architectural artifacts</p></li>
+<li><p><strong>Flexible queries</strong>: Support for diverse query types</p></li>
+<li><p><strong>Scalable performance</strong>: Performance that scales with dataset size</p></li>
+<li><p><strong>Measurable quality</strong>: Standardized evaluation of retrieval quality</p></li>
+</ul>
+<p>By providing comprehensive indexing and retrieval capabilities, the dataset becomes a powerful tool for architectural exploration, analysis, and intelligence.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter14.html" class="pagination-link" aria-label="Storage Model: Files, DB, Graph">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter16.html" class="pagination-link" aria-label="Dataset APIs &amp; Query Contracts">
+        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

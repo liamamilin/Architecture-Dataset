@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Normalization &amp; Canonicalization Pipeline – Architecture_Dataset</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter10.html" rel="next">
+<link href="./chapter8.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter9.html">Part III: Infrastructure</a></li><li class="breadcrumb-item"><a href="./chapter9.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Dataset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture_Dataset</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Data Is the Bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title"><strong>Reader Contract</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title"><strong>Notation</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DatasetasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dataset as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Schemas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pattern Entry Schema (Catalog View)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Evaluation Artifact Schema</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linkage Objects: Connecting the Corpus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Infrastructure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Governance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: Usage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Splits, Benchmarks, and Gold Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI: Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Dataset Object Schemas v0.1 (YAML/JSON)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Storage Layout Standard (Repository / Dataset Directory)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Index Fields &amp; Query Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Label Taxonomy v0.1 (Types / Tags / Levels)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — Benchmark Task Definitions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Drift Monitoring Checklist</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Sample Dataset Release (Mini Corpus: 50 Blueprints + 30 Patterns)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-need-for-normalization" id="toc-the-need-for-normalization" class="nav-link active" data-scroll-target="#the-need-for-normalization"><span class="header-section-number">15.1</span> The Need for Normalization</a>
+  <ul class="collapse">
+  <li><a href="#source-heterogeneity" id="toc-source-heterogeneity" class="nav-link" data-scroll-target="#source-heterogeneity"><span class="header-section-number">15.1.1</span> Source Heterogeneity</a></li>
+  <li><a href="#extraction-variability" id="toc-extraction-variability" class="nav-link" data-scroll-target="#extraction-variability"><span class="header-section-number">15.1.2</span> Extraction Variability</a></li>
+  <li><a href="#representation-inconsistency" id="toc-representation-inconsistency" class="nav-link" data-scroll-target="#representation-inconsistency"><span class="header-section-number">15.1.3</span> Representation Inconsistency</a></li>
+  </ul></li>
+  <li><a href="#pipeline-architecture" id="toc-pipeline-architecture" class="nav-link" data-scroll-target="#pipeline-architecture"><span class="header-section-number">15.2</span> Pipeline Architecture</a>
+  <ul class="collapse">
+  <li><a href="#pipeline-overview" id="toc-pipeline-overview" class="nav-link" data-scroll-target="#pipeline-overview"><span class="header-section-number">15.2.1</span> Pipeline Overview</a></li>
+  <li><a href="#pipeline-properties" id="toc-pipeline-properties" class="nav-link" data-scroll-target="#pipeline-properties"><span class="header-section-number">15.2.2</span> Pipeline Properties</a></li>
+  </ul></li>
+  <li><a href="#schema-normalization" id="toc-schema-normalization" class="nav-link" data-scroll-target="#schema-normalization"><span class="header-section-number">15.3</span> Schema Normalization</a>
+  <ul class="collapse">
+  <li><a href="#why-schema-normalization-matters" id="toc-why-schema-normalization-matters" class="nav-link" data-scroll-target="#why-schema-normalization-matters"><span class="header-section-number">15.3.1</span> Why Schema Normalization Matters</a></li>
+  <li><a href="#normalization-process" id="toc-normalization-process" class="nav-link" data-scroll-target="#normalization-process"><span class="header-section-number">15.3.2</span> Normalization Process</a></li>
+  <li><a href="#schema-normalization-examples" id="toc-schema-normalization-examples" class="nav-link" data-scroll-target="#schema-normalization-examples"><span class="header-section-number">15.3.3</span> Schema Normalization Examples</a></li>
+  </ul></li>
+  <li><a href="#semantic-normalization" id="toc-semantic-normalization" class="nav-link" data-scroll-target="#semantic-normalization"><span class="header-section-number">15.4</span> Semantic Normalization</a>
+  <ul class="collapse">
+  <li><a href="#why-semantic-normalization-matters" id="toc-why-semantic-normalization-matters" class="nav-link" data-scroll-target="#why-semantic-normalization-matters"><span class="header-section-number">15.4.1</span> Why Semantic Normalization Matters</a></li>
+  <li><a href="#normalization-operations" id="toc-normalization-operations" class="nav-link" data-scroll-target="#normalization-operations"><span class="header-section-number">15.4.2</span> Normalization Operations</a></li>
+  <li><a href="#semantic-normalization-examples" id="toc-semantic-normalization-examples" class="nav-link" data-scroll-target="#semantic-normalization-examples"><span class="header-section-number">15.4.3</span> Semantic Normalization Examples</a></li>
+  </ul></li>
+  <li><a href="#deduplication" id="toc-deduplication" class="nav-link" data-scroll-target="#deduplication"><span class="header-section-number">15.5</span> Deduplication</a>
+  <ul class="collapse">
+  <li><a href="#why-deduplication-matters" id="toc-why-deduplication-matters" class="nav-link" data-scroll-target="#why-deduplication-matters"><span class="header-section-number">15.5.1</span> Why Deduplication Matters</a></li>
+  <li><a href="#deduplication-strategies" id="toc-deduplication-strategies" class="nav-link" data-scroll-target="#deduplication-strategies"><span class="header-section-number">15.5.2</span> Deduplication Strategies</a></li>
+  <li><a href="#deduplication-examples" id="toc-deduplication-examples" class="nav-link" data-scroll-target="#deduplication-examples"><span class="header-section-number">15.5.3</span> Deduplication Examples</a></li>
+  </ul></li>
+  <li><a href="#variant-handling" id="toc-variant-handling" class="nav-link" data-scroll-target="#variant-handling"><span class="header-section-number">15.6</span> Variant Handling</a>
+  <ul class="collapse">
+  <li><a href="#why-variant-handling-matters" id="toc-why-variant-handling-matters" class="nav-link" data-scroll-target="#why-variant-handling-matters"><span class="header-section-number">15.6.1</span> Why Variant Handling Matters</a></li>
+  <li><a href="#variant-organization" id="toc-variant-organization" class="nav-link" data-scroll-target="#variant-organization"><span class="header-section-number">15.6.2</span> Variant Organization</a></li>
+  <li><a href="#variant-representation" id="toc-variant-representation" class="nav-link" data-scroll-target="#variant-representation"><span class="header-section-number">15.6.3</span> Variant Representation</a></li>
+  <li><a href="#variant-examples" id="toc-variant-examples" class="nav-link" data-scroll-target="#variant-examples"><span class="header-section-number">15.6.4</span> Variant Examples</a></li>
+  </ul></li>
+  <li><a href="#evidence-normalization" id="toc-evidence-normalization" class="nav-link" data-scroll-target="#evidence-normalization"><span class="header-section-number">15.7</span> Evidence Normalization</a>
+  <ul class="collapse">
+  <li><a href="#why-evidence-normalization-matters" id="toc-why-evidence-normalization-matters" class="nav-link" data-scroll-target="#why-evidence-normalization-matters"><span class="header-section-number">15.7.1</span> Why Evidence Normalization Matters</a></li>
+  <li><a href="#normalization-components" id="toc-normalization-components" class="nav-link" data-scroll-target="#normalization-components"><span class="header-section-number">15.7.2</span> Normalization Components</a></li>
+  <li><a href="#evidence-normalization-examples" id="toc-evidence-normalization-examples" class="nav-link" data-scroll-target="#evidence-normalization-examples"><span class="header-section-number">15.7.3</span> Evidence Normalization Examples</a></li>
+  </ul></li>
+  <li><a href="#pipeline-configuration" id="toc-pipeline-configuration" class="nav-link" data-scroll-target="#pipeline-configuration"><span class="header-section-number">15.8</span> Pipeline Configuration</a>
+  <ul class="collapse">
+  <li><a href="#configuration-parameters" id="toc-configuration-parameters" class="nav-link" data-scroll-target="#configuration-parameters"><span class="header-section-number">15.8.1</span> Configuration Parameters</a></li>
+  <li><a href="#pipeline-orchestration" id="toc-pipeline-orchestration" class="nav-link" data-scroll-target="#pipeline-orchestration"><span class="header-section-number">15.8.2</span> Pipeline Orchestration</a></li>
+  <li><a href="#pipeline-monitoring" id="toc-pipeline-monitoring" class="nav-link" data-scroll-target="#pipeline-monitoring"><span class="header-section-number">15.8.3</span> Pipeline Monitoring</a></li>
+  </ul></li>
+  <li><a href="#pipeline-quality-assurance" id="toc-pipeline-quality-assurance" class="nav-link" data-scroll-target="#pipeline-quality-assurance"><span class="header-section-number">15.9</span> Pipeline Quality Assurance</a>
+  <ul class="collapse">
+  <li><a href="#validation-checks-1" id="toc-validation-checks-1" class="nav-link" data-scroll-target="#validation-checks-1"><span class="header-section-number">15.9.1</span> Validation Checks</a></li>
+  <li><a href="#manual-review" id="toc-manual-review" class="nav-link" data-scroll-target="#manual-review"><span class="header-section-number">15.9.2</span> Manual Review</a></li>
+  <li><a href="#continuous-improvement" id="toc-continuous-improvement" class="nav-link" data-scroll-target="#continuous-improvement"><span class="header-section-number">15.9.3</span> Continuous Improvement</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">15.10</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter9.html">Part III: Infrastructure</a></li><li class="breadcrumb-item"><a href="./chapter9.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Artifacts entering the dataset originate from heterogeneous sources and extraction processes.<br>
+As a result, the initial representations of architectural structures may contain inconsistencies in field naming, entity definitions, structural representations, and evidence formats.</p>
+<p>To ensure that artifacts stored in the dataset remain comparable and analyzable, all extracted objects must pass through a <strong>normalization and canonicalization pipeline</strong>.</p>
+<p>The purpose of this pipeline is to transform heterogeneous representations into a consistent canonical form that aligns with the dataset schema and ontology definitions.</p>
+<section id="the-need-for-normalization" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="the-need-for-normalization"><span class="header-section-number">15.1</span> The Need for Normalization</h2>
+<p>Architectural extraction produces artifacts that vary significantly due to:</p>
+<section id="source-heterogeneity" class="level3" data-number="15.1.1">
+<h3 data-number="15.1.1" class="anchored" data-anchor-id="source-heterogeneity"><span class="header-section-number">15.1.1</span> Source Heterogeneity</h3>
+<p>Different repositories have different:</p>
+<ul>
+<li><p><strong>Organizational structures</strong>: Different ways of organizing code, configuration, and documentation</p></li>
+<li><p><strong>Naming conventions</strong>: Different conventions for naming components, interfaces, and workflows</p></li>
+<li><p><strong>Documentation practices</strong>: Different levels and styles of documentation</p></li>
+<li><p><strong>Technology stacks</strong>: Different technologies requiring different extraction approaches</p></li>
+<li><p><strong>Architectural styles</strong>: Different architectural approaches and patterns</p></li>
+</ul>
+<p>This heterogeneity is natural and valuable for diversity, but it creates challenges for systematic analysis.</p>
+</section>
+<section id="extraction-variability" class="level3" data-number="15.1.2">
+<h3 data-number="15.1.2" class="anchored" data-anchor-id="extraction-variability"><span class="header-section-number">15.1.2</span> Extraction Variability</h3>
+<p>Different extraction methods produce different outputs:</p>
+<ul>
+<li><p><strong>Extraction tools</strong>: Different tools may extract different information</p></li>
+<li><p><strong>Extraction algorithms</strong>: Different algorithms may interpret signals differently</p></li>
+<li><p><strong>Extraction configurations</strong>: Different configurations may produce different results</p></li>
+<li><p><strong>Extraction versions</strong>: Different versions of extraction tools may behave differently</p></li>
+<li><p><strong>Human involvement</strong>: Manual extraction may introduce variability</p></li>
+</ul>
+<p>This variability is unavoidable but must be managed to ensure consistency.</p>
+</section>
+<section id="representation-inconsistency" class="level3" data-number="15.1.3">
+<h3 data-number="15.1.3" class="anchored" data-anchor-id="representation-inconsistency"><span class="header-section-number">15.1.3</span> Representation Inconsistency</h3>
+<p>Even with consistent extraction, representations may be inconsistent due to:</p>
+<ul>
+<li><p><strong>Semantic ambiguity</strong>: The same concept may be represented in different ways</p></li>
+<li><p><strong>Incomplete information</strong>: Some artifacts may have incomplete information</p></li>
+<li><p><strong>Ambiguous signals</strong>: Some signals may be open to multiple interpretations</p></li>
+<li><p><strong>Context differences</strong>: Different contexts may require different representations</p></li>
+</ul>
+<p>These inconsistencies must be resolved to enable meaningful comparison and analysis.</p>
+</section>
+</section>
+<section id="pipeline-architecture" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="pipeline-architecture"><span class="header-section-number">15.2</span> Pipeline Architecture</h2>
+<p>The normalization and canonicalization pipeline is organized into several stages, each addressing specific types of inconsistency.</p>
+<section id="pipeline-overview" class="level3" data-number="15.2.1">
+<h3 data-number="15.2.1" class="anchored" data-anchor-id="pipeline-overview"><span class="header-section-number">15.2.1</span> Pipeline Overview</h3>
+<pre><code>Raw Extraction
+    ↓
+Schema Normalization
+    ↓
+Semantic Normalization
+    ↓
+Deduplication
+    ↓
+Variant Handling
+    ↓
+Evidence Normalization
+    ↓
+Canonical Artifact</code></pre>
+<p>Each stage processes artifacts in sequence, with outputs from one stage serving as inputs to the next.</p>
+</section>
+<section id="pipeline-properties" class="level3" data-number="15.2.2">
+<h3 data-number="15.2.2" class="anchored" data-anchor-id="pipeline-properties"><span class="header-section-number">15.2.2</span> Pipeline Properties</h3>
+<p>The pipeline has several important properties:</p>
+<ul>
+<li><p><strong>Deterministic</strong>: Given the same input, the pipeline produces the same output</p></li>
+<li><p><strong>Reversible</strong>: Each transformation is logged and can be reversed if needed</p></li>
+<li><p><strong>Explainable</strong>: Each transformation includes an explanation of why it was performed</p></li>
+<li><p><strong>Validatable</strong>: Each stage includes validation checks</p></li>
+<li><p><strong>Configurable</strong>: Pipeline behavior can be configured without changing code</p></li>
+</ul>
+<p>These properties ensure the pipeline is reliable, transparent, and adaptable.</p>
+</section>
+</section>
+<section id="schema-normalization" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="schema-normalization"><span class="header-section-number">15.3</span> Schema Normalization</h2>
+<p>The first stage of the pipeline ensures that extracted artifacts conform to the structural requirements of the dataset schema.</p>
+<section id="why-schema-normalization-matters" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="why-schema-normalization-matters"><span class="header-section-number">15.3.1</span> Why Schema Normalization Matters</h3>
+<p>Schema normalization addresses:</p>
+<ul>
+<li><p><strong>Structural inconsistency</strong>: Different artifacts may have different structures</p></li>
+<li><p><strong>Missing fields</strong>: Some artifacts may be missing required fields</p></li>
+<li><p><strong>Extra fields</strong>: Some artifacts may have unexpected fields</p></li>
+<li><p><strong>Data type mismatches</strong>: Fields may have incorrect data types</p></li>
+<li><p><strong>Naming inconsistencies</strong>: Fields may use different naming conventions</p></li>
+</ul>
+<p>Without schema normalization, artifacts cannot be reliably indexed, queried, or compared.</p>
+</section>
+<section id="normalization-process" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="normalization-process"><span class="header-section-number">15.3.2</span> Normalization Process</h3>
+<section id="field-name-mapping" class="level4" data-number="15.3.2.1">
+<h4 data-number="15.3.2.1" class="anchored" data-anchor-id="field-name-mapping"><span class="header-section-number">15.3.2.1</span> Field Name Mapping</h4>
+<p>Map field names to standardized schema:</p>
+<ul>
+<li><p><strong>Synonym resolution</strong>: Map synonymous field names to canonical names</p></li>
+<li><p><strong>Case normalization</strong>: Normalize case to match schema conventions</p></li>
+<li><p><strong>Delimiter normalization</strong>: Normalize delimiters (e.g., underscores, hyphens, camelCase)</p></li>
+<li><p><strong>Spelling correction</strong>: Correct common spelling variations</p></li>
+</ul>
+<p>Example: Map <code>component_name</code>, <code>ComponentName</code>, <code>component-name</code> all to <code>component_id</code>.</p>
+</section>
+<section id="data-type-conversion" class="level4" data-number="15.3.2.2">
+<h4 data-number="15.3.2.2" class="anchored" data-anchor-id="data-type-conversion"><span class="header-section-number">15.3.2.2</span> Data Type Conversion</h4>
+<p>Convert field values to correct data types:</p>
+<ul>
+<li><p><strong>String normalization</strong>: Normalize string formats (e.g., trimming, casing)</p></li>
+<li><p><strong>Numeric conversion</strong>: Convert strings to numeric types where appropriate</p></li>
+<li><p><strong>Boolean conversion</strong>: Convert various boolean representations to canonical form</p></li>
+<li><p><strong>Date/time normalization</strong>: Normalize date/time formats</p></li>
+<li><p><strong>Array normalization</strong>: Normalize array representations (e.g., JSON, YAML, comma-separated)</p></li>
+</ul>
+<p>Example: Convert <code>true</code>, <code>True</code>, <code>TRUE</code>, <code>1</code>, <code>yes</code> all to <code>true</code> (boolean).</p>
+</section>
+<section id="structure-reorganization" class="level4" data-number="15.3.2.3">
+<h4 data-number="15.3.2.3" class="anchored" data-anchor-id="structure-reorganization"><span class="header-section-number">15.3.2.3</span> Structure Reorganization</h4>
+<p>Reorganize structures to match schema:</p>
+<ul>
+<li><p><strong>Nesting adjustments</strong>: Adjust nesting levels to match schema</p></li>
+<li><p><strong>Array conversion</strong>: Convert singleton values to arrays or vice versa as required</p></li>
+<li><p><strong>Object flattening</strong>: Flatten nested objects or add nesting as required</p></li>
+<li><p><strong>Missing field insertion</strong>: Insert default values for missing optional fields</p></li>
+<li><p><strong>Extra field handling</strong>: Remove or relocate extra fields</p></li>
+</ul>
+<p>Example: Ensure all component objects are in a <code>components</code> array rather than top-level fields.</p>
+</section>
+<section id="validation-checks" class="level4" data-number="15.3.2.4">
+<h4 data-number="15.3.2.4" class="anchored" data-anchor-id="validation-checks"><span class="header-section-number">15.3.2.4</span> Validation Checks</h4>
+<p>Perform validation to ensure compliance:</p>
+<ul>
+<li><p><strong>Required field validation</strong>: Ensure all required fields are present</p></li>
+<li><p><strong>Data type validation</strong>: Ensure field values match expected types</p></li>
+<li><p><strong>Value range validation</strong>: Ensure numeric values are within valid ranges</p></li>
+<li><p><strong>Format validation</strong>: Ensure fields match required formats (e.g., UUIDs, URLs)</p></li>
+<li><p><strong>Schema version validation</strong>: Ensure artifacts match current schema version</p></li>
+</ul>
+<p>Validation failures trigger error handling or correction procedures.</p>
+</section>
+</section>
+<section id="schema-normalization-examples" class="level3" data-number="15.3.3">
+<h3 data-number="15.3.3" class="anchored" data-anchor-id="schema-normalization-examples"><span class="header-section-number">15.3.3</span> Schema Normalization Examples</h3>
+<section id="example-1-field-name-mapping" class="level4" data-number="15.3.3.1">
+<h4 data-number="15.3.3.1" class="anchored" data-anchor-id="example-1-field-name-mapping"><span class="header-section-number">15.3.3.1</span> Example 1: Field Name Mapping</h4>
+<p><strong>Input:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"ComponentName"</span><span class="fu">:</span> <span class="st">"AuthService"</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"comp_type"</span><span class="fu">:</span> <span class="st">"service"</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"port-num"</span><span class="fu">:</span> <span class="dv">8080</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"component_id"</span><span class="fu">:</span> <span class="st">"AuthService"</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"component_type"</span><span class="fu">:</span> <span class="st">"service"</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"port"</span><span class="fu">:</span> <span class="dv">8080</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="example-2-data-type-conversion" class="level4" data-number="15.3.3.2">
+<h4 data-number="15.3.3.2" class="anchored" data-anchor-id="example-2-data-type-conversion"><span class="header-section-number">15.3.3.2</span> Example 2: Data Type Conversion</h4>
+<p><strong>Input:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"enabled"</span><span class="fu">:</span> <span class="st">"yes"</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"timeout"</span><span class="fu">:</span> <span class="st">"30"</span><span class="fu">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"retries"</span><span class="fu">:</span> <span class="fl">3.5</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"enabled"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"timeout"</span><span class="fu">:</span> <span class="dv">30</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"retries"</span><span class="fu">:</span> <span class="dv">3</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="example-3-structure-reorganization" class="level4" data-number="15.3.3.3">
+<h4 data-number="15.3.3.3" class="anchored" data-anchor-id="example-3-structure-reorganization"><span class="header-section-number">15.3.3.3</span> Example 3: Structure Reorganization</h4>
+<p><strong>Input:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"service_1"</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">"name"</span><span class="fu">:</span> <span class="st">"Auth"</span><span class="fu">,</span> <span class="dt">"port"</span><span class="fu">:</span> <span class="dv">8080</span><span class="fu">},</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"service_2"</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">"name"</span><span class="fu">:</span> <span class="st">"DB"</span><span class="fu">,</span> <span class="dt">"port"</span><span class="fu">:</span> <span class="dv">5432</span><span class="fu">}</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"components"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"component_id"</span><span class="fu">:</span> <span class="st">"Auth"</span><span class="fu">,</span> <span class="dt">"port"</span><span class="fu">:</span> <span class="dv">8080</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"component_id"</span><span class="fu">:</span> <span class="st">"DB"</span><span class="fu">,</span> <span class="dt">"port"</span><span class="fu">:</span> <span class="dv">5432</span><span class="fu">}</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="semantic-normalization" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="semantic-normalization"><span class="header-section-number">15.4</span> Semantic Normalization</h2>
+<p>Beyond structural differences, extracted artifacts may contain semantic variations.</p>
+<p>Different systems may use distinct terms to describe equivalent architectural concepts.<br>
+For example, similar component roles may appear under different names across repositories.</p>
+<section id="why-semantic-normalization-matters" class="level3" data-number="15.4.1">
+<h3 data-number="15.4.1" class="anchored" data-anchor-id="why-semantic-normalization-matters"><span class="header-section-number">15.4.1</span> Why Semantic Normalization Matters</h3>
+<p>Semantic normalization resolves:</p>
+<ul>
+<li><p><strong>Vocabulary differences</strong>: Different terms for the same concept</p></li>
+<li><p><strong>Ambiguity</strong>: Terms with multiple possible meanings</p></li>
+<li><p><strong>Inconsistent classification</strong>: Inconsistent categorization of similar entities</p></li>
+<li><p><strong>Ontology drift</strong>: Evolving vocabulary over time</p></li>
+</ul>
+<p>Without semantic normalization, queries and analysis may miss relevant artifacts due to terminology differences.</p>
+</section>
+<section id="normalization-operations" class="level3" data-number="15.4.2">
+<h3 data-number="15.4.2" class="anchored" data-anchor-id="normalization-operations"><span class="header-section-number">15.4.2</span> Normalization Operations</h3>
+<section id="synonym-consolidation" class="level4" data-number="15.4.2.1">
+<h4 data-number="15.4.2.1" class="anchored" data-anchor-id="synonym-consolidation"><span class="header-section-number">15.4.2.1</span> Synonym Consolidation</h4>
+<p>Map synonymous terms to canonical terms:</p>
+<ul>
+<li><p><strong>Predefined synonym sets</strong>: Maintain mappings of known synonyms</p></li>
+<li><p><strong>Contextual disambiguation</strong>: Use context to resolve ambiguous synonyms</p></li>
+<li><p><strong>Domain-specific mappings</strong>: Different mappings for different domains</p></li>
+<li><p><strong>Automatic discovery</strong>: Discover new synonyms through similarity analysis</p></li>
+</ul>
+<p>Example: Map <code>gateway</code>, <code>api-gateway</code>, <code>proxy</code>, <code>reverse-proxy</code> all to <code>api_gateway</code>.</p>
+</section>
+<section id="ontology-based-entity-mapping" class="level4" data-number="15.4.2.2">
+<h4 data-number="15.4.2.2" class="anchored" data-anchor-id="ontology-based-entity-mapping"><span class="header-section-number">15.4.2.2</span> Ontology-Based Entity Mapping</h4>
+<p>Map entities to standardized ontology concepts:</p>
+<ul>
+<li><p><strong>Entity type mapping</strong>: Map identified entities to ontology entity types</p></li>
+<li><p><strong>Role mapping</strong>: Map component roles to standardized role classifications</p></li>
+<li><p><strong>Relationship mapping</strong>: Map relationships to standardized relationship types</p></li>
+<li><p><strong>Constraint mapping</strong>: Map constraints to standardized constraint types</p></li>
+</ul>
+<p>Example: Map a component with HTTP port and routing to <code>api_gateway</code> entity type.</p>
+</section>
+<section id="structural-equivalence-detection" class="level4" data-number="15.4.2.3">
+<h4 data-number="15.4.2.3" class="anchored" data-anchor-id="structural-equivalence-detection"><span class="header-section-number">15.4.2.3</span> Structural Equivalence Detection</h4>
+<p>Identify structurally equivalent but differently represented entities:</p>
+<ul>
+<li><p><strong>Fingerprinting</strong>: Compute structural fingerprints for comparison</p></li>
+<li><p><strong>Graph matching</strong>: Identify isomorphic subgraphs</p></li>
+<li><p><strong>Pattern matching</strong>: Identify entities matching canonical patterns</p></li>
+<li><p><strong>Machine learning</strong>: Use ML to detect equivalence in complex cases</p></li>
+</ul>
+<p>Example: Identify that a “load balancer” and “traffic distributor” are structurally equivalent.</p>
+</section>
+<section id="contextual-resolution" class="level4" data-number="15.4.2.4">
+<h4 data-number="15.4.2.4" class="anchored" data-anchor-id="contextual-resolution"><span class="header-section-number">15.4.2.4</span> Contextual Resolution</h4>
+<p>Use context to resolve ambiguous terms:</p>
+<ul>
+<li><p><strong>Local context</strong>: Use surrounding structure to disambiguate</p></li>
+<li><p><strong>Domain context</strong>: Use domain knowledge to resolve ambiguities</p></li>
+<li><p><strong>Cross-reference context</strong>: Use references to other entities for disambiguation</p></li>
+<li><p><strong>Historical context</strong>: Use historical data to resolve persistent ambiguities</p></li>
+</ul>
+<p>Example: Resolve “service” as <code>microservice</code> in a distributed system context, or as <code>web_service</code> in a monolithic context.</p>
+</section>
+</section>
+<section id="semantic-normalization-examples" class="level3" data-number="15.4.3">
+<h3 data-number="15.4.3" class="anchored" data-anchor-id="semantic-normalization-examples"><span class="header-section-number">15.4.3</span> Semantic Normalization Examples</h3>
+<section id="example-1-synonym-consolidation" class="level4" data-number="15.4.3.1">
+<h4 data-number="15.4.3.1" class="anchored" data-anchor-id="example-1-synonym-consolidation"><span class="header-section-number">15.4.3.1</span> Example 1: Synonym Consolidation</h4>
+<p><strong>Input:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"components"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"name"</span><span class="fu">:</span> <span class="st">"Auth"</span><span class="fu">,</span> <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"auth-service"</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"name"</span><span class="fu">:</span> <span class="st">"User"</span><span class="fu">,</span> <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"user-service"</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"name"</span><span class="fu">:</span> <span class="st">"Payment"</span><span class="fu">,</span> <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"payment-microservice"</span><span class="fu">}</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"components"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"component_id"</span><span class="fu">:</span> <span class="st">"Auth"</span><span class="fu">,</span> <span class="dt">"component_type"</span><span class="fu">:</span> <span class="st">"microservice"</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"component_id"</span><span class="fu">:</span> <span class="st">"User"</span><span class="fu">,</span> <span class="dt">"component_type"</span><span class="fu">:</span> <span class="st">"microservice"</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">"component_id"</span><span class="fu">:</span> <span class="st">"Payment"</span><span class="fu">,</span> <span class="dt">"component_type"</span><span class="fu">:</span> <span class="st">"microservice"</span><span class="fu">}</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="example-2-role-mapping" class="level4" data-number="15.4.3.2">
+<h4 data-number="15.4.3.2" class="anchored" data-anchor-id="example-2-role-mapping"><span class="header-section-number">15.4.3.2</span> Example 2: Role Mapping</h4>
+<p><strong>Input:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"component"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"name"</span><span class="fu">:</span> <span class="st">"Router"</span><span class="fu">,</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"function"</span><span class="fu">:</span> <span class="st">"routes requests to backend services"</span><span class="fu">,</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"port"</span><span class="fu">:</span> <span class="dv">8080</span><span class="fu">,</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"has_routing_table"</span><span class="fu">:</span> <span class="kw">true</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"component"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"component_id"</span><span class="fu">:</span> <span class="st">"Router"</span><span class="fu">,</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"component_type"</span><span class="fu">:</span> <span class="st">"api_gateway"</span><span class="fu">,</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"role"</span><span class="fu">:</span> <span class="st">"request_routing"</span><span class="fu">,</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"capabilities"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"http_endpoint"</span><span class="ot">,</span> <span class="st">"routing"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"port"</span><span class="fu">:</span> <span class="dv">8080</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="deduplication" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="deduplication"><span class="header-section-number">15.5</span> Deduplication</h2>
+<p>During repository sampling and extraction, structurally similar or nearly identical blueprints may be produced from different repositories or system versions.</p>
+<p>Without additional processing, such near-duplicates can distort dataset statistics and reduce analytical diversity.</p>
+<section id="why-deduplication-matters" class="level3" data-number="15.5.1">
+<h3 data-number="15.5.1" class="anchored" data-anchor-id="why-deduplication-matters"><span class="header-section-number">15.5.1</span> Why Deduplication Matters</h3>
+<p>Deduplication addresses:</p>
+<ul>
+<li><p><strong>Statistical bias</strong>: Overrepresentation of similar structures skews statistical analysis</p></li>
+<li><p><strong>Storage inefficiency</strong>: Storing many nearly identical artifacts wastes storage</p></li>
+<li><p><strong>Processing overhead</strong>: Processing many similar artifacts is inefficient</p></li>
+<li><p><strong>Misleading diversity</strong>: Apparent diversity that is not actually present</p></li>
+</ul>
+</section>
+<section id="deduplication-strategies" class="level3" data-number="15.5.2">
+<h3 data-number="15.5.2" class="anchored" data-anchor-id="deduplication-strategies"><span class="header-section-number">15.5.2</span> Deduplication Strategies</h3>
+<section id="structural-similarity-analysis" class="level4" data-number="15.5.2.1">
+<h4 data-number="15.5.2.1" class="anchored" data-anchor-id="structural-similarity-analysis"><span class="header-section-number">15.5.2.1</span> Structural Similarity Analysis</h4>
+<p>Compute structural similarity between artifacts:</p>
+<ul>
+<li><p><strong>Graph similarity</strong>: Compare dependency graphs and component structures</p></li>
+<li><p><strong>Component similarity</strong>: Compare component counts, types, and roles</p></li>
+<li><p><strong>Interface similarity</strong>: Compare interface definitions and signatures</p></li>
+<li><p><strong>Workflow similarity</strong>: Compare workflow structures and patterns</p></li>
+<li><p><strong>Pattern similarity</strong>: Compare patterns present in artifacts</p></li>
+</ul>
+<p>Similarity scores range from 0.0 (no similarity) to 1.0 (identical).</p>
+</section>
+<section id="threshold-based-filtering" class="level4" data-number="15.5.2.2">
+<h4 data-number="15.5.2.2" class="anchored" data-anchor-id="threshold-based-filtering"><span class="header-section-number">15.5.2.2</span> Threshold-Based Filtering</h4>
+<p>Apply similarity thresholds to identify duplicates:</p>
+<ul>
+<li><p><strong>High similarity threshold (e.g., 0.95+)</strong>: Consider artifacts as duplicates</p></li>
+<li><p><strong>Medium similarity threshold (e.g., 0.8-0.95)</strong>: Flag for manual review</p></li>
+<li><p><strong>Low similarity (e.g., &lt; 0.8)</strong>: Consider artifacts as distinct</p></li>
+</ul>
+<p>Thresholds are configurable based on dataset requirements.</p>
+</section>
+<section id="cluster-based-consolidation" class="level4" data-number="15.5.2.3">
+<h4 data-number="15.5.2.3" class="anchored" data-anchor-id="cluster-based-consolidation"><span class="header-section-number">15.5.2.3</span> Cluster-Based Consolidation</h4>
+<p>Group similar artifacts into clusters:</p>
+<ul>
+<li><p><strong>Hierarchical clustering</strong>: Build clusters based on similarity</p></li>
+<li><p><strong>K-means clustering</strong>: Cluster artifacts into k groups based on features</p></li>
+<li><p><strong>Density-based clustering</strong>: Identify clusters of high density</p></li>
+<li><p><strong>Graph-based clustering</strong>: Find connected components in similarity graph</p></li>
+</ul>
+<p>Within each cluster, select representative artifacts and de-duplicate others.</p>
+</section>
+<section id="fingerprint-based-detection" class="level4" data-number="15.5.2.4">
+<h4 data-number="15.5.2.4" class="anchored" data-anchor-id="fingerprint-based-detection"><span class="header-section-number">15.5.2.4</span> Fingerprint-Based Detection</h4>
+<p>Use structural fingerprints for fast duplicate detection:</p>
+<ul>
+<li><p><strong>Hash-based fingerprints</strong>: Compute hashes of structural features</p></li>
+<li><p><strong>MinHash</strong>: Use MinHash for efficient similarity estimation</p></li>
+<li><p><strong>LSH (Locality-Sensitive Hashing)</strong>: Use LSH for fast near-duplicate detection</p></li>
+<li><p><strong>Bloom filters</strong>: Use Bloom filters for membership testing</p></li>
+</ul>
+<p>Fingerprint-based methods enable efficient detection at scale.</p>
+</section>
+</section>
+<section id="deduplication-examples" class="level3" data-number="15.5.3">
+<h3 data-number="15.5.3" class="anchored" data-anchor-id="deduplication-examples"><span class="header-section-number">15.5.3</span> Deduplication Examples</h3>
+<section id="example-1-near-duplicate-detection" class="level4" data-number="15.5.3.1">
+<h4 data-number="15.5.3.1" class="anchored" data-anchor-id="example-1-near-duplicate-detection"><span class="header-section-number">15.5.3.1</span> Example 1: Near-Duplicate Detection</h4>
+<p>Two blueprints are structurally similar:</p>
+<p><strong>Blueprint A:</strong> - 3 microservices (Auth, User, Payment) - All use REST API - All connect to PostgreSQL database - Circuit breaker pattern on all services</p>
+<p><strong>Blueprint B:</strong> - 3 microservices (Authentication, UserService, BillingService) - All use REST API - All connect to PostgreSQL database - Circuit breaker pattern on all services</p>
+<p>Similarity score: 0.92 → Flag for manual review</p>
+</section>
+<section id="example-2-duplicate-elimination" class="level4" data-number="15.5.3.2">
+<h4 data-number="15.5.3.2" class="anchored" data-anchor-id="example-2-duplicate-elimination"><span class="header-section-number">15.5.3.2</span> Example 2: Duplicate Elimination</h4>
+<p>Three blueprints from the same repository at different commits:</p>
+<p><strong>Blueprint v1.0:</strong> - 2 microservices - Basic architecture</p>
+<p><strong>Blueprint v1.1:</strong> - 2 microservices - Same architecture, minor bug fix</p>
+<p><strong>Blueprint v1.2:</strong> - 2 microservices - Same architecture, performance improvement</p>
+<p>Action: Keep only v1.2 as representative, archive v1.0 and v1.1 with lineage links</p>
+</section>
+</section>
+</section>
+<section id="variant-handling" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="variant-handling"><span class="header-section-number">15.6</span> Variant Handling</h2>
+<p>Even when architectural structures share a common foundation, meaningful variations may exist across systems.</p>
+<p>Instead of collapsing these variations into a single representation, the dataset must preserve them in a structured way.</p>
+<section id="why-variant-handling-matters" class="level3" data-number="15.6.1">
+<h3 data-number="15.6.1" class="anchored" data-anchor-id="why-variant-handling-matters"><span class="header-section-number">15.6.1</span> Why Variant Handling Matters</h3>
+<p>Variant handling preserves:</p>
+<ul>
+<li><p><strong>Architectural diversity</strong>: Different approaches to similar problems</p></li>
+<li><p><strong>Context-specific adaptations</strong>: Adaptations to specific contexts or constraints</p></li>
+<li><p><strong>Evolutionary information</strong>: How architectures evolve over time</p></li>
+<li><p><strong>Innovation evidence</strong>: Novel or innovative architectural approaches</p></li>
+</ul>
+<p>Collapsing variants loses valuable information about architectural diversity and adaptation.</p>
+</section>
+<section id="variant-organization" class="level3" data-number="15.6.2">
+<h3 data-number="15.6.2" class="anchored" data-anchor-id="variant-organization"><span class="header-section-number">15.6.2</span> Variant Organization</h3>
+<section id="families" class="level4" data-number="15.6.2.1">
+<h4 data-number="15.6.2.1" class="anchored" data-anchor-id="families"><span class="header-section-number">15.6.2.1</span> Families</h4>
+<p>Group related artifacts into families:</p>
+<ul>
+<li><p><strong>Common structure</strong>: All artifacts in a family share a common structural core</p></li>
+<li><p><strong>Canonical pattern</strong>: The canonical representation of the family’s structure</p></li>
+<li><p><strong>Family identifier</strong>: Unique identifier for the family</p></li>
+<li><p><strong>Family metadata</strong>: Information about the family (domain, complexity, etc.)</p></li>
+</ul>
+<p>Families represent the shared structural foundation.</p>
+</section>
+<section id="variants" class="level4" data-number="15.6.2.2">
+<h4 data-number="15.6.2.2" class="anchored" data-anchor-id="variants"><span class="header-section-number">15.6.2.2</span> Variants</h4>
+<p>Represent variations within families:</p>
+<ul>
+<li><p><strong>Variant identifier</strong>: Unique identifier for the variant</p></li>
+<li><p><strong>Differences from canonical</strong>: What makes this variant different</p></li>
+<li><p><strong>Context</strong>: Context in which this variant is used</p></li>
+<li><p><strong>Adaptation type</strong>: Type of variation (scaling, optimization, specialization, etc.)</p></li>
+</ul>
+<p>Variants represent specific instantiations or adaptations.</p>
+</section>
+<section id="variant-types" class="level4" data-number="15.6.2.3">
+<h4 data-number="15.6.2.3" class="anchored" data-anchor-id="variant-types"><span class="header-section-number">15.6.2.3</span> Variant Types</h4>
+<p>Several types of variants may exist:</p>
+<ul>
+<li><p><strong>Scale variants</strong>: Adaptations for different scale requirements</p></li>
+<li><p><strong>Performance variants</strong>: Adaptations for different performance requirements</p></li>
+<li><p><strong>Domain variants</strong>: Adaptations for different domains or use cases</p></li>
+<li><p><strong>Technology variants</strong>: Adaptations for different technology stacks</p></li>
+<li><p><strong>Constraint variants</strong>: Adaptations to specific constraints (e.g., regulatory, resource)</p></li>
+<li><p><strong>Evolutionary variants</strong>: Variants that emerged through evolution</p></li>
+</ul>
+</section>
+</section>
+<section id="variant-representation" class="level3" data-number="15.6.3">
+<h3 data-number="15.6.3" class="anchored" data-anchor-id="variant-representation"><span class="header-section-number">15.6.3</span> Variant Representation</h3>
+<p>Each variant includes:</p>
+<ul>
+<li><p><strong>Family reference</strong>: Which family this variant belongs to</p></li>
+<li><p><strong>Canonical structure</strong>: The canonical structure of the family</p></li>
+<li><p><strong>Modifications</strong>: What modifications distinguish this variant</p></li>
+<li><p><strong>Rationale</strong>: Why this variant exists</p></li>
+<li><p><strong>Context</strong>: Context in which this variant is appropriate</p></li>
+</ul>
+<p>This representation preserves both commonality and variation.</p>
+</section>
+<section id="variant-examples" class="level3" data-number="15.6.4">
+<h3 data-number="15.6.4" class="anchored" data-anchor-id="variant-examples"><span class="header-section-number">15.6.4</span> Variant Examples</h3>
+<section id="example-1-scale-variants" class="level4" data-number="15.6.4.1">
+<h4 data-number="15.6.4.1" class="anchored" data-anchor-id="example-1-scale-variants"><span class="header-section-number">15.6.4.1</span> Example 1: Scale Variants</h4>
+<p><strong>Family: Microservices Architecture</strong></p>
+<p><strong>Canonical Pattern:</strong> - Multiple independent microservices - REST API communication - Service discovery - Load balancing</p>
+<p><strong>Variant: Large-Scale Deployment</strong> - Add service mesh for traffic management - Add distributed tracing - Add rate limiting - Add circuit breakers</p>
+<p><strong>Variant: Small-Scale Deployment</strong> - Simplified service discovery - No service mesh - Minimal monitoring - Basic load balancing</p>
+</section>
+<section id="example-2-domain-variants" class="level4" data-number="15.6.4.2">
+<h4 data-number="15.6.4.2" class="anchored" data-anchor-id="example-2-domain-variants"><span class="header-section-number">15.6.4.2</span> Example 2: Domain Variants</h4>
+<p><strong>Family: Event-Driven Architecture</strong></p>
+<p><strong>Canonical Pattern:</strong> - Event producers and consumers - Event broker - Event storage - Event processing</p>
+<p><strong>Variant: Financial Domain</strong> - Strong consistency guarantees - Event replay capability - Audit logging - Transaction support</p>
+<p><strong>Variant: Social Media Domain</strong> - Eventually consistent - High throughput - Real-time processing - Minimal transaction support</p>
+</section>
+</section>
+</section>
+<section id="evidence-normalization" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="evidence-normalization"><span class="header-section-number">15.7</span> Evidence Normalization</h2>
+<p>Evidence artifacts supporting architectural assertions may originate from a wide range of sources and formats.</p>
+<p>Evidence normalization ensures that all evidence references follow a consistent representation.</p>
+<section id="why-evidence-normalization-matters" class="level3" data-number="15.7.1">
+<h3 data-number="15.7.1" class="anchored" data-anchor-id="why-evidence-normalization-matters"><span class="header-section-number">15.7.1</span> Why Evidence Normalization Matters</h3>
+<p>Evidence normalization enables:</p>
+<ul>
+<li><p><strong>Consistent referencing</strong>: Uniform way to reference evidence</p></li>
+<li><p><strong>Reliable retrieval</strong>: Ability to retrieve evidence reliably</p></li>
+<li><p><strong>Quality assessment</strong>: Ability to assess evidence quality</p></li>
+<li><p><strong>Cross-artifact comparison</strong>: Ability to compare evidence across artifacts</p></li>
+<li><p><strong>Traceability</strong>: Ability to trace assertions back to evidence</p></li>
+</ul>
+</section>
+<section id="normalization-components" class="level3" data-number="15.7.2">
+<h3 data-number="15.7.2" class="anchored" data-anchor-id="normalization-components"><span class="header-section-number">15.7.2</span> Normalization Components</h3>
+<section id="evidence-identifier-normalization" class="level4" data-number="15.7.2.1">
+<h4 data-number="15.7.2.1" class="anchored" data-anchor-id="evidence-identifier-normalization"><span class="header-section-number">15.7.2.1</span> Evidence Identifier Normalization</h4>
+<p>Standardize evidence identifiers:</p>
+<ul>
+<li><p><strong>Identifier format</strong>: Use consistent identifier formats</p></li>
+<li><p><strong>Uniqueness</strong>: Ensure identifiers are unique within the dataset</p></li>
+<li><p><strong>Persistence</strong>: Ensure identifiers remain stable over time</p></li>
+<li><p><strong>Resolvability</strong>: Ensure identifiers can be resolved to evidence</p></li>
+</ul>
+<p>Example: Use UUIDs or content-based hashes for evidence identifiers.</p>
+</section>
+<section id="source-location-normalization" class="level4" data-number="15.7.2.2">
+<h4 data-number="15.7.2.2" class="anchored" data-anchor-id="source-location-normalization"><span class="header-section-number">15.7.2.2</span> Source Location Normalization</h4>
+<p>Standardize evidence source locations:</p>
+<ul>
+<li><p><strong>Repository reference</strong>: Standard way to reference repository</p></li>
+<li><p><strong>Path normalization</strong>: Normalize file paths (absolute vs.&nbsp;relative)</p></li>
+<li><p><strong>Version reference</strong>: Include version or commit reference</p></li>
+<li><p><strong>Locator scheme</strong>: Use consistent locator schemes (e.g., <code>repo://path:line</code>)</p></li>
+</ul>
+<p>Example: <code>repo://github.com/project/config.yaml:15-20@abc123</code></p>
+</section>
+<section id="evidence-category-normalization" class="level4" data-number="15.7.2.3">
+<h4 data-number="15.7.2.3" class="anchored" data-anchor-id="evidence-category-normalization"><span class="header-section-number">15.7.2.3</span> Evidence Category Normalization</h4>
+<p>Standardize evidence categories:</p>
+<ul>
+<li><p><strong>Source code</strong>: Code files implementing the architecture</p></li>
+<li><p><strong>Configuration</strong>: Configuration files (YAML, JSON, properties, etc.)</p></li>
+<li><p><strong>Documentation</strong>: Documentation files describing the architecture</p></li>
+<li><p><strong>Artifacts</strong>: Build artifacts, deployment descriptors, etc.</p></li>
+<li><p><strong>Tests</strong>: Test files that reveal architectural structure</p></li>
+<li><p><strong>Logs</strong>: Runtime logs that reveal architectural behavior</p></li>
+</ul>
+<p>Each category has specific metadata and validation rules.</p>
+</section>
+<section id="signal-type-normalization" class="level4" data-number="15.7.2.4">
+<h4 data-number="15.7.2.4" class="anchored" data-anchor-id="signal-type-normalization"><span class="header-section-number">15.7.2.4</span> Signal Type Normalization</h4>
+<p>Standardize signal types:</p>
+<ul>
+<li><p><strong>Direct signals</strong>: Explicit statements about architecture (e.g., in documentation)</p></li>
+<li><p><strong>Structural signals</strong>: Architectural structure revealed by code organization</p></li>
+<li><p><strong>Behavioral signals</strong>: Architectural behavior revealed by runtime behavior</p></li>
+<li><p><strong>Dependency signals</strong>: Architectural dependencies revealed by import/require statements</p></li>
+<li><p><strong>Configuration signals</strong>: Architectural configuration revealed by config files</p></li>
+</ul>
+<p>Each signal type has different evidential strength and reliability.</p>
+</section>
+<section id="evidential-strength-normalization" class="level4" data-number="15.7.2.5">
+<h4 data-number="15.7.2.5" class="anchored" data-anchor-id="evidential-strength-normalization"><span class="header-section-number">15.7.2.5</span> Evidential Strength Normalization</h4>
+<p>Standardize evidential strength indicators:</p>
+<ul>
+<li><p><strong>Strength scale</strong>: Use consistent scale (e.g., 0.0 to 1.0)</p></li>
+<li><p><strong>Strength criteria</strong>: Define criteria for strength levels</p></li>
+<li><p><strong>Strength computation</strong>: Compute strength consistently</p></li>
+<li><p><strong>Strength confidence</strong>: Track confidence in strength assessments</p></li>
+</ul>
+<p>Example: - <strong>Direct documentation</strong>: 0.9-1.0 (very strong) - <strong>Structural inference</strong>: 0.7-0.9 (strong) - <strong>Behavioral observation</strong>: 0.5-0.7 (moderate) - <strong>Indirect inference</strong>: 0.3-0.5 (weak)</p>
+</section>
+</section>
+<section id="evidence-normalization-examples" class="level3" data-number="15.7.3">
+<h3 data-number="15.7.3" class="anchored" data-anchor-id="evidence-normalization-examples"><span class="header-section-number">15.7.3</span> Evidence Normalization Examples</h3>
+<section id="example-1-source-location-normalization" class="level4" data-number="15.7.3.1">
+<h4 data-number="15.7.3.1" class="anchored" data-anchor-id="example-1-source-location-normalization"><span class="header-section-number">15.7.3.1</span> Example 1: Source Location Normalization</h4>
+<p><strong>Input:</strong></p>
+<pre><code>File: config/services.yaml
+Line: 45
+Commit: 1a2b3c4d</code></pre>
+<p><strong>Output:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"evidence_id"</span><span class="fu">:</span> <span class="st">"ev_abc123"</span><span class="fu">,</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"source"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"repository"</span><span class="fu">,</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"locator"</span><span class="fu">:</span> <span class="st">"repo://github.com/project/config/services.yaml:45@1a2b3c4d"</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="example-2-signal-type-normalization" class="level4" data-number="15.7.3.2">
+<h4 data-number="15.7.3.2" class="anchored" data-anchor-id="example-2-signal-type-normalization"><span class="header-section-number">15.7.3.2</span> Example 2: Signal Type Normalization</h4>
+<p><strong>Input:</strong></p>
+<pre><code>Evidence: Component "AuthService" defined in code</code></pre>
+<p><strong>Output:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"signal_type"</span><span class="fu">:</span> <span class="st">"structural"</span><span class="fu">,</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"source"</span><span class="fu">:</span> <span class="st">"code_definition"</span><span class="fu">,</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"strength"</span><span class="fu">:</span> <span class="fl">0.85</span><span class="fu">,</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"confidence"</span><span class="fu">:</span> <span class="fl">0.9</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="pipeline-configuration" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="pipeline-configuration"><span class="header-section-number">15.8</span> Pipeline Configuration</h2>
+<p>The normalization and canonicalization pipeline is highly configurable to adapt to different requirements.</p>
+<section id="configuration-parameters" class="level3" data-number="15.8.1">
+<h3 data-number="15.8.1" class="anchored" data-anchor-id="configuration-parameters"><span class="header-section-number">15.8.1</span> Configuration Parameters</h3>
+<section id="schema-mapping-rules" class="level4" data-number="15.8.1.1">
+<h4 data-number="15.8.1.1" class="anchored" data-anchor-id="schema-mapping-rules"><span class="header-section-number">15.8.1.1</span> Schema Mapping Rules</h4>
+<p>Define mappings for schema normalization:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">schema_mappings</span><span class="kw">:</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">field_mappings</span><span class="kw">:</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">synonyms</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">component_name</span><span class="kw">,</span><span class="at"> ComponentName</span><span class="kw">,</span><span class="at"> comp-name</span><span class="kw">]</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">canonical</span><span class="kw">:</span><span class="at"> component_id</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">synonyms</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">port-num</span><span class="kw">,</span><span class="at"> port_num</span><span class="kw">,</span><span class="at"> Port</span><span class="kw">]</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">canonical</span><span class="kw">:</span><span class="at"> port</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type_conversions</span><span class="kw">:</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">target_type</span><span class="kw">:</span><span class="at"> boolean</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">true_values</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="ch">True</span><span class="kw">,</span><span class="at"> </span><span class="ch">TRUE</span><span class="kw">,</span><span class="at"> </span><span class="dv">1</span><span class="kw">,</span><span class="at"> </span><span class="ch">yes</span><span class="kw">,</span><span class="at"> </span><span class="ch">Yes</span><span class="kw">,</span><span class="at"> </span><span class="ch">YES</span><span class="kw">]</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">false_values</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="ch">false</span><span class="kw">,</span><span class="at"> </span><span class="ch">False</span><span class="kw">,</span><span class="at"> </span><span class="ch">FALSE</span><span class="kw">,</span><span class="at"> </span><span class="dv">0</span><span class="kw">,</span><span class="at"> </span><span class="ch">no</span><span class="kw">,</span><span class="at"> </span><span class="ch">No</span><span class="kw">,</span><span class="at"> </span><span class="ch">NO</span><span class="kw">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="semantic-mapping-rules" class="level4" data-number="15.8.1.2">
+<h4 data-number="15.8.1.2" class="anchored" data-anchor-id="semantic-mapping-rules"><span class="header-section-number">15.8.1.2</span> Semantic Mapping Rules</h4>
+<p>Define mappings for semantic normalization:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">semantic_mappings</span><span class="kw">:</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">synonym_sets</span><span class="kw">:</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">canonical</span><span class="kw">:</span><span class="at"> microservice</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">synonyms</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">micro-service</span><span class="kw">,</span><span class="at"> micro_service</span><span class="kw">,</span><span class="at"> service</span><span class="kw">,</span><span class="at"> api-service</span><span class="kw">]</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ontology_mappings</span><span class="kw">:</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">entity_pattern</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">has_http</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">,</span><span class="at"> </span><span class="fu">has_routing</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="kw">}</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">entity_type</span><span class="kw">:</span><span class="at"> api_gateway</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="deduplication-rules" class="level4" data-number="15.8.1.3">
+<h4 data-number="15.8.1.3" class="anchored" data-anchor-id="deduplication-rules"><span class="header-section-number">15.8.1.3</span> Deduplication Rules</h4>
+<p>Define rules for deduplication:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">deduplication</span><span class="kw">:</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">similarity_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.95</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cluster_method</span><span class="kw">:</span><span class="at"> hierarchical</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cluster_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.8</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">retention_policy</span><span class="kw">:</span><span class="at"> keep_highest_quality</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="variant-handling-rules" class="level4" data-number="15.8.1.4">
+<h4 data-number="15.8.1.4" class="anchored" data-anchor-id="variant-handling-rules"><span class="header-section-number">15.8.1.4</span> Variant Handling Rules</h4>
+<p>Define rules for variant handling:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">variants</span><span class="kw">:</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">family_detection</span><span class="kw">:</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">similarity_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.7</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">common_structure_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.8</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">variant_types</span><span class="kw">:</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> scale</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> performance</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> domain</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> technology</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> constraint</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> evolutionary</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="pipeline-orchestration" class="level3" data-number="15.8.2">
+<h3 data-number="15.8.2" class="anchored" data-anchor-id="pipeline-orchestration"><span class="header-section-number">15.8.2</span> Pipeline Orchestration</h3>
+<p>The pipeline can be orchestrated in different ways:</p>
+<section id="sequential-processing" class="level4" data-number="15.8.2.1">
+<h4 data-number="15.8.2.1" class="anchored" data-anchor-id="sequential-processing"><span class="header-section-number">15.8.2.1</span> Sequential Processing</h4>
+<p>Process artifacts sequentially through all stages:</p>
+<ul>
+<li><p><strong>Advantages</strong>: Simple, predictable, easy to debug</p></li>
+<li><p><strong>Disadvantages</strong>: Slower, may not scale well</p></li>
+</ul>
+</section>
+<section id="parallel-processing" class="level4" data-number="15.8.2.2">
+<h4 data-number="15.8.2.2" class="anchored" data-anchor-id="parallel-processing"><span class="header-section-number">15.8.2.2</span> Parallel Processing</h4>
+<p>Process multiple artifacts in parallel:</p>
+<ul>
+<li><p><strong>Advantages</strong>: Faster, better scalability</p></li>
+<li><p><strong>Disadvantages</strong>: More complex, may require coordination</p></li>
+</ul>
+</section>
+<section id="batch-processing" class="level4" data-number="15.8.2.3">
+<h4 data-number="15.8.2.3" class="anchored" data-anchor-id="batch-processing"><span class="header-section-number">15.8.2.3</span> Batch Processing</h4>
+<p>Process artifacts in batches:</p>
+<ul>
+<li><p><strong>Advantages</strong>: Efficient for large datasets, can optimize resource usage</p></li>
+<li><p><strong>Disadvantages</strong>: Higher latency, may be less flexible</p></li>
+</ul>
+</section>
+<section id="streaming-processing" class="level4" data-number="15.8.2.4">
+<h4 data-number="15.8.2.4" class="anchored" data-anchor-id="streaming-processing"><span class="header-section-number">15.8.2.4</span> Streaming Processing</h4>
+<p>Process artifacts as they arrive:</p>
+<ul>
+<li><p><strong>Advantages</strong>: Low latency, responsive</p></li>
+<li><p><strong>Disadvantages</strong>: More complex, may be less efficient</p></li>
+</ul>
+</section>
+</section>
+<section id="pipeline-monitoring" class="level3" data-number="15.8.3">
+<h3 data-number="15.8.3" class="anchored" data-anchor-id="pipeline-monitoring"><span class="header-section-number">15.8.3</span> Pipeline Monitoring</h3>
+<p>Monitor pipeline execution to ensure quality:</p>
+<section id="quality-metrics" class="level4" data-number="15.8.3.1">
+<h4 data-number="15.8.3.1" class="anchored" data-anchor-id="quality-metrics"><span class="header-section-number">15.8.3.1</span> Quality Metrics</h4>
+<p>Track quality metrics:</p>
+<ul>
+<li><p><strong>Transformation rate</strong>: Proportion of artifacts requiring transformation</p></li>
+<li><p><strong>Error rate</strong>: Proportion of artifacts with errors</p></li>
+<li><p><strong>Warning rate</strong>: Proportion of artifacts with warnings</p></li>
+<li><p><strong>Success rate</strong>: Proportion of artifacts successfully processed</p></li>
+<li><p><strong>Processing time</strong>: Time required to process artifacts</p></li>
+</ul>
+</section>
+<section id="transformation-logs" class="level4" data-number="15.8.3.2">
+<h4 data-number="15.8.3.2" class="anchored" data-anchor-id="transformation-logs"><span class="header-section-number">15.8.3.2</span> Transformation Logs</h4>
+<p>Log all transformations:</p>
+<ul>
+<li><p><strong>Input state</strong>: State before transformation</p></li>
+<li><p><strong>Output state</strong>: State after transformation</p></li>
+<li><p><strong>Transformation applied</strong>: What transformation was performed</p></li>
+<li><p><strong>Reason</strong>: Why the transformation was necessary</p></li>
+<li><p><strong>Confidence</strong>: Confidence in the transformation</p></li>
+</ul>
+</section>
+<section id="issue-tracking" class="level4" data-number="15.8.3.3">
+<h4 data-number="15.8.3.3" class="anchored" data-anchor-id="issue-tracking"><span class="header-section-number">15.8.3.3</span> Issue Tracking</h4>
+<p>Track issues and resolutions:</p>
+<ul>
+<li><p><strong>Issue type</strong>: Type of issue encountered</p></li>
+<li><p><strong>Issue frequency</strong>: How often the issue occurs</p></li>
+<li><p><strong>Issue severity</strong>: How severe the issue is</p></li>
+<li><p><strong>Resolution</strong>: How the issue was resolved</p></li>
+<li><p><strong>Recurrence</strong>: Whether the issue recurs</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="pipeline-quality-assurance" class="level2" data-number="15.9">
+<h2 data-number="15.9" class="anchored" data-anchor-id="pipeline-quality-assurance"><span class="header-section-number">15.9</span> Pipeline Quality Assurance</h2>
+<p>Ensure the pipeline produces high-quality output:</p>
+<section id="validation-checks-1" class="level3" data-number="15.9.1">
+<h3 data-number="15.9.1" class="anchored" data-anchor-id="validation-checks-1"><span class="header-section-number">15.9.1</span> Validation Checks</h3>
+<p>Perform validation at each stage:</p>
+<ul>
+<li><p><strong>Schema validation</strong>: Validate against schema</p></li>
+<li><p><strong>Semantic validation</strong>: Validate semantic correctness</p></li>
+<li><p><strong>Consistency validation</strong>: Validate internal consistency</p></li>
+<li><p><strong>Cross-reference validation</strong>: Validate references to other artifacts</p></li>
+</ul>
+</section>
+<section id="manual-review" class="level3" data-number="15.9.2">
+<h3 data-number="15.9.2" class="anchored" data-anchor-id="manual-review"><span class="header-section-number">15.9.2</span> Manual Review</h3>
+<p>Review critical or ambiguous cases:</p>
+<ul>
+<li><p><strong>High-impact transformations</strong>: Transformations that significantly change artifacts</p></li>
+<li><p><strong>Ambiguous cases</strong>: Cases where the correct transformation is unclear</p></li>
+<li><p><strong>Edge cases</strong>: Cases that test the boundaries of the pipeline</p></li>
+<li><p><strong>Performance issues</strong>: Cases that expose performance problems</p></li>
+</ul>
+</section>
+<section id="continuous-improvement" class="level3" data-number="15.9.3">
+<h3 data-number="15.9.3" class="anchored" data-anchor-id="continuous-improvement"><span class="header-section-number">15.9.3</span> Continuous Improvement</h3>
+<p>Continuously improve the pipeline:</p>
+<ul>
+<li><p><strong>Feedback collection</strong>: Collect feedback from users and reviewers</p></li>
+<li><p><strong>Issue analysis</strong>: Analyze issues to identify improvement opportunities</p></li>
+<li><p><strong>Rule refinement</strong>: Refine normalization rules based on experience</p></li>
+<li><p><strong>Performance optimization</strong>: Optimize performance based on metrics</p></li>
+</ul>
+</section>
+</section>
+<section id="summary" class="level2" data-number="15.10">
+<h2 data-number="15.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">15.10</span> Summary</h2>
+<p>The normalization and canonicalization pipeline transforms heterogeneous extraction outputs into consistent architectural representations.</p>
+<p>The pipeline consists of five main stages:</p>
+<ol type="1">
+<li><p><strong>Schema Normalization</strong>: Ensures artifacts conform to the dataset schema structure</p></li>
+<li><p><strong>Semantic Normalization</strong>: Resolves terminology and meaning inconsistencies</p></li>
+<li><p><strong>Deduplication</strong>: Identifies and handles structurally similar artifacts</p></li>
+<li><p><strong>Variant Handling</strong>: Preserves meaningful variations while identifying common structures</p></li>
+<li><p><strong>Evidence Normalization</strong>: Standardizes evidence references and metadata</p></li>
+</ol>
+<p>The pipeline is:</p>
+<ul>
+<li><p><strong>Configurable</strong>: Highly configurable to adapt to different requirements</p></li>
+<li><p><strong>Deterministic</strong>: Produces consistent outputs from given inputs</p></li>
+<li><p><strong>Explainable</strong>: Logs all transformations with explanations</p></li>
+<li><p><strong>Validatable</strong>: Includes validation checks at each stage</p></li>
+<li><p><strong>Monitorable</strong>: Tracks metrics and logs for quality assurance</p></li>
+</ul>
+<p>By applying this pipeline, the dataset ensures that artifacts stored remain <strong>structurally consistent, semantically aligned with the system ontology, and suitable for large-scale architectural analysis</strong>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter8.html" class="pagination-link" aria-label="Repo Selection &amp; Sampling Strategy">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter10.html" class="pagination-link" aria-label="Human Review &amp; Validation Workflow">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

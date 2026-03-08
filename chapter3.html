@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Dataset Quality Principles – Architecture_Dataset</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter4.html" rel="next">
+<link href="./chapter2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Preface.html">Part I: Foundations</a></li><li class="breadcrumb-item"><a href="./chapter3.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Dataset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture_Dataset</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Data Is the Bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title"><strong>Reader Contract</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title"><strong>Notation</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DatasetasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dataset as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Schemas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pattern Entry Schema (Catalog View)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Evaluation Artifact Schema</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linkage Objects: Connecting the Corpus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Infrastructure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Governance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: Usage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Splits, Benchmarks, and Gold Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI: Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Dataset Object Schemas v0.1 (YAML/JSON)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Storage Layout Standard (Repository / Dataset Directory)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Index Fields &amp; Query Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Label Taxonomy v0.1 (Types / Tags / Levels)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — Benchmark Task Definitions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Drift Monitoring Checklist</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Sample Dataset Release (Mini Corpus: 50 Blueprints + 30 Patterns)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#why-quality-principles-matter" id="toc-why-quality-principles-matter" class="nav-link active" data-scroll-target="#why-quality-principles-matter"><span class="header-section-number">9.1</span> Why Quality Principles Matter</a></li>
+  <li><a href="#representativeness" id="toc-representativeness" class="nav-link" data-scroll-target="#representativeness"><span class="header-section-number">9.2</span> Representativeness</a>
+  <ul class="collapse">
+  <li><a href="#dimensions-of-representativeness" id="toc-dimensions-of-representativeness" class="nav-link" data-scroll-target="#dimensions-of-representativeness"><span class="header-section-number">9.2.1</span> Dimensions of Representativeness</a></li>
+  <li><a href="#measuring-representativeness" id="toc-measuring-representativeness" class="nav-link" data-scroll-target="#measuring-representativeness"><span class="header-section-number">9.2.2</span> Measuring Representativeness</a></li>
+  </ul></li>
+  <li><a href="#diversity" id="toc-diversity" class="nav-link" data-scroll-target="#diversity"><span class="header-section-number">9.3</span> Diversity</a>
+  <ul class="collapse">
+  <li><a href="#sources-of-redundancy" id="toc-sources-of-redundancy" class="nav-link" data-scroll-target="#sources-of-redundancy"><span class="header-section-number">9.3.1</span> Sources of Redundancy</a></li>
+  <li><a href="#impact-of-redundancy" id="toc-impact-of-redundancy" class="nav-link" data-scroll-target="#impact-of-redundancy"><span class="header-section-number">9.3.2</span> Impact of Redundancy</a></li>
+  <li><a href="#diversity-strategies" id="toc-diversity-strategies" class="nav-link" data-scroll-target="#diversity-strategies"><span class="header-section-number">9.3.3</span> Diversity Strategies</a></li>
+  <li><a href="#diversity-metrics" id="toc-diversity-metrics" class="nav-link" data-scroll-target="#diversity-metrics"><span class="header-section-number">9.3.4</span> Diversity Metrics</a></li>
+  </ul></li>
+  <li><a href="#balance" id="toc-balance" class="nav-link" data-scroll-target="#balance"><span class="header-section-number">9.4</span> Balance</a>
+  <ul class="collapse">
+  <li><a href="#types-of-balance" id="toc-types-of-balance" class="nav-link" data-scroll-target="#types-of-balance"><span class="header-section-number">9.4.1</span> Types of Balance</a></li>
+  <li><a href="#achieving-balance" id="toc-achieving-balance" class="nav-link" data-scroll-target="#achieving-balance"><span class="header-section-number">9.4.2</span> Achieving Balance</a></li>
+  <li><a href="#balance-trade-offs" id="toc-balance-trade-offs" class="nav-link" data-scroll-target="#balance-trade-offs"><span class="header-section-number">9.4.3</span> Balance Trade-offs</a></li>
+  </ul></li>
+  <li><a href="#freshness" id="toc-freshness" class="nav-link" data-scroll-target="#freshness"><span class="header-section-number">9.5</span> Freshness</a>
+  <ul class="collapse">
+  <li><a href="#why-freshness-matters" id="toc-why-freshness-matters" class="nav-link" data-scroll-target="#why-freshness-matters"><span class="header-section-number">9.5.1</span> Why Freshness Matters</a></li>
+  <li><a href="#temporal-coverage" id="toc-temporal-coverage" class="nav-link" data-scroll-target="#temporal-coverage"><span class="header-section-number">9.5.2</span> Temporal Coverage</a></li>
+  <li><a href="#freshness-strategies" id="toc-freshness-strategies" class="nav-link" data-scroll-target="#freshness-strategies"><span class="header-section-number">9.5.3</span> Freshness Strategies</a></li>
+  <li><a href="#freshness-metrics" id="toc-freshness-metrics" class="nav-link" data-scroll-target="#freshness-metrics"><span class="header-section-number">9.5.4</span> Freshness Metrics</a></li>
+  </ul></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">9.6</span> Reproducibility</a>
+  <ul class="collapse">
+  <li><a href="#why-reproducibility-is-critical" id="toc-why-reproducibility-is-critical" class="nav-link" data-scroll-target="#why-reproducibility-is-critical"><span class="header-section-number">9.6.1</span> Why Reproducibility Is Critical</a></li>
+  <li><a href="#requirements-for-reproducibility" id="toc-requirements-for-reproducibility" class="nav-link" data-scroll-target="#requirements-for-reproducibility"><span class="header-section-number">9.6.2</span> Requirements for Reproducibility</a></li>
+  <li><a href="#achieving-reproducibility" id="toc-achieving-reproducibility" class="nav-link" data-scroll-target="#achieving-reproducibility"><span class="header-section-number">9.6.3</span> Achieving Reproducibility</a></li>
+  <li><a href="#reproducibility-challenges" id="toc-reproducibility-challenges" class="nav-link" data-scroll-target="#reproducibility-challenges"><span class="header-section-number">9.6.4</span> Reproducibility Challenges</a></li>
+  </ul></li>
+  <li><a href="#quality-principle-interactions" id="toc-quality-principle-interactions" class="nav-link" data-scroll-target="#quality-principle-interactions"><span class="header-section-number">9.7</span> Quality Principle Interactions</a>
+  <ul class="collapse">
+  <li><a href="#trade-offs" id="toc-trade-offs" class="nav-link" data-scroll-target="#trade-offs"><span class="header-section-number">9.7.1</span> Trade-offs</a></li>
+  <li><a href="#complementarities" id="toc-complementarities" class="nav-link" data-scroll-target="#complementarities"><span class="header-section-number">9.7.2</span> Complementarities</a></li>
+  <li><a href="#decision-framework" id="toc-decision-framework" class="nav-link" data-scroll-target="#decision-framework"><span class="header-section-number">9.7.3</span> Decision Framework</a></li>
+  </ul></li>
+  <li><a href="#implementation" id="toc-implementation" class="nav-link" data-scroll-target="#implementation"><span class="header-section-number">9.8</span> Implementation</a>
+  <ul class="collapse">
+  <li><a href="#selection-criteria" id="toc-selection-criteria" class="nav-link" data-scroll-target="#selection-criteria"><span class="header-section-number">9.8.1</span> Selection Criteria</a></li>
+  <li><a href="#monitoring-and-measurement" id="toc-monitoring-and-measurement" class="nav-link" data-scroll-target="#monitoring-and-measurement"><span class="header-section-number">9.8.2</span> Monitoring and Measurement</a></li>
+  <li><a href="#governance" id="toc-governance" class="nav-link" data-scroll-target="#governance"><span class="header-section-number">9.8.3</span> Governance</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9.9</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Preface.html">Part I: Foundations</a></li><li class="breadcrumb-item"><a href="./chapter3.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The usefulness of an architecture dataset depends not only on the number of artifacts it contains, but also on the <strong>quality and structure of its coverage</strong>.</p>
+<p>A dataset that is large but poorly constructed may produce misleading conclusions.<br>
+If the dataset overrepresents certain system types, excludes important architectural domains, or contains artifacts that cannot be reproduced, it cannot serve as a reliable foundation for analysis or evaluation.</p>
+<p>For this reason, the construction of the architecture dataset must follow a set of explicit quality principles.<br>
+These principles guide repository selection, artifact inclusion, and dataset maintenance over time.</p>
+<p>These principles ensure that the dataset functions as a <strong>reliable empirical foundation</strong> for architecture analysis, evaluation, and research.</p>
+<section id="why-quality-principles-matter" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="why-quality-principles-matter"><span class="header-section-number">9.1</span> Why Quality Principles Matter</h2>
+<p>Quality principles are not merely guidelines—they are essential requirements for a dataset that will be used for:</p>
+<ul>
+<li><p><strong>Empirical research</strong>: Researchers need confidence that findings based on the dataset are valid and generalizable</p></li>
+<li><p><strong>Tool evaluation</strong>: Developers need consistent benchmarks to compare different approaches</p></li>
+<li><p><strong>Machine learning</strong>: Training data must be representative and free from systematic biases</p></li>
+<li><p><strong>Decision support</strong>: Architectural recommendations based on the dataset must be trustworthy</p></li>
+</ul>
+<p>Without explicit quality principles, datasets often suffer from common problems:</p>
+<ul>
+<li><p><strong>Selection bias</strong>: Overrepresentation of certain types of systems leads to skewed conclusions</p></li>
+<li><p><strong>Data drift</strong>: The dataset becomes outdated as architectural practices evolve</p></li>
+<li><p><strong>Reproducibility failures</strong>: Results cannot be replicated because the dataset composition is unclear or unstable</p></li>
+<li><p><strong>Validity threats</strong>: Conclusions based on the dataset may not generalize to the broader population of systems</p></li>
+</ul>
+<p>Quality principles provide a framework for systematically addressing these issues.</p>
+</section>
+<section id="representativeness" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="representativeness"><span class="header-section-number">9.2</span> Representativeness</h2>
+<p>The dataset should represent the diversity of real-world system architectures.</p>
+<p>Coverage must extend across multiple dimensions to ensure that the dataset captures the full spectrum of architectural practice.</p>
+<section id="dimensions-of-representativeness" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="dimensions-of-representativeness"><span class="header-section-number">9.2.1</span> Dimensions of Representativeness</h3>
+<section id="system-types" class="level4" data-number="9.2.1.1">
+<h4 data-number="9.2.1.1" class="anchored" data-anchor-id="system-types"><span class="header-section-number">9.2.1.1</span> System Types</h4>
+<p>The dataset should include a diverse range of system types:</p>
+<ul>
+<li><p><strong>Command-line tools</strong>: Simple utilities and developer tools</p></li>
+<li><p><strong>Web services</strong>: REST APIs, web applications, microservices</p></li>
+<li><p><strong>Distributed systems</strong>: Multi-service architectures, cloud-native systems</p></li>
+<li><p><strong>Data pipelines</strong>: ETL workflows, stream processing systems, batch processing</p></li>
+<li><p><strong>Agent-based systems</strong>: Autonomous agents, multi-agent systems</p></li>
+<li><p><strong>Infrastructure tools</strong>: DevOps tools, monitoring systems, platform services</p></li>
+<li><p><strong>Desktop applications</strong>: GUI applications, productivity tools</p></li>
+<li><p><strong>Embedded systems</strong>: IoT devices, firmware, constrained environments</p></li>
+</ul>
+<p>Overrepresentation of any single type would skew the dataset and limit its applicability.</p>
+</section>
+<section id="architectural-complexity-levels" class="level4" data-number="9.2.1.2">
+<h4 data-number="9.2.1.2" class="anchored" data-anchor-id="architectural-complexity-levels"><span class="header-section-number">9.2.1.2</span> Architectural Complexity Levels</h4>
+<p>The dataset should span the full range of complexity:</p>
+<ul>
+<li><p><strong>Toy systems</strong>: Minimal examples designed for illustration or teaching</p></li>
+<li><p><strong>Small systems</strong>: Single-purpose utilities with simple architectures</p></li>
+<li><p><strong>Medium-scale systems</strong>: Modular systems with multiple components and clear separation of concerns</p></li>
+<li><p><strong>Large systems</strong>: Enterprise applications with hundreds of components and complex dependencies</p></li>
+<li><p><strong>Enterprise-scale systems</strong>: Distributed systems spanning multiple teams, data centers, or cloud regions</p></li>
+</ul>
+<p>Each complexity level introduces different architectural challenges and patterns. A dataset focused only on simple systems would not capture the complexity issues relevant to production environments. Conversely, a dataset focused only on large systems would miss patterns common in smaller, simpler systems.</p>
+</section>
+<section id="application-domains" class="level4" data-number="9.2.1.3">
+<h4 data-number="9.2.1.3" class="anchored" data-anchor-id="application-domains"><span class="header-section-number">9.2.1.3</span> Application Domains</h4>
+<p>The dataset should cover diverse application domains:</p>
+<ul>
+<li><p><strong>Infrastructure tooling</strong>: Systems that manage or operate other systems (CI/CD, monitoring, logging)</p></li>
+<li><p><strong>Data processing</strong>: Systems that ingest, transform, or analyze data (ETL, analytics, machine learning pipelines)</p></li>
+<li><p><strong>User-facing applications</strong>: Systems that provide direct user value (web applications, mobile backends)</p></li>
+<li><p><strong>Platform services</strong>: Systems that provide capabilities to other systems (API gateways, service meshes)</p></li>
+<li><p><strong>Developer tools</strong>: Systems that support software development (IDEs, linters, testing frameworks)</p></li>
+<li><p><strong>Communication systems</strong>: Messaging systems, chat applications, collaboration tools</p></li>
+</ul>
+<p>Different domains often have characteristic architectural patterns and constraints. Domain diversity ensures the dataset captures a broad range of architectural approaches.</p>
+</section>
+<section id="technology-stacks" class="level4" data-number="9.2.1.4">
+<h4 data-number="9.2.1.4" class="anchored" data-anchor-id="technology-stacks"><span class="header-section-number">9.2.1.4</span> Technology Stacks</h4>
+<p>The dataset should include systems using various technology stacks:</p>
+<ul>
+<li><p><strong>Programming languages</strong>: Systems implemented in different languages (Java, Python, Go, JavaScript, Rust, etc.)</p></li>
+<li><p><strong>Frameworks and libraries</strong>: Systems using different frameworks (Spring Boot, Django, Express, etc.)</p></li>
+<li><p><strong>Databases</strong>: Systems using different data storage technologies (SQL, NoSQL, graph databases, etc.)</p></li>
+<li><p><strong>Deployment platforms</strong>: Systems deployed on different platforms (bare metal, VMs, containers, serverless)</p></li>
+</ul>
+<p>Technology stack diversity ensures that architectural patterns are not conflated with implementation choices.</p>
+</section>
+</section>
+<section id="measuring-representativeness" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="measuring-representativeness"><span class="header-section-number">9.2.2</span> Measuring Representativeness</h3>
+<p>Representativeness can be assessed through:</p>
+<ul>
+<li><p><strong>Coverage metrics</strong>: Proportion of different system types, domains, and complexity levels included</p></li>
+<li><p><strong>Comparison to external benchmarks</strong>: How the dataset distribution compares to known industry distributions</p></li>
+<li><p><strong>Gap analysis</strong>: Identification of underrepresented categories</p></li>
+<li><p><strong>Diversity indices</strong>: Quantitative measures of diversity across multiple dimensions</p></li>
+</ul>
+<p>Representativeness is not a binary property—it exists on a spectrum. The goal is not perfect balance, but sufficient coverage to support a wide range of analytical tasks.</p>
+</section>
+</section>
+<section id="diversity" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="diversity"><span class="header-section-number">9.3</span> Diversity</h2>
+<p>The dataset must avoid excessive concentration of similar repositories.</p>
+<p>While representativeness ensures coverage across categories, diversity ensures that within each category, there is genuine variation rather than repetition of identical structures.</p>
+<section id="sources-of-redundancy" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="sources-of-redundancy"><span class="header-section-number">9.3.1</span> Sources of Redundancy</h3>
+<p>Several factors can lead to structurally redundant repositories:</p>
+<section id="template-projects" class="level4" data-number="9.3.1.1">
+<h4 data-number="9.3.1.1" class="anchored" data-anchor-id="template-projects"><span class="header-section-number">9.3.1.1</span> Template Projects</h4>
+<p>Many projects start from common templates:</p>
+<ul>
+<li><p><strong>Framework scaffolds</strong>: Projects generated from framework templates (e.g., <code>create-react-app</code>, Spring Initializr)</p></li>
+<li><p><strong>Boilerplate repositories</strong>: Starter templates that provide basic project structure</p></li>
+<li><p><strong>Cookie-cutter projects</strong>: Projects generated from standardized templates</p></li>
+</ul>
+<p>While these projects may have different functionality, they often share nearly identical architectural structures.</p>
+</section>
+<section id="forks" class="level4" data-number="9.3.1.2">
+<h4 data-number="9.3.1.2" class="anchored" data-anchor-id="forks"><span class="header-section-number">9.3.1.2</span> Forks</h4>
+<p>Forked projects may retain the original architecture:</p>
+<ul>
+<li><p><strong>Feature forks</strong>: Forks that add features to the original project</p></li>
+<li><p><strong>Maintenance forks</strong>: Forks created to continue development of abandoned projects</p></li>
+<li><p><strong>Regional forks</strong>: Forks created for specific regions or languages</p></li>
+</ul>
+<p>Forks may add minimal architectural variation while preserving the original structure.</p>
+</section>
+<section id="tutorial-examples" class="level4" data-number="9.3.1.3">
+<h4 data-number="9.3.1.3" class="anchored" data-anchor-id="tutorial-examples"><span class="header-section-number">9.3.1.3</span> Tutorial Examples</h4>
+<p>Tutorial and example repositories often follow standardized patterns:</p>
+<ul>
+<li><p><strong>Course projects</strong>: Student projects that follow prescribed patterns</p></li>
+<li><p><strong>Documentation examples</strong>: Examples from official documentation</p></li>
+<li><p><strong>Tutorial code</strong>: Code from online tutorials and courses</p></li>
+</ul>
+<p>These examples often intentionally follow simple, standardized patterns that may not represent real-world diversity.</p>
+</section>
+<section id="clone-repositories" class="level4" data-number="9.3.1.4">
+<h4 data-number="9.3.1.4" class="anchored" data-anchor-id="clone-repositories"><span class="header-section-number">9.3.1.4</span> Clone Repositories</h4>
+<p>Some repositories are essentially clones of other projects:</p>
+<ul>
+<li><p><strong>Competitor clones</strong>: Projects that replicate existing systems</p></li>
+<li><p><strong>Alternative implementations</strong>: Different implementations of the same system</p></li>
+<li><p><strong>Migration projects</strong>: Projects that migrate systems between platforms</p></li>
+</ul>
+<p>These clones add little architectural diversity while increasing dataset size.</p>
+</section>
+</section>
+<section id="impact-of-redundancy" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="impact-of-redundancy"><span class="header-section-number">9.3.2</span> Impact of Redundancy</h3>
+<p>Excessive redundancy causes several problems:</p>
+<ul>
+<li><p><strong>Distorted statistics</strong>: Patterns may appear more common than they actually are</p></li>
+<li><p><strong>Wasted resources</strong>: Storage and processing capacity consumed by duplicate information</p></li>
+<li><p><strong>Bias in analysis</strong>: Algorithms trained on redundant data may overfit to common patterns</p></li>
+<li><p><strong>Misleading coverage</strong>: Dataset size may suggest broad coverage when actual diversity is limited</p></li>
+</ul>
+</section>
+<section id="diversity-strategies" class="level3" data-number="9.3.3">
+<h3 data-number="9.3.3" class="anchored" data-anchor-id="diversity-strategies"><span class="header-section-number">9.3.3</span> Diversity Strategies</h3>
+<p>To ensure genuine diversity, the dataset employs several strategies:</p>
+<section id="structural-fingerprinting" class="level4" data-number="9.3.3.1">
+<h4 data-number="9.3.3.1" class="anchored" data-anchor-id="structural-fingerprinting"><span class="header-section-number">9.3.3.1</span> Structural Fingerprinting</h4>
+<p>Compute structural fingerprints of repositories and identify clusters of similar structures:</p>
+<ul>
+<li><p><strong>Directory structure similarity</strong>: Compare how files and directories are organized</p></li>
+<li><p><strong>Dependency graph similarity</strong>: Compare dependency relationships between modules</p></li>
+<li><p><strong>Architectural pattern similarity</strong>: Compare the presence of architectural patterns</p></li>
+</ul>
+<p>Repositories with highly similar fingerprints may be flagged as potential duplicates.</p>
+</section>
+<section id="sampling-from-clusters" class="level4" data-number="9.3.3.2">
+<h4 data-number="9.3.3.2" class="anchored" data-anchor-id="sampling-from-clusters"><span class="header-section-number">9.3.3.2</span> Sampling from Clusters</h4>
+<p>When structural clusters are identified:</p>
+<ul>
+<li><p><strong>Select representative samples</strong>: Choose a subset of repositories from each cluster</p></li>
+<li><p><strong>Prioritize unique variations</strong>: Favor repositories that introduce novel structural variations</p></li>
+<li><p><strong>Limit cluster size</strong>: Cap the number of repositories from any single cluster</p></li>
+</ul>
+<p>This ensures that common patterns are represented without overrepresentation.</p>
+</section>
+<section id="novelty-detection" class="level4" data-number="9.3.3.3">
+<h4 data-number="9.3.3.3" class="anchored" data-anchor-id="novelty-detection"><span class="header-section-number">9.3.3.3</span> Novelty Detection</h4>
+<p>Identify repositories that introduce genuinely novel architectural structures:</p>
+<ul>
+<li><p><strong>Rare pattern detection</strong>: Identify repositories with uncommon patterns</p></li>
+<li><p><strong>Structural uniqueness</strong>: Measure how distinct a repository’s structure is from others</p></li>
+<li><p><strong>Domain-specific novelty</strong>: Identify novel approaches within specific domains</p></li>
+</ul>
+<p>Novel repositories are prioritized for inclusion to ensure architectural diversity.</p>
+</section>
+</section>
+<section id="diversity-metrics" class="level3" data-number="9.3.4">
+<h3 data-number="9.3.4" class="anchored" data-anchor-id="diversity-metrics"><span class="header-section-number">9.3.4</span> Diversity Metrics</h3>
+<p>Diversity can be measured through:</p>
+<ul>
+<li><p><strong>Cluster analysis</strong>: Number and size of structural clusters</p></li>
+<li><p><strong>Entropy measures</strong>: Shannon entropy across different structural categories</p></li>
+<li><p><strong>Unique pattern count</strong>: Number of distinct architectural patterns represented</p></li>
+<li><p><strong>Redundancy ratio</strong>: Ratio of repositories that are structurally similar to at least one other repository</p></li>
+</ul>
+<p>Diversity metrics guide sampling decisions and help identify when diversity targets are achieved.</p>
+</section>
+</section>
+<section id="balance" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="balance"><span class="header-section-number">9.4</span> Balance</h2>
+<p>A realistic dataset must capture both common and uncommon architectural structures.</p>
+<p>While diversity ensures variation, balance ensures that the dataset reflects the true distribution of architectural practices in the ecosystem.</p>
+<section id="types-of-balance" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="types-of-balance"><span class="header-section-number">9.4.1</span> Types of Balance</h3>
+<section id="common-vs.-uncommon-patterns" class="level4" data-number="9.4.1.1">
+<h4 data-number="9.4.1.1" class="anchored" data-anchor-id="common-vs.-uncommon-patterns"><span class="header-section-number">9.4.1.1</span> Common vs.&nbsp;Uncommon Patterns</h4>
+<p>The dataset should include both:</p>
+<ul>
+<li><p><strong>Prevalent patterns</strong>: Architectural structures that appear frequently in practice (e.g., layered architecture, MVC pattern)</p></li>
+<li><p><strong>Rare patterns</strong>: Architectural structures that appear infrequently but are nonetheless important (e.g., specific domain patterns, experimental approaches)</p></li>
+</ul>
+<p>If the dataset only includes common patterns, it fails to capture the full range of architectural innovation and edge cases that occur in practice. If it only focuses on rare patterns, it may not be representative of typical architectural work.</p>
+</section>
+<section id="high-impact-vs.-long-tail-systems" class="level4" data-number="9.4.1.2">
+<h4 data-number="9.4.1.2" class="anchored" data-anchor-id="high-impact-vs.-long-tail-systems"><span class="header-section-number">9.4.1.2</span> High-Impact vs.&nbsp;Long-Tail Systems</h4>
+<p>The dataset should balance:</p>
+<ul>
+<li><p><strong>High-impact systems</strong>: Large, widely-used, or influential systems (e.g., major open-source projects, critical infrastructure)</p></li>
+<li><p><strong>Long-tail repositories</strong>: Smaller, less visible systems that may introduce novel approaches</p></li>
+</ul>
+<p>High-impact systems often exhibit mature, well-reasoned architectural practices. Long-tail systems may contain experimental, emerging, or unconventional approaches. Both are valuable for different purposes.</p>
+</section>
+<section id="production-vs.-experimental-systems" class="level4" data-number="9.4.1.3">
+<h4 data-number="9.4.1.3" class="anchored" data-anchor-id="production-vs.-experimental-systems"><span class="header-section-number">9.4.1.3</span> Production vs.&nbsp;Experimental Systems</h4>
+<p>The dataset should include:</p>
+<ul>
+<li><p><strong>Production systems</strong>: Mature systems operating in production environments</p></li>
+<li><p><strong>Experimental or prototype systems</strong>: Early-stage systems exploring novel approaches</p></li>
+</ul>
+<p>Production systems provide examples of proven practices. Experimental systems provide insight into emerging trends and innovation.</p>
+</section>
+</section>
+<section id="achieving-balance" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="achieving-balance"><span class="header-section-number">9.4.2</span> Achieving Balance</h3>
+<p>Balance is achieved through:</p>
+<section id="stratified-sampling" class="level4" data-number="9.4.2.1">
+<h4 data-number="9.4.2.1" class="anchored" data-anchor-id="stratified-sampling"><span class="header-section-number">9.4.2.1</span> Stratified Sampling</h4>
+<p>Define strata based on system characteristics and sample proportionally:</p>
+<ul>
+<li><p><strong>System type strata</strong>: Sample proportionally across system types</p></li>
+<li><p><strong>Complexity strata</strong>: Ensure representation across complexity levels</p></li>
+<li><p><strong>Domain strata</strong>: Maintain proportional domain representation</p></li>
+</ul>
+<p>Stratification ensures no single category dominates the dataset.</p>
+</section>
+<section id="weighted-inclusion" class="level4" data-number="9.4.2.2">
+<h4 data-number="9.4.2.2" class="anchored" data-anchor-id="weighted-inclusion"><span class="header-section-number">9.4.2.2</span> Weighted Inclusion</h4>
+<p>Apply weighting factors when selecting repositories:</p>
+<ul>
+<li><p><strong>Novelty weight</strong>: Bonus for repositories introducing novel structures</p></li>
+<li><p><strong>Coverage weight</strong>: Priority for underrepresented categories</p></li>
+<li><p><strong>Impact weight</strong>: Consideration for widely-used or influential systems</p></li>
+</ul>
+<p>Weighting helps balance competing objectives like diversity, representativeness, and novelty.</p>
+</section>
+<section id="adaptive-sampling" class="level4" data-number="9.4.2.3">
+<h4 data-number="9.4.2.3" class="anchored" data-anchor-id="adaptive-sampling"><span class="header-section-number">9.4.2.3</span> Adaptive Sampling</h4>
+<p>Monitor dataset composition and adjust sampling strategies:</p>
+<ul>
+<li><p><strong>Gap detection</strong>: Identify underrepresented categories</p></li>
+<li><p><strong>Oversampling correction</strong>: Reduce sampling from overrepresented categories</p></li>
+<li><p><strong>Trend monitoring</strong>: Adjust sampling as architectural practices evolve</p></li>
+</ul>
+<p>Adaptive sampling ensures the dataset remains balanced as it grows.</p>
+</section>
+</section>
+<section id="balance-trade-offs" class="level3" data-number="9.4.3">
+<h3 data-number="9.4.3" class="anchored" data-anchor-id="balance-trade-offs"><span class="header-section-number">9.4.3</span> Balance Trade-offs</h3>
+<p>Balance involves trade-offs that must be consciously managed:</p>
+<ul>
+<li><p><strong>Representativeness vs.&nbsp;diversity</strong>: Truly representative sampling may reduce diversity if certain patterns are very common</p></li>
+<li><p><strong>Coverage vs.&nbsp;depth</strong>: Broad coverage across many categories may limit depth within each category</p></li>
+<li><p><strong>Stability vs.&nbsp;freshness</strong>: Including cutting-edge systems may reduce stability if practices are rapidly evolving</p></li>
+</ul>
+<p>These trade-offs should be documented and the chosen balance should be justified based on the dataset’s intended use cases.</p>
+</section>
+</section>
+<section id="freshness" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="freshness"><span class="header-section-number">9.5</span> Freshness</h2>
+<p>Software systems evolve continuously.<br>
+Architectural datasets must therefore account for both historical and contemporary systems.</p>
+<p>Freshness ensures that the dataset remains relevant as architectural practices evolve, while also preserving historical context.</p>
+<section id="why-freshness-matters" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="why-freshness-matters"><span class="header-section-number">9.5.1</span> Why Freshness Matters</h3>
+<p>Architectural practices change over time:</p>
+<ul>
+<li><p><strong>New patterns emerge</strong>: Microservices, serverless, event-driven architectures have become prominent in recent years</p></li>
+<li><p><strong>Old patterns fade</strong>: Monolithic architectures, tightly coupled designs have become less common</p></li>
+<li><p><strong>Technology shifts</strong>: New frameworks, languages, and platforms introduce new architectural possibilities</p></li>
+<li><p><strong>Domain evolution</strong>: New application domains (e.g., machine learning, blockchain) introduce new architectural challenges</p></li>
+</ul>
+<p>A dataset that only includes historical systems will fail to capture current architectural practices. A dataset that only includes contemporary systems will lack historical context and may miss lessons from past approaches.</p>
+</section>
+<section id="temporal-coverage" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="temporal-coverage"><span class="header-section-number">9.5.2</span> Temporal Coverage</h3>
+<p>The dataset should include systems from different time periods:</p>
+<section id="historical-systems" class="level4" data-number="9.5.2.1">
+<h4 data-number="9.5.2.1" class="anchored" data-anchor-id="historical-systems"><span class="header-section-number">9.5.2.1</span> Historical Systems</h4>
+<p>Systems from earlier eras provide valuable insights:</p>
+<ul>
+<li><p><strong>Evolution patterns</strong>: How architectures have evolved over time</p></li>
+<li><p><strong>Enduring principles</strong>: Architectural approaches that have remained valuable across decades</p></li>
+<li><p><strong>Historical context</strong>: Understanding how we arrived at current practices</p></li>
+<li><p><strong>Legacy challenges</strong>: Dealing with older architectural decisions in modern contexts</p></li>
+</ul>
+<p>Historical systems are particularly valuable for understanding architectural evolution and identifying timeless principles.</p>
+</section>
+<section id="contemporary-systems" class="level4" data-number="9.5.2.2">
+<h4 data-number="9.5.2.2" class="anchored" data-anchor-id="contemporary-systems"><span class="header-section-number">9.5.2.2</span> Contemporary Systems</h4>
+<p>Current systems reflect modern practices:</p>
+<ul>
+<li><p><strong>Current trends</strong>: What architects are doing today</p></li>
+<li><p><strong>Modern technologies</strong>: Architectures enabled by current technology stacks</p></li>
+<li><p><strong>Current challenges</strong>: Problems architects face in contemporary environments</p></li>
+<li><p><strong>Emerging patterns</strong>: New approaches that may become future best practices</p></li>
+</ul>
+<p>Contemporary systems are essential for understanding current architectural practice and training systems that will operate in modern environments.</p>
+</section>
+<section id="transition-periods" class="level4" data-number="9.5.2.3">
+<h4 data-number="9.5.2.3" class="anchored" data-anchor-id="transition-periods"><span class="header-section-number">9.5.2.3</span> Transition Periods</h4>
+<p>Systems from periods of architectural transition are particularly valuable:</p>
+<ul>
+<li><p><strong>Migration patterns</strong>: How architectures change when adopting new approaches</p></li>
+<li><p><strong>Hybrid approaches</strong>: Systems combining old and new patterns during transitions</p></li>
+<li><p><strong>Learning experiences</strong>: What works and what doesn’t during architectural evolution</p></li>
+</ul>
+</section>
+</section>
+<section id="freshness-strategies" class="level3" data-number="9.5.3">
+<h3 data-number="9.5.3" class="anchored" data-anchor-id="freshness-strategies"><span class="header-section-number">9.5.3</span> Freshness Strategies</h3>
+<p>Several strategies maintain dataset freshness:</p>
+<section id="rolling-updates" class="level4" data-number="9.5.3.1">
+<h4 data-number="9.5.3.1" class="anchored" data-anchor-id="rolling-updates"><span class="header-section-number">9.5.3.1</span> Rolling Updates</h4>
+<p>Continuously add new systems as they become relevant:</p>
+<ul>
+<li><p><strong>Ongoing ingestion</strong>: Regularly add new repositories as they meet quality criteria</p></li>
+<li><p><strong>Trend monitoring</strong>: Identify emerging architectural trends and prioritize relevant systems</p></li>
+<li><p><strong>Community suggestions</strong>: Incorporate systems recommended by the community</p></li>
+</ul>
+<p>Rolling updates ensure the dataset reflects current practice.</p>
+</section>
+<section id="versioned-snapshots" class="level4" data-number="9.5.3.2">
+<h4 data-number="9.5.3.2" class="anchored" data-anchor-id="versioned-snapshots"><span class="header-section-number">9.5.3.2</span> Versioned Snapshots</h4>
+<p>Create periodic frozen snapshots:</p>
+<ul>
+<li><p><strong>Time-sliced releases</strong>: Release versions at regular intervals (e.g., annually)</p></li>
+<li><p><strong>Historical preservation</strong>: Maintain older releases for historical analysis</p></li>
+<li><p><strong>Trend comparison</strong>: Enable comparison across different time periods</p></li>
+</ul>
+<p>Versioned snapshots support reproducible research while enabling fresh updates.</p>
+</section>
+<section id="refresh-strategy" class="level4" data-number="9.5.3.3">
+<h4 data-number="9.5.3.3" class="anchored" data-anchor-id="refresh-strategy"><span class="header-section-number">9.5.3.3</span> Refresh Strategy</h4>
+<p>Periodically refresh existing artifacts:</p>
+<ul>
+<li><p><strong>Repository updates</strong>: Update blueprint instances when source repositories change significantly</p></li>
+<li><p><strong>Pattern evolution</strong>: Update pattern definitions as practices evolve</p></li>
+<li><p><strong>Label updates</strong>: Re-apply labels as classification schemes improve</p></li>
+</ul>
+<p>Refresh keeps existing artifacts current while preserving their historical context.</p>
+</section>
+</section>
+<section id="freshness-metrics" class="level3" data-number="9.5.4">
+<h3 data-number="9.5.4" class="anchored" data-anchor-id="freshness-metrics"><span class="header-section-number">9.5.4</span> Freshness Metrics</h3>
+<p>Freshness can be measured through:</p>
+<ul>
+<li><p><strong>Temporal distribution</strong>: Distribution of artifacts across time periods</p></li>
+<li><p><strong>Recency metrics</strong>: Average age of artifacts, proportion of recent artifacts</p></li>
+<li><p><strong>Update frequency</strong>: How often artifacts are updated or refreshed</p></li>
+<li><p><strong>Trend coverage</strong>: Whether emerging architectural patterns are represented</p></li>
+</ul>
+<p>Freshness metrics guide refresh decisions and ensure the dataset remains current.</p>
+</section>
+</section>
+<section id="reproducibility" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">9.6</span> Reproducibility</h2>
+<p>Each dataset release must be reproducible.</p>
+<p>Given the same dataset version identifier, it must be possible to reconstruct the exact set of artifacts included in that release.<br>
+This includes blueprint instances, pattern entries, evaluation reports, and their associated metadata.</p>
+<section id="why-reproducibility-is-critical" class="level3" data-number="9.6.1">
+<h3 data-number="9.6.1" class="anchored" data-anchor-id="why-reproducibility-is-critical"><span class="header-section-number">9.6.1</span> Why Reproducibility Is Critical</h3>
+<p>Reproducibility is essential for:</p>
+<ul>
+<li><p><strong>Scientific research</strong>: Results based on the dataset must be replicable by other researchers</p></li>
+<li><p><strong>Tool evaluation</strong>: Comparison of different approaches requires identical test conditions</p></li>
+<li><p><strong>Debugging and validation</strong>: Understanding why certain results occur requires ability to reproduce the exact dataset state</p></li>
+<li><p><strong>Long-term reliability</strong>: The dataset should remain usable as technology and platforms evolve</p></li>
+</ul>
+<p>Without reproducibility, the dataset cannot serve as a reliable foundation for research or evaluation.</p>
+</section>
+<section id="requirements-for-reproducibility" class="level3" data-number="9.6.2">
+<h3 data-number="9.6.2" class="anchored" data-anchor-id="requirements-for-reproducibility"><span class="header-section-number">9.6.2</span> Requirements for Reproducibility</h3>
+<p>Reproducibility requires:</p>
+<section id="versioned-source-references" class="level4" data-number="9.6.2.1">
+<h4 data-number="9.6.2.1" class="anchored" data-anchor-id="versioned-source-references"><span class="header-section-number">9.6.2.1</span> Versioned Source References</h4>
+<p>Each artifact must reference a specific, immutable version of its source:</p>
+<ul>
+<li><p><strong>Commit hashes</strong>: Exact Git commit identifiers for source repositories</p></li>
+<li><p><strong>Release tags</strong>: Specific release versions when available</p></li>
+<li><p><strong>Immutable snapshots</strong>: Captured snapshots for systems without version control</p></li>
+</ul>
+<p>Versioned references ensure that the same source code can be retrieved consistently.</p>
+</section>
+<section id="deterministic-extraction" class="level4" data-number="9.6.2.2">
+<h4 data-number="9.6.2.2" class="anchored" data-anchor-id="deterministic-extraction"><span class="header-section-number">9.6.2.2</span> Deterministic Extraction</h4>
+<p>Extraction processes must be deterministic:</p>
+<ul>
+<li><p><strong>Fixed rules</strong>: Extraction algorithms should not use randomness or non-deterministic operations</p></li>
+<li><p><strong>Versioned tools</strong>: Extraction tool versions must be recorded</p></li>
+<li><p><strong>Controlled environment</strong>: Extraction should occur in a controlled, reproducible environment</p></li>
+</ul>
+<p>Deterministic extraction ensures that running the same extraction process on the same source produces identical results.</p>
+</section>
+<section id="stable-dataset-schemas" class="level4" data-number="9.6.2.3">
+<h4 data-number="9.6.2.3" class="anchored" data-anchor-id="stable-dataset-schemas"><span class="header-section-number">9.6.2.3</span> Stable Dataset Schemas</h4>
+<p>Schema definitions must be stable for a given dataset version:</p>
+<ul>
+<li><p><strong>Versioned schemas</strong>: Schema versions must be tied to dataset versions</p></li>
+<li><p><strong>Immutable field definitions</strong>: Field names and types should not change within a version</p></li>
+<li><p><strong>Backward compatibility</strong>: When schemas evolve, migration rules must be provided</p></li>
+</ul>
+<p>Stable schemas ensure that artifacts can be interpreted consistently over time.</p>
+</section>
+<section id="immutable-dataset-releases" class="level4" data-number="9.6.2.4">
+<h4 data-number="9.6.2.4" class="anchored" data-anchor-id="immutable-dataset-releases"><span class="header-section-number">9.6.2.4</span> Immutable Dataset Releases</h4>
+<p>Once published, dataset releases must be immutable:</p>
+<ul>
+<li><p><strong>No modifications</strong>: Artifacts in a release cannot be changed</p></li>
+<li><p><strong>No additions</strong>: New artifacts cannot be added to a released version</p></li>
+<li><p><strong>Fixed metadata</strong>: All metadata must remain constant</p></li>
+</ul>
+<p>Immutability ensures that references to a specific dataset version always resolve to the same content.</p>
+</section>
+</section>
+<section id="achieving-reproducibility" class="level3" data-number="9.6.3">
+<h3 data-number="9.6.3" class="anchored" data-anchor-id="achieving-reproducibility"><span class="header-section-number">9.6.3</span> Achieving Reproducibility</h3>
+<p>Reproducibility is achieved through:</p>
+<section id="release-management" class="level4" data-number="9.6.3.1">
+<h4 data-number="9.6.3.1" class="anchored" data-anchor-id="release-management"><span class="header-section-number">9.6.3.1</span> Release Management</h4>
+<p>Formal release processes ensure reproducibility:</p>
+<ul>
+<li><p><strong>Release artifacts</strong>: All artifacts for a release are collected, validated, and frozen together</p></li>
+<li><p><strong>Release manifests</strong>: Complete lists of all artifacts and their metadata</p></li>
+<li><p><strong>Release signatures</strong>: Cryptographic signatures verify release integrity</p></li>
+<li><p><strong>Release documentation</strong>: Detailed information about how the release was constructed</p></li>
+</ul>
+</section>
+<section id="version-control" class="level4" data-number="9.6.3.2">
+<h4 data-number="9.6.3.2" class="anchored" data-anchor-id="version-control"><span class="header-section-number">9.6.3.2</span> Version Control</h4>
+<p>Version control systems support reproducibility:</p>
+<ul>
+<li><p><strong>Dataset versioning</strong>: Semantic versioning clearly indicates scope of changes</p></li>
+<li><p><strong>Artifact versioning</strong>: Individual artifacts carry version identifiers</p></li>
+<li><p><strong>Change logs</strong>: Detailed documentation of changes between versions</p></li>
+<li><p><strong>Tagged releases</strong>: Git tags or equivalent markers identify release points</p></li>
+</ul>
+</section>
+<section id="build-automation" class="level4" data-number="9.6.3.3">
+<h4 data-number="9.6.3.3" class="anchored" data-anchor-id="build-automation"><span class="header-section-number">9.6.3.3</span> Build Automation</h4>
+<p>Automated build processes ensure reproducibility:</p>
+<ul>
+<li><p><strong>Deterministic builds</strong>: Build scripts produce identical results across runs</p></li>
+<li><p><strong>Dependency pinning</strong>: All dependencies (tools, libraries, datasets) are pinned to specific versions</p></li>
+<li><p><strong>Build verification</strong>: Automated checks verify build reproducibility</p></li>
+<li><p><strong>Build documentation</strong>: Complete instructions for reproducing builds</p></li>
+</ul>
+</section>
+<section id="verification-mechanisms" class="level4" data-number="9.6.3.4">
+<h4 data-number="9.6.3.4" class="anchored" data-anchor-id="verification-mechanisms"><span class="header-section-number">9.6.3.4</span> Verification Mechanisms</h4>
+<p>Verification ensures reproducibility is maintained:</p>
+<ul>
+<li><p><strong>Hash verification</strong>: Cryptographic hashes verify artifact integrity</p></li>
+<li><p><strong>Cross-platform testing</strong>: Verification that builds work across platforms</p></li>
+<li><p><strong>Time testing</strong>: Verification that builds remain reproducible over time</p></li>
+<li><p><strong>Independent reconstruction</strong>: Periodic attempts to reconstruct releases from scratch</p></li>
+</ul>
+</section>
+</section>
+<section id="reproducibility-challenges" class="level3" data-number="9.6.4">
+<h3 data-number="9.6.4" class="anchored" data-anchor-id="reproducibility-challenges"><span class="header-section-number">9.6.4</span> Reproducibility Challenges</h3>
+<p>Several challenges must be addressed:</p>
+<section id="source-repository-changes" class="level4" data-number="9.6.4.1">
+<h4 data-number="9.6.4.1" class="anchored" data-anchor-id="source-repository-changes"><span class="header-section-number">9.6.4.1</span> Source Repository Changes</h4>
+<p>Source repositories may be deleted, moved, or modified:</p>
+<ul>
+<li><p><strong>Archival</strong>: Preserve copies of source materials when possible</p></li>
+<li><p><strong>Mirroring</strong>: Maintain mirrors of critical source repositories</p></li>
+<li><p><strong>Fallback sources</strong>: Identify alternative sources when primary sources become unavailable</p></li>
+</ul>
+</section>
+<section id="tool-evolution" class="level4" data-number="9.6.4.2">
+<h4 data-number="9.6.4.2" class="anchored" data-anchor-id="tool-evolution"><span class="header-section-number">9.6.4.2</span> Tool Evolution</h4>
+<p>Extraction tools may evolve or become unavailable:</p>
+<ul>
+<li><p><strong>Tool versioning</strong>: Pin specific tool versions to dataset releases</p></li>
+<li><p><strong>Tool archival</strong>: Archive extraction tools alongside datasets</p></li>
+<li><p><strong>Containerization</strong>: Package tools in containers for long-term reproducibility</p></li>
+</ul>
+</section>
+<section id="platform-changes" class="level4" data-number="9.6.4.3">
+<h4 data-number="9.6.4.3" class="anchored" data-anchor-id="platform-changes"><span class="header-section-number">9.6.4.3</span> Platform Changes</h4>
+<p>Underlying platforms may evolve:</p>
+<ul>
+<li><p><strong>Environment specification</strong>: Document exact environment requirements</p></li>
+<li><p><strong>Virtualization</strong>: Use virtual machines or containers to preserve environments</p></li>
+<li><p><strong>Abstraction layers</strong>: Use abstraction layers that isolate from platform changes</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="quality-principle-interactions" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="quality-principle-interactions"><span class="header-section-number">9.7</span> Quality Principle Interactions</h2>
+<p>The quality principles interact and sometimes conflict:</p>
+<section id="trade-offs" class="level3" data-number="9.7.1">
+<h3 data-number="9.7.1" class="anchored" data-anchor-id="trade-offs"><span class="header-section-number">9.7.1</span> Trade-offs</h3>
+<ul>
+<li><p><strong>Representativeness vs.&nbsp;diversity</strong>: Truly representative sampling may reduce diversity</p></li>
+<li><p><strong>Freshness vs.&nbsp;stability</strong>: Frequent updates may introduce instability</p></li>
+<li><p><strong>Coverage vs.&nbsp;depth</strong>: Broad coverage may limit depth in any single area</p></li>
+<li><p><strong>Novelty vs.&nbsp;balance</strong>: Emphasizing novel systems may skew the dataset</p></li>
+</ul>
+</section>
+<section id="complementarities" class="level3" data-number="9.7.2">
+<h3 data-number="9.7.2" class="anchored" data-anchor-id="complementarities"><span class="header-section-number">9.7.2</span> Complementarities</h3>
+<ul>
+<li><p><strong>Representativeness + diversity</strong>: Together ensure the dataset is both broad and varied</p></li>
+<li><p><strong>Freshness + reproducibility</strong>: Both are needed for a dataset that is both current and reliable</p></li>
+<li><p><strong>Balance + diversity</strong>: Balance ensures representation of common patterns, diversity ensures coverage of uncommon ones</p></li>
+</ul>
+</section>
+<section id="decision-framework" class="level3" data-number="9.7.3">
+<h3 data-number="9.7.3" class="anchored" data-anchor-id="decision-framework"><span class="header-section-number">9.7.3</span> Decision Framework</h3>
+<p>When principles conflict, decisions should be:</p>
+<ul>
+<li><p><strong>Explicitly documented</strong>: The rationale for choices should be clear</p></li>
+<li><p><strong>Use-case informed</strong>: Decisions should align with the dataset’s intended use cases</p></li>
+<li><p><strong>Revisable</strong>: Principles and their application should be periodically reviewed</p></li>
+<li><p><strong>Transparent</strong>: Trade-offs should be communicated to dataset users</p></li>
+</ul>
+</section>
+</section>
+<section id="implementation" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="implementation"><span class="header-section-number">9.8</span> Implementation</h2>
+<p>Quality principles must be operationalized through concrete processes:</p>
+<section id="selection-criteria" class="level3" data-number="9.8.1">
+<h3 data-number="9.8.1" class="anchored" data-anchor-id="selection-criteria"><span class="header-section-number">9.8.1</span> Selection Criteria</h3>
+<p>Define quantitative and qualitative criteria for repository selection:</p>
+<ul>
+<li><p><strong>Inclusion criteria</strong>: What characteristics make a repository suitable for inclusion</p></li>
+<li><p><strong>Exclusion criteria</strong>: What characteristics disqualify a repository</p></li>
+<li><p><strong>Priority criteria</strong>: How to prioritize repositories when inclusion capacity is limited</p></li>
+<li><p><strong>Quality gates</strong>: Minimum quality thresholds for inclusion</p></li>
+</ul>
+</section>
+<section id="monitoring-and-measurement" class="level3" data-number="9.8.2">
+<h3 data-number="9.8.2" class="anchored" data-anchor-id="monitoring-and-measurement"><span class="header-section-number">9.8.2</span> Monitoring and Measurement</h3>
+<p>Continuously monitor dataset quality:</p>
+<ul>
+<li><p><strong>Quality metrics</strong>: Quantitative measures of each quality principle</p></li>
+<li><p><strong>Trend analysis</strong>: Tracking quality metrics over time</p></li>
+<li><p><strong>Gap identification</strong>: Systematic identification of quality issues</p></li>
+<li><p><strong>Alerting</strong>: Automatic notification when quality metrics fall below thresholds</p></li>
+</ul>
+</section>
+<section id="governance" class="level3" data-number="9.8.3">
+<h3 data-number="9.8.3" class="anchored" data-anchor-id="governance"><span class="header-section-number">9.8.3</span> Governance</h3>
+<p>Establish governance for quality principle enforcement:</p>
+<ul>
+<li><p><strong>Quality standards</strong>: Documented standards for each principle</p></li>
+<li><p><strong>Review processes</strong>: Regular reviews of dataset composition and quality</p></li>
+<li><p><strong>Decision authority</strong>: Clear responsibility for quality decisions</p></li>
+<li><p><strong>Appeals processes</strong>: Mechanisms for challenging or adjusting quality decisions</p></li>
+</ul>
+</section>
+</section>
+<section id="summary" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.9</span> Summary</h2>
+<p>Dataset quality is not an afterthought—it is a foundational requirement that must be built into the dataset from the beginning.</p>
+<p>The five quality principles—representativeness, diversity, balance, freshness, and reproducibility—provide a comprehensive framework for ensuring dataset quality:</p>
+<ul>
+<li><p><strong>Representativeness</strong> ensures the dataset covers the full spectrum of architectural practice</p></li>
+<li><p><strong>Diversity</strong> ensures genuine variation rather than repetition of common patterns</p></li>
+<li><p><strong>Balance</strong> ensures the dataset reflects true distributions while covering both common and uncommon approaches</p></li>
+<li><p><strong>Freshness</strong> ensures the dataset remains relevant as architectural practices evolve</p></li>
+<li><p><strong>Reproducibility</strong> ensures results based on the dataset can be verified and replicated</p></li>
+</ul>
+<p>These principles guide every aspect of dataset construction: repository selection, artifact inclusion, quality control, and ongoing maintenance.</p>
+<p>By explicitly defining and enforcing these principles, the dataset becomes a <strong>reliable empirical foundation</strong> for architecture analysis, evaluation, research, and automated reasoning—enabling trustworthy conclusions, reproducible experiments, and robust architectural intelligence systems.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter2.html" class="pagination-link" aria-label="The Dataset Stack (Layers of Data)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter4.html" class="pagination-link" aria-label="Blueprint Instance Schema (Dataset View)">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

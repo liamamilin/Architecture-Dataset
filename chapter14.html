@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>20&nbsp; Storage Model: Files, DB, Graph – Architecture_Dataset</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter15.html" rel="next">
+<link href="./chapter13.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter13.html">Part IV: Governance</a></li><li class="breadcrumb-item"><a href="./chapter14.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Dataset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture_Dataset</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Data Is the Bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title"><strong>Reader Contract</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title"><strong>Notation</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DatasetasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dataset as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Schemas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pattern Entry Schema (Catalog View)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Evaluation Artifact Schema</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linkage Objects: Connecting the Corpus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Infrastructure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Governance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: Usage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Splits, Benchmarks, and Gold Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI: Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Dataset Object Schemas v0.1 (YAML/JSON)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Storage Layout Standard (Repository / Dataset Directory)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Index Fields &amp; Query Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Label Taxonomy v0.1 (Types / Tags / Levels)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — Benchmark Task Definitions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Drift Monitoring Checklist</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Sample Dataset Release (Mini Corpus: 50 Blueprints + 30 Patterns)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-need-for-hybrid-storage" id="toc-the-need-for-hybrid-storage" class="nav-link active" data-scroll-target="#the-need-for-hybrid-storage"><span class="header-section-number">20.1</span> The Need for Hybrid Storage</a>
+  <ul class="collapse">
+  <li><a href="#artifact-storage-requirements" id="toc-artifact-storage-requirements" class="nav-link" data-scroll-target="#artifact-storage-requirements"><span class="header-section-number">20.1.1</span> Artifact Storage Requirements</a></li>
+  <li><a href="#query-requirements" id="toc-query-requirements" class="nav-link" data-scroll-target="#query-requirements"><span class="header-section-number">20.1.2</span> Query Requirements</a></li>
+  <li><a href="#scalability-requirements" id="toc-scalability-requirements" class="nav-link" data-scroll-target="#scalability-requirements"><span class="header-section-number">20.1.3</span> Scalability Requirements</a></li>
+  <li><a href="#reliability-requirements" id="toc-reliability-requirements" class="nav-link" data-scroll-target="#reliability-requirements"><span class="header-section-number">20.1.4</span> Reliability Requirements</a></li>
+  </ul></li>
+  <li><a href="#storage-architecture-overview" id="toc-storage-architecture-overview" class="nav-link" data-scroll-target="#storage-architecture-overview"><span class="header-section-number">20.2</span> Storage Architecture Overview</a>
+  <ul class="collapse">
+  <li><a href="#layer-responsibilities" id="toc-layer-responsibilities" class="nav-link" data-scroll-target="#layer-responsibilities"><span class="header-section-number">20.2.1</span> Layer Responsibilities</a></li>
+  </ul></li>
+  <li><a href="#blueprint-packs-as-files" id="toc-blueprint-packs-as-files" class="nav-link" data-scroll-target="#blueprint-packs-as-files"><span class="header-section-number">20.3</span> Blueprint Packs as Files</a>
+  <ul class="collapse">
+  <li><a href="#blueprint-pack-structure" id="toc-blueprint-pack-structure" class="nav-link" data-scroll-target="#blueprint-pack-structure"><span class="header-section-number">20.3.1</span> Blueprint Pack Structure</a></li>
+  <li><a href="#file-format-options" id="toc-file-format-options" class="nav-link" data-scroll-target="#file-format-options"><span class="header-section-number">20.3.2</span> File Format Options</a></li>
+  <li><a href="#file-storage-organization" id="toc-file-storage-organization" class="nav-link" data-scroll-target="#file-storage-organization"><span class="header-section-number">20.3.3</span> File Storage Organization</a></li>
+  <li><a href="#version-control-integration" id="toc-version-control-integration" class="nav-link" data-scroll-target="#version-control-integration"><span class="header-section-number">20.3.4</span> Version Control Integration</a></li>
+  <li><a href="#advantages-of-file-based-storage" id="toc-advantages-of-file-based-storage" class="nav-link" data-scroll-target="#advantages-of-file-based-storage"><span class="header-section-number">20.3.5</span> Advantages of File-Based Storage</a></li>
+  </ul></li>
+  <li><a href="#metadata-in-database" id="toc-metadata-in-database" class="nav-link" data-scroll-target="#metadata-in-database"><span class="header-section-number">20.4</span> Metadata in Database</a>
+  <ul class="collapse">
+  <li><a href="#metadata-schema" id="toc-metadata-schema" class="nav-link" data-scroll-target="#metadata-schema"><span class="header-section-number">20.4.1</span> Metadata Schema</a></li>
+  <li><a href="#database-selection" id="toc-database-selection" class="nav-link" data-scroll-target="#database-selection"><span class="header-section-number">20.4.2</span> Database Selection</a></li>
+  <li><a href="#metadata-indexing" id="toc-metadata-indexing" class="nav-link" data-scroll-target="#metadata-indexing"><span class="header-section-number">20.4.3</span> Metadata Indexing</a></li>
+  <li><a href="#metadata-query-examples" id="toc-metadata-query-examples" class="nav-link" data-scroll-target="#metadata-query-examples"><span class="header-section-number">20.4.4</span> Metadata Query Examples</a></li>
+  </ul></li>
+  <li><a href="#global-graph-store" id="toc-global-graph-store" class="nav-link" data-scroll-target="#global-graph-store"><span class="header-section-number">20.5</span> Global Graph Store</a>
+  <ul class="collapse">
+  <li><a href="#graph-schema" id="toc-graph-schema" class="nav-link" data-scroll-target="#graph-schema"><span class="header-section-number">20.5.1</span> Graph Schema</a></li>
+  <li><a href="#graph-database-selection" id="toc-graph-database-selection" class="nav-link" data-scroll-target="#graph-database-selection"><span class="header-section-number">20.5.2</span> Graph Database Selection</a></li>
+  <li><a href="#graph-queries" id="toc-graph-queries" class="nav-link" data-scroll-target="#graph-queries"><span class="header-section-number">20.5.3</span> Graph Queries</a></li>
+  </ul></li>
+  <li><a href="#hybrid-storage-architecture" id="toc-hybrid-storage-architecture" class="nav-link" data-scroll-target="#hybrid-storage-architecture"><span class="header-section-number">20.6</span> Hybrid Storage Architecture</a>
+  <ul class="collapse">
+  <li><a href="#integration-strategy" id="toc-integration-strategy" class="nav-link" data-scroll-target="#integration-strategy"><span class="header-section-number">20.6.1</span> Integration Strategy</a></li>
+  <li><a href="#typical-implementations" id="toc-typical-implementations" class="nav-link" data-scroll-target="#typical-implementations"><span class="header-section-number">20.6.2</span> Typical Implementations</a></li>
+  <li><a href="#performance-optimization" id="toc-performance-optimization" class="nav-link" data-scroll-target="#performance-optimization"><span class="header-section-number">20.6.3</span> Performance Optimization</a></li>
+  </ul></li>
+  <li><a href="#backup-and-integrity" id="toc-backup-and-integrity" class="nav-link" data-scroll-target="#backup-and-integrity"><span class="header-section-number">20.7</span> Backup and Integrity</a>
+  <ul class="collapse">
+  <li><a href="#backup-strategy" id="toc-backup-strategy" class="nav-link" data-scroll-target="#backup-strategy"><span class="header-section-number">20.7.1</span> Backup Strategy</a></li>
+  <li><a href="#integrity-verification" id="toc-integrity-verification" class="nav-link" data-scroll-target="#integrity-verification"><span class="header-section-number">20.7.2</span> Integrity Verification</a></li>
+  </ul></li>
+  <li><a href="#storage-configuration-checklist" id="toc-storage-configuration-checklist" class="nav-link" data-scroll-target="#storage-configuration-checklist"><span class="header-section-number">20.8</span> Storage Configuration Checklist</a>
+  <ul class="collapse">
+  <li><a href="#file-store-configuration" id="toc-file-store-configuration" class="nav-link" data-scroll-target="#file-store-configuration"><span class="header-section-number">20.8.1</span> File Store Configuration</a></li>
+  <li><a href="#database-configuration" id="toc-database-configuration" class="nav-link" data-scroll-target="#database-configuration"><span class="header-section-number">20.8.2</span> Database Configuration</a></li>
+  <li><a href="#graph-store-configuration" id="toc-graph-store-configuration" class="nav-link" data-scroll-target="#graph-store-configuration"><span class="header-section-number">20.8.3</span> Graph Store Configuration</a></li>
+  <li><a href="#integration-configuration" id="toc-integration-configuration" class="nav-link" data-scroll-target="#integration-configuration"><span class="header-section-number">20.8.4</span> Integration Configuration</a></li>
+  <li><a href="#backup-configuration" id="toc-backup-configuration" class="nav-link" data-scroll-target="#backup-configuration"><span class="header-section-number">20.8.5</span> Backup Configuration</a></li>
+  </ul></li>
+  <li><a href="#storage-configuration-template" id="toc-storage-configuration-template" class="nav-link" data-scroll-target="#storage-configuration-template"><span class="header-section-number">20.9</span> Storage Configuration Template</a></li>
+  <li><a href="#backup-verification-template" id="toc-backup-verification-template" class="nav-link" data-scroll-target="#backup-verification-template"><span class="header-section-number">20.10</span> Backup Verification Template</a></li>
+  <li><a href="#storage-health-monitoring-dashboard" id="toc-storage-health-monitoring-dashboard" class="nav-link" data-scroll-target="#storage-health-monitoring-dashboard"><span class="header-section-number">20.11</span> Storage Health Monitoring Dashboard</a>
+  <ul class="collapse">
+  <li><a href="#file-store-health" id="toc-file-store-health" class="nav-link" data-scroll-target="#file-store-health"><span class="header-section-number">20.11.1</span> File Store Health</a></li>
+  <li><a href="#metadata-store-health" id="toc-metadata-store-health" class="nav-link" data-scroll-target="#metadata-store-health"><span class="header-section-number">20.11.2</span> Metadata Store Health</a></li>
+  <li><a href="#graph-store-health" id="toc-graph-store-health" class="nav-link" data-scroll-target="#graph-store-health"><span class="header-section-number">20.11.3</span> Graph Store Health</a></li>
+  <li><a href="#cross-layer-health" id="toc-cross-layer-health" class="nav-link" data-scroll-target="#cross-layer-health"><span class="header-section-number">20.11.4</span> Cross-Layer Health</a></li>
+  <li><a href="#backup-health" id="toc-backup-health" class="nav-link" data-scroll-target="#backup-health"><span class="header-section-number">20.11.5</span> Backup Health</a></li>
+  <li><a href="#disaster-recovery" id="toc-disaster-recovery" class="nav-link" data-scroll-target="#disaster-recovery"><span class="header-section-number">20.11.6</span> Disaster Recovery</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">20.12</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter13.html">Part IV: Governance</a></li><li class="breadcrumb-item"><a href="./chapter14.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The architecture dataset contains multiple artifact types and relationship structures.<br>
+To support efficient storage, retrieval, and analysis, the dataset adopts a <strong>hybrid storage architecture</strong> that combines file-based storage, relational metadata indexing, and graph-based structural representation.</p>
+<p>Each storage layer is responsible for managing a specific aspect of the dataset.<br>
+Together, these layers provide a scalable infrastructure capable of storing both structured artifacts and complex architectural relationships.</p>
+<section id="the-need-for-hybrid-storage" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="the-need-for-hybrid-storage"><span class="header-section-number">20.1</span> The Need for Hybrid Storage</h2>
+<p>The architecture dataset has diverse storage requirements:</p>
+<section id="artifact-storage-requirements" class="level3" data-number="20.1.1">
+<h3 data-number="20.1.1" class="anchored" data-anchor-id="artifact-storage-requirements"><span class="header-section-number">20.1.1</span> Artifact Storage Requirements</h3>
+<section id="blueprint-instances" class="level4" data-number="20.1.1.1">
+<h4 data-number="20.1.1.1" class="anchored" data-anchor-id="blueprint-instances"><span class="header-section-number">20.1.1.1</span> Blueprint Instances</h4>
+<ul>
+<li><p><strong>Complex structures</strong>: Nested objects, lists, and relationships</p></li>
+<li><p><strong>Large size</strong>: May contain extensive architectural descriptions</p></li>
+<li><p><strong>Versioning</strong>: Need to track multiple versions</p></li>
+<li><p><strong>Portability</strong>: Should be easily portable and inspectable</p></li>
+</ul>
+</section>
+<section id="pattern-entries" class="level4" data-number="20.1.1.2">
+<h4 data-number="20.1.1.2" class="anchored" data-anchor-id="pattern-entries"><span class="header-section-number">20.1.1.2</span> Pattern Entries</h4>
+<ul>
+<li><p><strong>Smaller but complex</strong>: Smaller than blueprints but still complex</p></li>
+<li><p><strong>Frequent access</strong>: Frequently accessed for pattern matching</p></li>
+<li><p><strong>Reference relationships</strong>: Need to reference blueprints</p></li>
+<li><p><strong>Evolution</strong>: Patterns evolve over time</p></li>
+</ul>
+</section>
+<section id="evaluation-artifacts" class="level4" data-number="20.1.1.3">
+<h4 data-number="20.1.1.3" class="anchored" data-anchor-id="evaluation-artifacts"><span class="header-section-number">20.1.1.3</span> Evaluation Artifacts</h4>
+<ul>
+<li><p><strong>Structured metrics</strong>: Quantitative metrics and scores</p></li>
+<li><p><strong>Findings</strong>: Textual findings and recommendations</p></li>
+<li><p><strong>Relationships</strong>: Linked to blueprints and patterns</p></li>
+<li><p><strong>Historical</strong>: Track evaluation history</p></li>
+</ul>
+</section>
+<section id="linkage-objects" class="level4" data-number="20.1.1.4">
+<h4 data-number="20.1.1.4" class="anchored" data-anchor-id="linkage-objects"><span class="header-section-number">20.1.1.4</span> Linkage Objects</h4>
+<ul>
+<li><p><strong>Graph relationships</strong>: Represent edges in the relationship graph</p></li>
+<li><p><strong>High volume</strong>: May be numerous</p></li>
+<li><p><strong>Query performance</strong>: Need fast graph traversal</p></li>
+<li><p><strong>Metadata</strong>: Carry metadata about relationships</p></li>
+</ul>
+</section>
+</section>
+<section id="query-requirements" class="level3" data-number="20.1.2">
+<h3 data-number="20.1.2" class="anchored" data-anchor-id="query-requirements"><span class="header-section-number">20.1.2</span> Query Requirements</h3>
+<section id="metadata-queries" class="level4" data-number="20.1.2.1">
+<h4 data-number="20.1.2.1" class="anchored" data-anchor-id="metadata-queries"><span class="header-section-number">20.1.2.1</span> Metadata Queries</h4>
+<ul>
+<li><p><strong>Fast filtering</strong>: Filter by labels, types, quality levels</p></li>
+<li><p><strong>Aggregation</strong>: Compute statistics across artifacts</p></li>
+<li><p><strong>Full-text search</strong>: Search text content</p></li>
+<li><p><strong>Range queries</strong>: Query by numeric ranges</p></li>
+</ul>
+</section>
+<section id="structural-queries" class="level4" data-number="20.1.2.2">
+<h4 data-number="20.1.2.2" class="anchored" data-anchor-id="structural-queries"><span class="header-section-number">20.1.2.2</span> Structural Queries</h4>
+<ul>
+<li><p><strong>Graph traversal</strong>: Navigate relationships</p></li>
+<li><p><strong>Path queries</strong>: Find paths between artifacts</p></li>
+<li><p><strong>Neighborhood queries</strong>: Find related artifacts</p></li>
+<li><p><strong>Pattern matching</strong>: Find subgraph patterns</p></li>
+</ul>
+</section>
+<section id="content-queries" class="level4" data-number="20.1.2.3">
+<h4 data-number="20.1.2.3" class="anchored" data-anchor-id="content-queries"><span class="header-section-number">20.1.2.3</span> Content Queries</h4>
+<ul>
+<li><p><strong>Artifact retrieval</strong>: Retrieve full artifact content</p></li>
+<li><p><strong>Evidence access</strong>: Access evidence artifacts</p></li>
+<li><p><strong>Document access</strong>: Access documentation</p></li>
+<li><p><strong>Version comparison</strong>: Compare versions</p></li>
+</ul>
+</section>
+</section>
+<section id="scalability-requirements" class="level3" data-number="20.1.3">
+<h3 data-number="20.1.3" class="anchored" data-anchor-id="scalability-requirements"><span class="header-section-number">20.1.3</span> Scalability Requirements</h3>
+<ul>
+<li><p><strong>Large datasets</strong>: Support thousands to millions of artifacts</p></li>
+<li><p><strong>High concurrency</strong>: Support multiple concurrent users</p></li>
+<li><p><strong>Fast queries</strong>: Sub-second query performance for common queries</p></li>
+<li><p><strong>Elastic growth</strong>: Ability to scale as dataset grows</p></li>
+</ul>
+</section>
+<section id="reliability-requirements" class="level3" data-number="20.1.4">
+<h3 data-number="20.1.4" class="anchored" data-anchor-id="reliability-requirements"><span class="header-section-number">20.1.4</span> Reliability Requirements</h3>
+<ul>
+<li><p><strong>Data integrity</strong>: Ensure data is not corrupted</p></li>
+<li><p><strong>Consistency</strong>: Ensure data is consistent across storage layers</p></li>
+<li><p><strong>Durability</strong>: Ensure data persists across failures</p></li>
+<li><p><strong>Reproducibility</strong>: Enable reproducible dataset releases</p></li>
+</ul>
+</section>
+</section>
+<section id="storage-architecture-overview" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="storage-architecture-overview"><span class="header-section-number">20.2</span> Storage Architecture Overview</h2>
+<p>The hybrid storage architecture consists of three primary layers:</p>
+<pre><code>┌─────────────────────────────────────────┐
+│         Application Layer                │
+│   (Query APIs, Analysis Tools)          │
+└─────────────┬───────────────────────────┘
+              │
+              ↓
+┌─────────────────────────────────────────┐
+│         Storage Interface Layer          │
+│   (Unified query interface)              │
+└──────┬──────────────┬───────────────────┘
+       │              │
+       ↓              ↓
+┌──────────────┐  ┌──────────────────┐
+│  File Store  │  │   Graph Store    │
+│  (Artifacts) │  │  (Relationships)  │
+└──────┬───────┘  └────────┬─────────┘
+       │                   │
+       └────────┬──────────┘
+                ↓
+       ┌──────────────────┐
+       │  Metadata Store  │
+       │  (Indexes, Stats) │
+       └──────────────────┘</code></pre>
+<section id="layer-responsibilities" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="layer-responsibilities"><span class="header-section-number">20.2.1</span> Layer Responsibilities</h3>
+<section id="file-store-layer" class="level4" data-number="20.2.1.1">
+<h4 data-number="20.2.1.1" class="anchored" data-anchor-id="file-store-layer"><span class="header-section-number">20.2.1.1</span> File Store Layer</h4>
+<p>Stores complete artifact representations as files.</p>
+<p><strong>Responsibilities:</strong> - Store blueprint packs as files - Store pattern entries as files - Store evaluation artifacts as files - Store evidence artifacts as files - Support version control</p>
+<p><strong>Advantages:</strong> - Simple and transparent - Portable and inspectable - Supports version control with Git - Easy to backup and replicate</p>
+</section>
+<section id="graph-store-layer" class="level4" data-number="20.2.1.2">
+<h4 data-number="20.2.1.2" class="anchored" data-anchor-id="graph-store-layer"><span class="header-section-number">20.2.1.2</span> Graph Store Layer</h4>
+<p>Stores relationships between artifacts as a graph.</p>
+<p><strong>Responsibilities:</strong> - Store blueprint–pattern links - Store lineage relationships - Store extraction lineage - Store composition lineage - Support graph queries</p>
+<p><strong>Advantages:</strong> - Efficient graph traversal - Natural representation of relationships - Fast path and neighborhood queries - Supports complex relationship queries</p>
+</section>
+<section id="metadata-store-layer" class="level4" data-number="20.2.1.3">
+<h4 data-number="20.2.1.3" class="anchored" data-anchor-id="metadata-store-layer"><span class="header-section-number">20.2.1.3</span> Metadata Store Layer</h4>
+<p>Stores indexes and metadata for efficient queries.</p>
+<p><strong>Responsibilities:</strong> - Store artifact metadata - Store label indexes - Store statistical summaries - Support fast filtering and aggregation</p>
+<p><strong>Advantages:</strong> - Fast metadata queries - Efficient filtering - Good for aggregation and statistics - Supports complex queries</p>
+</section>
+</section>
+</section>
+<section id="blueprint-packs-as-files" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="blueprint-packs-as-files"><span class="header-section-number">20.3</span> Blueprint Packs as Files</h2>
+<p>Blueprint instances are stored as <strong>blueprint packs</strong> in a file-based format.</p>
+<section id="blueprint-pack-structure" class="level3" data-number="20.3.1">
+<h3 data-number="20.3.1" class="anchored" data-anchor-id="blueprint-pack-structure"><span class="header-section-number">20.3.1</span> Blueprint Pack Structure</h3>
+<p>Each blueprint pack contains:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bluepack_v1</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">metadata</span><span class="kw">:</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">blueprint_id</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">version</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timestamp</span><span class="kw">:</span><span class="at"> datetime</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">checksum</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">blueprint</span><span class="kw">:</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">kernel</span><span class="kw">:</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">goal</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">capabilities</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">string</span><span class="kw">]</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">components</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">object</span><span class="kw">]</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">interfaces</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">object</span><span class="kw">]</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">object</span><span class="kw">]</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">workflows</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">object</span><span class="kw">]</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">projections</span><span class="kw">:</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">architecture_view</span><span class="kw">:</span><span class="at"> object</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ops_view</span><span class="kw">:</span><span class="at"> object</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">security_view</span><span class="kw">:</span><span class="at"> object</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">spec_view</span><span class="kw">:</span><span class="at"> object</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">evidence_bundle</span><span class="kw">:</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">evidence_id</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">source_path</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">signal_type</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">strength</span><span class="kw">:</span><span class="at"> float</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="at">        </span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">confidence_map</span><span class="kw">:</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">goal</span><span class="kw">:</span><span class="at"> float</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">capabilities</span><span class="kw">:</span><span class="at"> float</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">components</span><span class="kw">:</span><span class="at"> float</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">interfaces</span><span class="kw">:</span><span class="at"> float</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data</span><span class="kw">:</span><span class="at"> float</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">workflows</span><span class="kw">:</span><span class="at"> float</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="at">      </span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">system_type</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">architecture_style</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">domain_tags</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">string</span><span class="kw">]</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">complexity_tier</span><span class="kw">:</span><span class="at"> string</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="at">      </span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">quality_levels</span><span class="kw">:</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">eml</span><span class="kw">:</span><span class="at"> integer</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">crl</span><span class="kw">:</span><span class="at"> integer</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">aql</span><span class="kw">:</span><span class="at"> integer</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">rrl</span><span class="kw">:</span><span class="at"> integer</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="file-format-options" class="level3" data-number="20.3.2">
+<h3 data-number="20.3.2" class="anchored" data-anchor-id="file-format-options"><span class="header-section-number">20.3.2</span> File Format Options</h3>
+<section id="yaml-format" class="level4" data-number="20.3.2.1">
+<h4 data-number="20.3.2.1" class="anchored" data-anchor-id="yaml-format"><span class="header-section-number">20.3.2.1</span> YAML Format</h4>
+<ul>
+<li><p><strong>Advantages</strong>: Human-readable, easy to edit, well-supported</p></li>
+<li><p><strong>Disadvantages</strong>: Can be verbose, may have performance issues for large files</p></li>
+<li><p><strong>Use case</strong>: Default format for blueprint packs</p></li>
+</ul>
+</section>
+<section id="json-format" class="level4" data-number="20.3.2.2">
+<h4 data-number="20.3.2.2" class="anchored" data-anchor-id="json-format"><span class="header-section-number">20.3.2.2</span> JSON Format</h4>
+<ul>
+<li><p><strong>Advantages</strong>: Widely supported, good performance, schema validation available</p></li>
+<li><p><strong>Disadvantages</strong>: Less human-readable than YAML</p></li>
+<li><p><strong>Use case</strong>: Machine-oriented operations, web APIs</p></li>
+</ul>
+</section>
+<section id="binary-format-e.g.-messagepack-protocol-buffers" class="level4" data-number="20.3.2.3">
+<h4 data-number="20.3.2.3" class="anchored" data-anchor-id="binary-format-e.g.-messagepack-protocol-buffers"><span class="header-section-number">20.3.2.3</span> Binary Format (e.g., MessagePack, Protocol Buffers)</h4>
+<ul>
+<li><p><strong>Advantages</strong>: Very compact, fast serialization/deserialization</p></li>
+<li><p><strong>Disadvantages</strong>: Not human-readable, requires schema</p></li>
+<li><p><strong>Use case</strong>: High-performance scenarios, large datasets</p></li>
+</ul>
+</section>
+</section>
+<section id="file-storage-organization" class="level3" data-number="20.3.3">
+<h3 data-number="20.3.3" class="anchored" data-anchor-id="file-storage-organization"><span class="header-section-number">20.3.3</span> File Storage Organization</h3>
+<p>Blueprint packs are organized in a directory structure:</p>
+<pre><code>blueprints/
+├── &lt;blueprint_id&gt;/
+│   ├── blueprint.yaml          # Main blueprint file
+│   ├── projections/
+│   │   ├── architecture_view.yaml
+│   │   ├── ops_view.yaml
+│   │   ├── security_view.yaml
+│   │   └── spec_view.yaml
+│   ├── evidence/
+│   │   ├── evidence_001.yaml
+│   │   └── evidence_002.yaml
+│   └── metadata.yaml           # Labels, quality levels</code></pre>
+</section>
+<section id="version-control-integration" class="level3" data-number="20.3.4">
+<h3 data-number="20.3.4" class="anchored" data-anchor-id="version-control-integration"><span class="header-section-number">20.3.4</span> Version Control Integration</h3>
+<p>File-based storage enables version control:</p>
+<ul>
+<li><p><strong>Git integration</strong>: Use Git for version control</p></li>
+<li><p><strong>Immutable releases</strong>: Tag releases for reproducibility</p></li>
+<li><p><strong>Branching</strong>: Support multiple development branches</p></li>
+<li><p><strong>Collaboration</strong>: Enable collaborative development</p></li>
+</ul>
+</section>
+<section id="advantages-of-file-based-storage" class="level3" data-number="20.3.5">
+<h3 data-number="20.3.5" class="anchored" data-anchor-id="advantages-of-file-based-storage"><span class="header-section-number">20.3.5</span> Advantages of File-Based Storage</h3>
+<ul>
+<li><p><strong>Portability</strong>: Files can be easily copied and moved</p></li>
+<li><p><strong>Inspection</strong>: Files can be inspected by humans</p></li>
+<li><p><strong>Version control</strong>: Native support for version control</p></li>
+<li><p><strong>Backup</strong>: Simple backup and replication</p></li>
+<li><p><strong>Independence</strong>: No dependency on specific database systems</p></li>
+</ul>
+</section>
+</section>
+<section id="metadata-in-database" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="metadata-in-database"><span class="header-section-number">20.4</span> Metadata in Database</h2>
+<p>While blueprint packs store the full architectural representation, the dataset also requires efficient indexing for search and filtering operations.</p>
+<p>To support this functionality, artifact metadata is stored in a <strong>relational database</strong>.</p>
+<section id="metadata-schema" class="level3" data-number="20.4.1">
+<h3 data-number="20.4.1" class="anchored" data-anchor-id="metadata-schema"><span class="header-section-number">20.4.1</span> Metadata Schema</h3>
+<section id="artifact-metadata-table" class="level4" data-number="20.4.1.1">
+<h4 data-number="20.4.1.1" class="anchored" data-anchor-id="artifact-metadata-table"><span class="header-section-number">20.4.1.1</span> Artifact Metadata Table</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> artifacts (</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    artifact_id <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    artifact_type <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    created_at <span class="dt">TIMESTAMP</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    updated_at <span class="dt">TIMESTAMP</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    version <span class="dt">VARCHAR</span>(<span class="dv">50</span>),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    checksum <span class="dt">VARCHAR</span>(<span class="dv">64</span>),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    file_path <span class="dt">VARCHAR</span>(<span class="dv">500</span>),</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">size</span> BIGINT,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> (artifact_type),</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> (created_at),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> (updated_at)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="taxonomy-labels-table" class="level4" data-number="20.4.1.2">
+<h4 data-number="20.4.1.2" class="anchored" data-anchor-id="taxonomy-labels-table"><span class="header-section-number">20.4.1.2</span> Taxonomy Labels Table</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> taxonomy_labels (</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    artifact_id <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    label_type <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    label_value <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (artifact_id, label_type, label_value),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (artifact_id) <span class="kw">REFERENCES</span> artifacts(artifact_id),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> (label_type, label_value)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="quality-labels-table" class="level4" data-number="20.4.1.3">
+<h4 data-number="20.4.1.3" class="anchored" data-anchor-id="quality-labels-table"><span class="header-section-number">20.4.1.3</span> Quality Labels Table</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> quality_labels (</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    artifact_id <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    label_type <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    label_value <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (artifact_id, label_type),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (artifact_id) <span class="kw">REFERENCES</span> artifacts(artifact_id),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> (label_type, label_value)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="pattern-presence-table" class="level4" data-number="20.4.1.4">
+<h4 data-number="20.4.1.4" class="anchored" data-anchor-id="pattern-presence-table"><span class="header-section-number">20.4.1.4</span> Pattern Presence Table</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> pattern_presence (</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    artifact_id <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    pattern_id <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    presence <span class="dt">VARCHAR</span>(<span class="dv">20</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    confidence <span class="dt">FLOAT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (artifact_id, pattern_id),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (artifact_id) <span class="kw">REFERENCES</span> artifacts(artifact_id),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> (pattern_id, presence),</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> (confidence)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="statistics-table" class="level4" data-number="20.4.1.5">
+<h4 data-number="20.4.1.5" class="anchored" data-anchor-id="statistics-table"><span class="header-section-number">20.4.1.5</span> Statistics Table</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="kw">statistics</span> (</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    stat_name <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    stat_value JSON <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    updated_at <span class="dt">TIMESTAMP</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="database-selection" class="level3" data-number="20.4.2">
+<h3 data-number="20.4.2" class="anchored" data-anchor-id="database-selection"><span class="header-section-number">20.4.2</span> Database Selection</h3>
+<section id="sqlite" class="level4" data-number="20.4.2.1">
+<h4 data-number="20.4.2.1" class="anchored" data-anchor-id="sqlite"><span class="header-section-number">20.4.2.1</span> SQLite</h4>
+<ul>
+<li><p><strong>Advantages</strong>: Lightweight, no server required, portable</p></li>
+<li><p><strong>Disadvantages</strong>: Limited concurrency, not suitable for very large datasets</p></li>
+<li><p><strong>Use case</strong>: Small to medium datasets, local development, testing</p></li>
+</ul>
+</section>
+<section id="postgresql" class="level4" data-number="20.4.2.2">
+<h4 data-number="20.4.2.2" class="anchored" data-anchor-id="postgresql"><span class="header-section-number">20.4.2.2</span> PostgreSQL</h4>
+<ul>
+<li><p><strong>Advantages</strong>: Robust, feature-rich, good performance, supports JSON</p></li>
+<li><p><strong>Disadvantages</strong>: Requires server setup, more complex</p></li>
+<li><p><strong>Use case</strong>: Medium to large datasets, production use</p></li>
+</ul>
+</section>
+<section id="mysql" class="level4" data-number="20.4.2.3">
+<h4 data-number="20.4.2.3" class="anchored" data-anchor-id="mysql"><span class="header-section-number">20.4.2.3</span> MySQL</h4>
+<ul>
+<li><p><strong>Advantages</strong>: Widely used, good performance, mature</p></li>
+<li><p><strong>Disadvantages</strong>: Less feature-rich than PostgreSQL</p></li>
+<li><p><strong>Use case</strong>: Medium datasets, production use</p></li>
+</ul>
+</section>
+</section>
+<section id="metadata-indexing" class="level3" data-number="20.4.3">
+<h3 data-number="20.4.3" class="anchored" data-anchor-id="metadata-indexing"><span class="header-section-number">20.4.3</span> Metadata Indexing</h3>
+<p>Create indexes for efficient queries:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Composite index for common queries</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_taxonomy_composite <span class="kw">ON</span> taxonomy_labels(label_type, label_value, artifact_id);</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">-- Full-text search index</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_fulltext <span class="kw">ON</span> artifacts <span class="kw">USING</span> gin(to_tsvector(<span class="st">'english'</span>, metadata));</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- Range queries</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_created_range <span class="kw">ON</span> artifacts(created_at);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="metadata-query-examples" class="level3" data-number="20.4.4">
+<h3 data-number="20.4.4" class="anchored" data-anchor-id="metadata-query-examples"><span class="header-section-number">20.4.4</span> Metadata Query Examples</h3>
+<section id="filter-by-system-type" class="level4" data-number="20.4.4.1">
+<h4 data-number="20.4.4.1" class="anchored" data-anchor-id="filter-by-system-type"><span class="header-section-number">20.4.4.1</span> Filter by System Type</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> a.artifact_id, tl.label_value</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> artifacts a</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> taxonomy_labels tl <span class="kw">ON</span> a.artifact_id <span class="op">=</span> tl.artifact_id</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> tl.label_type <span class="op">=</span> <span class="st">'system_type'</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> tl.label_value <span class="op">=</span> <span class="st">'web_service'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="filter-by-quality-level" class="level4" data-number="20.4.4.2">
+<h4 data-number="20.4.4.2" class="anchored" data-anchor-id="filter-by-quality-level"><span class="header-section-number">20.4.4.2</span> Filter by Quality Level</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> a.artifact_id, ql.label_value</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> artifacts a</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> quality_labels ql <span class="kw">ON</span> a.artifact_id <span class="op">=</span> ql.artifact_id</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> ql.label_type <span class="op">=</span> <span class="st">'aql'</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> ql.label_value <span class="op">&gt;=</span> <span class="dv">3</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="find-patterns-in-system" class="level4" data-number="20.4.4.3">
+<h4 data-number="20.4.4.3" class="anchored" data-anchor-id="find-patterns-in-system"><span class="header-section-number">20.4.4.3</span> Find Patterns in System</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> pp.pattern_id, pp.presence, pp.confidence</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> pattern_presence pp</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> pp.artifact_id <span class="op">=</span> <span class="st">'bp_kafka_3.5.0'</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> pp.presence <span class="op">=</span> <span class="st">'present'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="global-graph-store" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="global-graph-store"><span class="header-section-number">20.5</span> Global Graph Store</h2>
+<p>Architectural structures are inherently relational.</p>
+<p>Blueprint instances contain entities such as components, interfaces, workflows, and data resources that interact with each other through explicit relationships.</p>
+<p>To represent these structures at scale, the dataset maintains a <strong>global graph store</strong>.</p>
+<section id="graph-schema" class="level3" data-number="20.5.1">
+<h3 data-number="20.5.1" class="anchored" data-anchor-id="graph-schema"><span class="header-section-number">20.5.1</span> Graph Schema</h3>
+<section id="node-types" class="level4" data-number="20.5.1.1">
+<h4 data-number="20.5.1.1" class="anchored" data-anchor-id="node-types"><span class="header-section-number">20.5.1.1</span> Node Types</h4>
+<ul>
+<li><p><strong>Blueprint nodes</strong>: Represent blueprint instances</p></li>
+<li><p><strong>Pattern nodes</strong>: Represent pattern entries</p></li>
+<li><p><strong>Evaluation nodes</strong>: Represent evaluation artifacts</p></li>
+<li><p><strong>Component nodes</strong>: Represent architectural components</p></li>
+<li><p><strong>Interface nodes</strong>: Represent interfaces</p></li>
+<li><p><strong>Data nodes</strong>: Represent data resources</p></li>
+<li><p><strong>Workflow nodes</strong>: Represent workflows</p></li>
+</ul>
+</section>
+<section id="edge-types" class="level4" data-number="20.5.1.2">
+<h4 data-number="20.5.1.2" class="anchored" data-anchor-id="edge-types"><span class="header-section-number">20.5.1.2</span> Edge Types</h4>
+<ul>
+<li><p><strong>contains</strong>: Blueprint contains components, interfaces, etc.</p></li>
+<li><p><strong>implements</strong>: Blueprint implements pattern</p></li>
+<li><p><strong>evaluates</strong>: Evaluation evaluates blueprint</p></li>
+<li><p><strong>depends_on</strong>: Component depends on another component</p></li>
+<li><p><strong>exposes</strong>: Component exposes interface</p></li>
+<li><p><strong>uses</strong>: Component uses data resource</p></li>
+<li><p><strong>executes</strong>: Workflow executes operation</p></li>
+<li><p><strong>derived_from</strong>: Blueprint derived from another blueprint</p></li>
+<li><p><strong>composed_of</strong>: Blueprint composed of other blueprints</p></li>
+</ul>
+</section>
+</section>
+<section id="graph-database-selection" class="level3" data-number="20.5.2">
+<h3 data-number="20.5.2" class="anchored" data-anchor-id="graph-database-selection"><span class="header-section-number">20.5.2</span> Graph Database Selection</h3>
+<section id="neo4j" class="level4" data-number="20.5.2.1">
+<h4 data-number="20.5.2.1" class="anchored" data-anchor-id="neo4j"><span class="header-section-number">20.5.2.1</span> Neo4j</h4>
+<ul>
+<li><p><strong>Advantages</strong>: Native graph database, Cypher query language, good performance</p></li>
+<li><p><strong>Disadvantages</strong>: Requires separate server, different query language</p></li>
+<li><p><strong>Use case</strong>: Large datasets, complex graph queries</p></li>
+</ul>
+</section>
+<section id="postgresql-with-pgrouting-or-age" class="level4" data-number="20.5.2.2">
+<h4 data-number="20.5.2.2" class="anchored" data-anchor-id="postgresql-with-pgrouting-or-age"><span class="header-section-number">20.5.2.2</span> PostgreSQL with pgRouting or Age</h4>
+<ul>
+<li><p><strong>Advantages</strong>: Leverages existing PostgreSQL, SQL familiarity</p></li>
+<li><p><strong>Disadvantages</strong>: Less optimized for graphs than native graph DBs</p></li>
+<li><p><strong>Use case</strong>: Medium datasets, want to avoid separate graph database</p></li>
+</ul>
+</section>
+<section id="arangodb" class="level4" data-number="20.5.2.3">
+<h4 data-number="20.5.2.3" class="anchored" data-anchor-id="arangodb"><span class="header-section-number">20.5.2.3</span> ArangoDB</h4>
+<ul>
+<li><p><strong>Advantages</strong>: Multi-model (graph + document), flexible</p></li>
+<li><p><strong>Disadvantages</strong>: Less mature than Neo4j</p></li>
+<li><p><strong>Use case</strong>: Need both graph and document capabilities</p></li>
+</ul>
+</section>
+</section>
+<section id="graph-queries" class="level3" data-number="20.5.3">
+<h3 data-number="20.5.3" class="anchored" data-anchor-id="graph-queries"><span class="header-section-number">20.5.3</span> Graph Queries</h3>
+<section id="find-patterns-in-blueprint" class="level4" data-number="20.5.3.1">
+<h4 data-number="20.5.3.1" class="anchored" data-anchor-id="find-patterns-in-blueprint"><span class="header-section-number">20.5.3.1</span> Find Patterns in Blueprint</h4>
+<pre class="cypher"><code>MATCH (b:Blueprint {id: 'bp_kafka_3.5.0'})-[:IMPLEMENTS]-&gt;(p:Pattern)
+RETURN p.id, p.name</code></pre>
+</section>
+<section id="find-blueprint-lineage" class="level4" data-number="20.5.3.2">
+<h4 data-number="20.5.3.2" class="anchored" data-anchor-id="find-blueprint-lineage"><span class="header-section-number">20.5.3.2</span> Find Blueprint Lineage</h4>
+<pre class="cypher"><code>MATCH path = (b:Blueprint {id: 'bp_kafka_3.5.0'})-[:DERIVED_FROM*]-&gt;(ancestor:Blueprint)
+RETURN ancestor.id, ancestor.version</code></pre>
+</section>
+<section id="find-components-using-data-resource" class="level4" data-number="20.5.3.3">
+<h4 data-number="20.5.3.3" class="anchored" data-anchor-id="find-components-using-data-resource"><span class="header-section-number">20.5.3.3</span> Find Components Using Data Resource</h4>
+<pre class="cypher"><code>MATCH (c:Component)-[:USES]-&gt;(d:Data {id: 'data_orders'})
+RETURN c.id, c.name</code></pre>
+</section>
+<section id="find-shortest-path-between-components" class="level4" data-number="20.5.3.4">
+<h4 data-number="20.5.3.4" class="anchored" data-anchor-id="find-shortest-path-between-components"><span class="header-section-number">20.5.3.4</span> Find Shortest Path Between Components</h4>
+<pre class="cypher"><code>MATCH path = shortestPath(
+  (c1:Component {id: 'comp_auth'})-[*]-(c2:Component {id: 'comp_payment'})
+)
+RETURN path</code></pre>
+</section>
+</section>
+</section>
+<section id="hybrid-storage-architecture" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="hybrid-storage-architecture"><span class="header-section-number">20.6</span> Hybrid Storage Architecture</h2>
+<p>The dataset combines these storage mechanisms into a <strong>hybrid architecture</strong>.</p>
+<section id="integration-strategy" class="level3" data-number="20.6.1">
+<h3 data-number="20.6.1" class="anchored" data-anchor-id="integration-strategy"><span class="header-section-number">20.6.1</span> Integration Strategy</h3>
+<section id="unified-query-interface" class="level4" data-number="20.6.1.1">
+<h4 data-number="20.6.1.1" class="anchored" data-anchor-id="unified-query-interface"><span class="header-section-number">20.6.1.1</span> Unified Query Interface</h4>
+<p>Provide a unified query interface that coordinates across storage layers:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> DatasetQuery:</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, file_store, graph_store, metadata_store):</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.file_store <span class="op">=</span> file_store</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.graph_store <span class="op">=</span> graph_store</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.metadata_store <span class="op">=</span> metadata_store</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> query_artifacts(<span class="va">self</span>, query):</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Use metadata store for filtering</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>        filtered_ids <span class="op">=</span> <span class="va">self</span>.metadata_store.<span class="bu">filter</span>(query.filters)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Use graph store for relationship queries</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> query.requires_relationships:</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>            filtered_ids <span class="op">=</span> <span class="va">self</span>.graph_store.filter_by_relationships(</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>                filtered_ids, query.relationships</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>            )</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Use file store to load full artifacts</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>        results <span class="op">=</span> []</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> artifact_id <span class="kw">in</span> filtered_ids:</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>            artifact <span class="op">=</span> <span class="va">self</span>.file_store.load(artifact_id)</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>            results.append(artifact)</span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="consistency-maintenance" class="level4" data-number="20.6.1.2">
+<h4 data-number="20.6.1.2" class="anchored" data-anchor-id="consistency-maintenance"><span class="header-section-number">20.6.1.2</span> Consistency Maintenance</h4>
+<p>Ensure consistency across storage layers:</p>
+<ul>
+<li><p><strong>Transaction management</strong>: Use transactions across storage layers</p></li>
+<li><p><strong>Eventual consistency</strong>: Accept eventual consistency for some operations</p></li>
+<li><p><strong>Synchronization</strong>: Periodic synchronization between layers</p></li>
+<li><p><strong>Conflict resolution</strong>: Handle conflicts when they occur</p></li>
+</ul>
+</section>
+<section id="data-synchronization" class="level4" data-number="20.6.1.3">
+<h4 data-number="20.6.1.3" class="anchored" data-anchor-id="data-synchronization"><span class="header-section-number">20.6.1.3</span> Data Synchronization</h4>
+<p>Keep data synchronized across layers:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> update_blueprint(blueprint_id, updated_blueprint):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Update file store</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    file_store.save(blueprint_id, updated_blueprint)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Update metadata store</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    metadata_store.update_metadata(blueprint_id, extract_metadata(updated_blueprint))</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Update graph store</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    graph_store.update_graph(blueprint_id, extract_graph(updated_blueprint))</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Update statistics</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    statistics_store.update_statistics()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="typical-implementations" class="level3" data-number="20.6.2">
+<h3 data-number="20.6.2" class="anchored" data-anchor-id="typical-implementations"><span class="header-section-number">20.6.2</span> Typical Implementations</h3>
+<section id="file-based-artifact-storage" class="level4" data-number="20.6.2.1">
+<h4 data-number="20.6.2.1" class="anchored" data-anchor-id="file-based-artifact-storage"><span class="header-section-number">20.6.2.1</span> File-Based Artifact Storage</h4>
+<ul>
+<li><p><strong>Filesystem</strong>: Store files in organized directory structure</p></li>
+<li><p><strong>Version control</strong>: Use Git for version control</p></li>
+<li><p><strong>Compression</strong>: Compress files to save space</p></li>
+<li><p><strong>Checksums</strong>: Compute checksums for integrity</p></li>
+</ul>
+</section>
+<section id="relational-metadata-indexing" class="level4" data-number="20.6.2.2">
+<h4 data-number="20.6.2.2" class="anchored" data-anchor-id="relational-metadata-indexing"><span class="header-section-number">20.6.2.2</span> Relational Metadata Indexing</h4>
+<ul>
+<li><p><strong>SQLite or PostgreSQL</strong>: For metadata indexing</p></li>
+<li><p><strong>Connection pooling</strong>: For efficient database access</p></li>
+<li><p><strong>Query optimization</strong>: Optimize queries for performance</p></li>
+<li><p><strong>Indexing</strong>: Create appropriate indexes</p></li>
+</ul>
+</section>
+<section id="graph-based-relationship-storage" class="level4" data-number="20.6.2.3">
+<h4 data-number="20.6.2.3" class="anchored" data-anchor-id="graph-based-relationship-storage"><span class="header-section-number">20.6.2.3</span> Graph-Based Relationship Storage</h4>
+<ul>
+<li><p><strong>Neo4j or PostgreSQL with AGE</strong>: For graph storage</p></li>
+<li><p><strong>Graph indexing</strong>: Index nodes and edges</p></li>
+<li><p><strong>Query optimization</strong>: Optimize graph queries</p></li>
+<li><p><strong>Caching</strong>: Cache frequently accessed graph data</p></li>
+</ul>
+</section>
+</section>
+<section id="performance-optimization" class="level3" data-number="20.6.3">
+<h3 data-number="20.6.3" class="anchored" data-anchor-id="performance-optimization"><span class="header-section-number">20.6.3</span> Performance Optimization</h3>
+<section id="caching-strategy" class="level4" data-number="20.6.3.1">
+<h4 data-number="20.6.3.1" class="anchored" data-anchor-id="caching-strategy"><span class="header-section-number">20.6.3.1</span> Caching Strategy</h4>
+<ul>
+<li><p><strong>Metadata cache</strong>: Cache frequently accessed metadata</p></li>
+<li><p><strong>Graph cache</strong>: Cache frequently accessed graph queries</p></li>
+<li><p><strong>Artifact cache</strong>: Cache frequently accessed artifacts</p></li>
+<li><p><strong>TTL-based eviction</strong>: Evict old cache entries</p></li>
+</ul>
+</section>
+<section id="query-optimization" class="level4" data-number="20.6.3.2">
+<h4 data-number="20.6.3.2" class="anchored" data-anchor-id="query-optimization"><span class="header-section-number">20.6.3.2</span> Query Optimization</h4>
+<ul>
+<li><p><strong>Query planning</strong>: Plan queries for optimal performance</p></li>
+<li><p><strong>Index usage</strong>: Ensure indexes are used</p></li>
+<li><p><strong>Query batching</strong>: Batch multiple queries</p></li>
+<li><p><strong>Parallel execution</strong>: Execute independent queries in parallel</p></li>
+</ul>
+</section>
+<section id="storage-optimization" class="level4" data-number="20.6.3.3">
+<h4 data-number="20.6.3.3" class="anchored" data-anchor-id="storage-optimization"><span class="header-section-number">20.6.3.3</span> Storage Optimization</h4>
+<ul>
+<li><p><strong>Compression</strong>: Compress stored data</p></li>
+<li><p><strong>Partitioning</strong>: Partition data by type or date</p></li>
+<li><p><strong>Archiving</strong>: Archive old or infrequently accessed data</p></li>
+<li><p><strong>Cleanup</strong>: Remove duplicate or obsolete data</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="backup-and-integrity" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="backup-and-integrity"><span class="header-section-number">20.7</span> Backup and Integrity</h2>
+<p>Because the dataset serves as a long-term repository of architectural knowledge, mechanisms for data protection and integrity verification are required.</p>
+<section id="backup-strategy" class="level3" data-number="20.7.1">
+<h3 data-number="20.7.1" class="anchored" data-anchor-id="backup-strategy"><span class="header-section-number">20.7.1</span> Backup Strategy</h3>
+<section id="full-backups" class="level4" data-number="20.7.1.1">
+<h4 data-number="20.7.1.1" class="anchored" data-anchor-id="full-backups"><span class="header-section-number">20.7.1.1</span> Full Backups</h4>
+<ul>
+<li><p><strong>Frequency</strong>: Regular full backups (e.g., weekly)</p></li>
+<li><p><strong>Scope</strong>: Complete dataset backup</p></li>
+<li><p><strong>Storage</strong>: Off-site storage for disaster recovery</p></li>
+<li><p><strong>Verification</strong>: Verify backup integrity</p></li>
+</ul>
+</section>
+<section id="incremental-backups" class="level4" data-number="20.7.1.2">
+<h4 data-number="20.7.1.2" class="anchored" data-anchor-id="incremental-backups"><span class="header-section-number">20.7.1.2</span> Incremental Backups</h4>
+<ul>
+<li><p><strong>Frequency</strong>: Frequent incremental backups (e.g., daily)</p></li>
+<li><p><strong>Scope</strong>: Changes since last full backup</p></li>
+<li><p><strong>Storage</strong>: Local storage for quick recovery</p></li>
+<li><p><strong>Efficiency</strong>: Faster and uses less space</p></li>
+</ul>
+</section>
+<section id="snapshot-backups" class="level4" data-number="20.7.1.3">
+<h4 data-number="20.7.1.3" class="anchored" data-anchor-id="snapshot-backups"><span class="header-section-number">20.7.1.3</span> Snapshot Backups</h4>
+<ul>
+<li><p><strong>Frequency</strong>: On dataset releases</p></li>
+<li><p><strong>Scope</strong>: Immutable snapshot of entire dataset</p></li>
+<li><p><strong>Storage</strong>: Long-term storage for reproducibility</p></li>
+<li><p><strong>Identification</strong>: Unique snapshot identifiers</p></li>
+</ul>
+</section>
+</section>
+<section id="integrity-verification" class="level3" data-number="20.7.2">
+<h3 data-number="20.7.2" class="anchored" data-anchor-id="integrity-verification"><span class="header-section-number">20.7.2</span> Integrity Verification</h3>
+<section id="checksum-verification" class="level4" data-number="20.7.2.1">
+<h4 data-number="20.7.2.1" class="anchored" data-anchor-id="checksum-verification"><span class="header-section-number">20.7.2.1</span> Checksum Verification</h4>
+<ul>
+<li><p><strong>File checksums</strong>: Compute and verify file checksums</p></li>
+<li><p><strong>Database checksums</strong>: Verify database integrity</p></li>
+<li><p><strong>Graph checksums</strong>: Verify graph consistency</p></li>
+<li><p><strong>Cross-layer verification</strong>: Verify consistency across layers</p></li>
+</ul>
+</section>
+<section id="validation-checks" class="level4" data-number="20.7.2.2">
+<h4 data-number="20.7.2.2" class="anchored" data-anchor-id="validation-checks"><span class="header-section-number">20.7.2.2</span> Validation Checks</h4>
+<ul>
+<li><p><strong>Schema validation</strong>: Validate data against schemas</p></li>
+<li><p><strong>Reference validation</strong>: Verify all references are valid</p></li>
+<li><p><strong>Consistency validation</strong>: Verify data consistency</p></li>
+<li><p><strong>Business rule validation</strong>: Verify business rules</p></li>
+</ul>
+</section>
+<section id="monitoring" class="level4" data-number="20.7.2.3">
+<h4 data-number="20.7.2.3" class="anchored" data-anchor-id="monitoring"><span class="header-section-number">20.7.2.3</span> Monitoring</h4>
+<ul>
+<li><p><strong>Integrity monitoring</strong>: Continuous monitoring of data integrity</p></li>
+<li><p><strong>Alerting</strong>: Alert on integrity issues</p></li>
+<li><p><strong>Recovery</strong>: Automatic or manual recovery procedures</p></li>
+<li><p><strong>Audit trails</strong>: Maintain audit trails of changes</p></li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="storage-configuration-checklist" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="storage-configuration-checklist"><span class="header-section-number">20.8</span> Storage Configuration Checklist</h2>
+<p>Use this checklist when configuring storage infrastructure.</p>
+<section id="file-store-configuration" class="level3" data-number="20.8.1">
+<h3 data-number="20.8.1" class="anchored" data-anchor-id="file-store-configuration"><span class="header-section-number">20.8.1</span> File Store Configuration</h3>
+<p>Configure file-based artifact storage:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Storage location</strong>: Appropriate directory structure established</label></li>
+<li><label><input type="checkbox"><strong>File format</strong>: YAML or JSON format selected and documented</label></li>
+<li><label><input type="checkbox"><strong>Compression</strong>: Compression enabled (if needed)</label></li>
+<li><label><input type="checkbox"><strong>Version control</strong>: Git repository initialized and configured</label></li>
+<li><label><input type="checkbox"><strong>Backup strategy</strong>: Git-based backup strategy configured</label></li>
+<li><label><input type="checkbox"><strong>Access permissions</strong>: Appropriate read/write permissions set</label></li>
+<li><label><input type="checkbox"><strong>Storage quota</strong>: Sufficient storage space allocated</label></li>
+<li><label><input type="checkbox"><strong>Monitoring</strong>: Storage usage monitoring configured</label></li>
+</ul>
+</section>
+<section id="database-configuration" class="level3" data-number="20.8.2">
+<h3 data-number="20.8.2" class="anchored" data-anchor-id="database-configuration"><span class="header-section-number">20.8.2</span> Database Configuration</h3>
+<p>Configure relational metadata database:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Database type</strong>: SQLite or PostgreSQL selected based on scale</label></li>
+<li><label><input type="checkbox"><strong>Database schema</strong>: All required tables created</label></li>
+<li><label><input type="checkbox"><strong>Indexes</strong>: All required indexes created</label></li>
+<li><label><input type="checkbox"><strong>Connection pooling</strong>: Connection pooling configured (if applicable)</label></li>
+<li><label><input type="checkbox"><strong>Backup strategy</strong>: Database backup strategy configured</label></li>
+<li><label><input type="checkbox"><strong>Performance tuning</strong>: Query optimization parameters configured</label></li>
+<li><label><input type="checkbox"><strong>Access control</strong>: Appropriate access permissions configured</label></li>
+<li><label><input type="checkbox"><strong>Monitoring</strong>: Database performance monitoring configured</label></li>
+</ul>
+</section>
+<section id="graph-store-configuration" class="level3" data-number="20.8.3">
+<h3 data-number="20.8.3" class="anchored" data-anchor-id="graph-store-configuration"><span class="header-section-number">20.8.3</span> Graph Store Configuration</h3>
+<p>Configure graph-based relationship storage:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Graph database type</strong>: Neo4j or PostgreSQL with AGE selected</label></li>
+<li><label><input type="checkbox"><strong>Graph schema</strong>: Node and edge types defined</label></li>
+<li><label><input type="checkbox"><strong>Graph indexes</strong>: All required graph indexes created</label></li>
+<li><label><input type="checkbox"><strong>Connection settings</strong>: Connection settings configured</label></li>
+<li><label><input type="checkbox"><strong>Backup strategy</strong>: Graph backup strategy configured</label></li>
+<li><label><input type="checkbox"><strong>Performance tuning</strong>: Query optimization parameters configured</label></li>
+<li><label><input type="checkbox"><strong>Access control</strong>: Appropriate access permissions configured</label></li>
+<li><label><input type="checkbox"><strong>Monitoring</strong>: Graph performance monitoring configured</label></li>
+</ul>
+</section>
+<section id="integration-configuration" class="level3" data-number="20.8.4">
+<h3 data-number="20.8.4" class="anchored" data-anchor-id="integration-configuration"><span class="header-section-number">20.8.4</span> Integration Configuration</h3>
+<p>Configure integration between storage layers:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>API layer</strong>: Unified query API implemented</label></li>
+<li><label><input type="checkbox"><strong>Synchronization</strong>: Data synchronization mechanisms configured</label></li>
+<li><label><input type="checkbox"><strong>Transaction management</strong>: Transaction handling configured</label></li>
+<li><label><input type="checkbox"><strong>Error handling</strong>: Error handling and recovery configured</label></li>
+<li><label><input type="checkbox"><strong>Caching</strong>: Appropriate caching configured</label></li>
+<li><label><input type="checkbox"><strong>Load balancing</strong>: Load balancing configured (if needed)</label></li>
+</ul>
+</section>
+<section id="backup-configuration" class="level3" data-number="20.8.5">
+<h3 data-number="20.8.5" class="anchored" data-anchor-id="backup-configuration"><span class="header-section-number">20.8.5</span> Backup Configuration</h3>
+<p>Configure backup procedures:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Full backup schedule</strong>: Regular full backups scheduled</label></li>
+<li><label><input type="checkbox"><strong>Incremental backup schedule</strong>: Incremental backups scheduled</label></li>
+<li><label><input type="checkbox"><strong>Backup location</strong>: Off-site backup location configured</label></li>
+<li><label><input type="checkbox"><strong>Backup verification</strong>: Backup integrity verification scheduled</label></li>
+<li><label><input type="checkbox"><strong>Retention policy</strong>: Backup retention policy defined</label></li>
+<li><label><input type="checkbox"><strong>Recovery procedures</strong>: Recovery procedures documented and tested</label></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="storage-configuration-template" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="storage-configuration-template"><span class="header-section-number">20.9</span> Storage Configuration Template</h2>
+<p>Use this template to document storage configuration.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">storage_configuration</span><span class="kw">:</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # File Store Configuration</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">file_store</span><span class="kw">:</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"git_based"</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">location</span><span class="kw">:</span><span class="at"> </span><span class="st">"/data/architecture-dataset/blueprints"</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">format</span><span class="kw">:</span><span class="at"> </span><span class="st">"yaml"</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">compression</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">version_control</span><span class="kw">:</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">repository</span><span class="kw">:</span><span class="at"> </span><span class="st">"git@github.com:organization/architecture-dataset.git"</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">branch</span><span class="kw">:</span><span class="at"> </span><span class="st">"main"</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">backup</span><span class="kw">:</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">strategy</span><span class="kw">:</span><span class="at"> </span><span class="st">"incremental"</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">schedule</span><span class="kw">:</span><span class="at"> </span><span class="st">"daily"</span></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">retention</span><span class="kw">:</span><span class="at"> </span><span class="dv">90</span><span class="co">  # days</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">monitoring</span><span class="kw">:</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">metrics</span><span class="kw">:</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"storage_usage"</span></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"file_count"</span></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"size_trend"</span></span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a><span class="co">  # Metadata Store Configuration</span></span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">metadata_store</span><span class="kw">:</span></span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"postgresql"</span></span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">host</span><span class="kw">:</span><span class="at"> </span><span class="st">"localhost"</span></span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">5432</span></span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">database</span><span class="kw">:</span><span class="at"> </span><span class="st">"architecture_dataset_metadata"</span></span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">schema_version</span><span class="kw">:</span><span class="at"> </span><span class="st">"1.0"</span></span>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">connection_pooling</span><span class="kw">:</span></span>
+<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">max_connections</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span></span>
+<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">min_connections</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">idle_timeout</span><span class="kw">:</span><span class="at"> </span><span class="dv">300</span><span class="co">  # seconds</span></span>
+<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">indexes</span><span class="kw">:</span></span>
+<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"artifact_id_index"</span></span>
+<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"label_composite_index"</span></span>
+<span id="cb19-37"><a href="#cb19-37" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"fulltext_index"</span></span>
+<span id="cb19-38"><a href="#cb19-38" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">backup</span><span class="kw">:</span></span>
+<span id="cb19-39"><a href="#cb19-39" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">strategy</span><span class="kw">:</span><span class="at"> </span><span class="st">"daily"</span></span>
+<span id="cb19-40"><a href="#cb19-40" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">time</span><span class="kw">:</span><span class="at"> </span><span class="st">"02:00"</span></span>
+<span id="cb19-41"><a href="#cb19-41" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">retention</span><span class="kw">:</span><span class="at"> </span><span class="dv">30</span><span class="co">  # days</span></span>
+<span id="cb19-42"><a href="#cb19-42" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">monitoring</span><span class="kw">:</span></span>
+<span id="cb19-43"><a href="#cb19-43" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-44"><a href="#cb19-44" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">metrics</span><span class="kw">:</span></span>
+<span id="cb19-45"><a href="#cb19-45" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"query_performance"</span></span>
+<span id="cb19-46"><a href="#cb19-46" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"connection_pool_usage"</span></span>
+<span id="cb19-47"><a href="#cb19-47" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"storage_usage"</span></span>
+<span id="cb19-48"><a href="#cb19-48" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb19-49"><a href="#cb19-49" aria-hidden="true" tabindex="-1"></a><span class="co">  # Graph Store Configuration</span></span>
+<span id="cb19-50"><a href="#cb19-50" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">graph_store</span><span class="kw">:</span></span>
+<span id="cb19-51"><a href="#cb19-51" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"neo4j"</span></span>
+<span id="cb19-52"><a href="#cb19-52" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uri</span><span class="kw">:</span><span class="at"> </span><span class="st">"bolt://localhost:7687"</span></span>
+<span id="cb19-53"><a href="#cb19-53" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">username</span><span class="kw">:</span><span class="at"> </span><span class="st">"neo4j"</span></span>
+<span id="cb19-54"><a href="#cb19-54" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">password</span><span class="kw">:</span><span class="at"> </span><span class="st">"${NEO4J_PASSWORD}"</span></span>
+<span id="cb19-55"><a href="#cb19-55" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">database</span><span class="kw">:</span><span class="at"> </span><span class="st">"neo4j"</span></span>
+<span id="cb19-56"><a href="#cb19-56" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">schema_version</span><span class="kw">:</span><span class="at"> </span><span class="st">"1.0"</span></span>
+<span id="cb19-57"><a href="#cb19-57" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">indexes</span><span class="kw">:</span></span>
+<span id="cb19-58"><a href="#cb19-58" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">node_indexes</span><span class="kw">:</span></span>
+<span id="cb19-59"><a href="#cb19-59" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"artifact_id"</span></span>
+<span id="cb19-60"><a href="#cb19-60" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"pattern_id"</span></span>
+<span id="cb19-61"><a href="#cb19-61" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"component_type"</span></span>
+<span id="cb19-62"><a href="#cb19-62" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">edge_indexes</span><span class="kw">:</span></span>
+<span id="cb19-63"><a href="#cb19-63" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"contains"</span></span>
+<span id="cb19-64"><a href="#cb19-64" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"implements"</span></span>
+<span id="cb19-65"><a href="#cb19-65" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"depends_on"</span></span>
+<span id="cb19-66"><a href="#cb19-66" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">backup</span><span class="kw">:</span></span>
+<span id="cb19-67"><a href="#cb19-67" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">strategy</span><span class="kw">:</span><span class="at"> </span><span class="st">"daily"</span></span>
+<span id="cb19-68"><a href="#cb19-68" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">time</span><span class="kw">:</span><span class="at"> </span><span class="st">"03:00"</span></span>
+<span id="cb19-69"><a href="#cb19-69" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">retention</span><span class="kw">:</span><span class="at"> </span><span class="dv">30</span><span class="co">  # days</span></span>
+<span id="cb19-70"><a href="#cb19-70" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">monitoring</span><span class="kw">:</span></span>
+<span id="cb19-71"><a href="#cb19-71" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-72"><a href="#cb19-72" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">metrics</span><span class="kw">:</span></span>
+<span id="cb19-73"><a href="#cb19-73" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"query_performance"</span></span>
+<span id="cb19-74"><a href="#cb19-74" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"graph_size"</span></span>
+<span id="cb19-75"><a href="#cb19-75" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="st">"memory_usage"</span></span>
+<span id="cb19-76"><a href="#cb19-76" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb19-77"><a href="#cb19-77" aria-hidden="true" tabindex="-1"></a><span class="co">  # Integration Configuration</span></span>
+<span id="cb19-78"><a href="#cb19-78" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">integration</span><span class="kw">:</span></span>
+<span id="cb19-79"><a href="#cb19-79" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">api_layer</span><span class="kw">:</span></span>
+<span id="cb19-80"><a href="#cb19-80" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-81"><a href="#cb19-81" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">endpoint</span><span class="kw">:</span><span class="at"> </span><span class="st">"/api/v1"</span></span>
+<span id="cb19-82"><a href="#cb19-82" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">rate_limiting</span><span class="kw">:</span></span>
+<span id="cb19-83"><a href="#cb19-83" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-84"><a href="#cb19-84" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">requests_per_minute</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
+<span id="cb19-85"><a href="#cb19-85" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">caching</span><span class="kw">:</span></span>
+<span id="cb19-86"><a href="#cb19-86" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-87"><a href="#cb19-87" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">ttl</span><span class="kw">:</span><span class="at"> </span><span class="dv">300</span><span class="co">  # seconds</span></span>
+<span id="cb19-88"><a href="#cb19-88" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb19-89"><a href="#cb19-89" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">synchronization</span><span class="kw">:</span></span>
+<span id="cb19-90"><a href="#cb19-90" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-91"><a href="#cb19-91" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">"eventual"</span></span>
+<span id="cb19-92"><a href="#cb19-92" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">consistency_window</span><span class="kw">:</span><span class="at"> </span><span class="dv">60</span><span class="co">  # seconds</span></span>
+<span id="cb19-93"><a href="#cb19-93" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb19-94"><a href="#cb19-94" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">error_handling</span><span class="kw">:</span></span>
+<span id="cb19-95"><a href="#cb19-95" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">retry_policy</span><span class="kw">:</span><span class="at"> </span><span class="st">"exponential_backoff"</span></span>
+<span id="cb19-96"><a href="#cb19-96" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">max_retries</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="cb19-97"><a href="#cb19-97" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">timeout</span><span class="kw">:</span><span class="at"> </span><span class="dv">30</span><span class="co">  # seconds</span></span>
+<span id="cb19-98"><a href="#cb19-98" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb19-99"><a href="#cb19-99" aria-hidden="true" tabindex="-1"></a><span class="co">  # Monitoring Configuration</span></span>
+<span id="cb19-100"><a href="#cb19-100" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">monitoring</span><span class="kw">:</span></span>
+<span id="cb19-101"><a href="#cb19-101" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb19-102"><a href="#cb19-102" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">metrics</span><span class="kw">:</span></span>
+<span id="cb19-103"><a href="#cb19-103" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"storage_usage"</span></span>
+<span id="cb19-104"><a href="#cb19-104" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"query_performance"</span></span>
+<span id="cb19-105"><a href="#cb19-105" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"error_rate"</span></span>
+<span id="cb19-106"><a href="#cb19-106" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"api_latency"</span></span>
+<span id="cb19-107"><a href="#cb19-107" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">alerts</span><span class="kw">:</span></span>
+<span id="cb19-108"><a href="#cb19-108" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"storage_usage_high"</span></span>
+<span id="cb19-109"><a href="#cb19-109" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"error_rate_high"</span></span>
+<span id="cb19-110"><a href="#cb19-110" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"query_latency_high"</span></span>
+<span id="cb19-111"><a href="#cb19-111" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dashboards</span><span class="kw">:</span></span>
+<span id="cb19-112"><a href="#cb19-112" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"storage_dashboard"</span></span>
+<span id="cb19-113"><a href="#cb19-113" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"performance_dashboard"</span></span>
+<span id="cb19-114"><a href="#cb19-114" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"error_dashboard"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="backup-verification-template" class="level2" data-number="20.10">
+<h2 data-number="20.10" class="anchored" data-anchor-id="backup-verification-template"><span class="header-section-number">20.10</span> Backup Verification Template</h2>
+<p>Use this template to document backup verification.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">backup_verification</span><span class="kw">:</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # Verification Information</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">verification</span><span class="kw">:</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">verification_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"ver_2024_001"</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">backup_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"backup_20240308"</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">verification_date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-08T14:00:00Z"</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">verified_by</span><span class="kw">:</span><span class="at"> </span><span class="st">"admin_001"</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="co">  # Backup Information</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">backup</span><span class="kw">:</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"incremental"</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timestamp</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-08T02:00:00Z"</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">size_gb</span><span class="kw">:</span><span class="at"> </span><span class="fl">125.5</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">files_backed</span><span class="kw">:</span><span class="at"> </span><span class="dv">15420</span></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">duration_seconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">3600</span></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="co">  # File Store Verification</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">file_store_verification</span><span class="kw">:</span></span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">checksum_verification</span><span class="kw">:</span></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">algorithm</span><span class="kw">:</span><span class="at"> </span><span class="st">"sha256"</span></span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">files_verified</span><span class="kw">:</span><span class="at"> </span><span class="dv">15420</span></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">checksums_valid</span><span class="kw">:</span><span class="at"> </span><span class="dv">15420</span></span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">checksums_invalid</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">integrity_checks</span><span class="kw">:</span></span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">passed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">errors</span><span class="kw">:</span><span class="at"> </span><span class="kw">[]</span></span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restoration_test</span><span class="kw">:</span></span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sample_size</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span></span>
+<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sample_files</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"bp_kafka_3.5.0.yaml"</span><span class="kw">,</span><span class="at"> </span><span class="st">"pattern_microservices.yaml"</span><span class="kw">,</span><span class="at"> ...</span><span class="kw">]</span></span>
+<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">restoration_success</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span></span>
+<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">restoration_failed</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a><span class="co">  # Metadata Store Verification</span></span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">metadata_store_verification</span><span class="kw">:</span></span>
+<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">database_checksum</span><span class="kw">:</span></span>
+<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">algorithm</span><span class="kw">:</span><span class="at"> </span><span class="st">"sha256"</span></span>
+<span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">checksum_valid</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">table_counts</span><span class="kw">:</span></span>
+<span id="cb20-43"><a href="#cb20-43" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">artifacts</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
+<span id="cb20-44"><a href="#cb20-44" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">taxonomy_labels</span><span class="kw">:</span><span class="at"> </span><span class="dv">5000</span></span>
+<span id="cb20-45"><a href="#cb20-45" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">quality_labels</span><span class="kw">:</span><span class="at"> </span><span class="dv">4000</span></span>
+<span id="cb20-46"><a href="#cb20-46" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">pattern_presence</span><span class="kw">:</span><span class="at"> </span><span class="dv">3000</span></span>
+<span id="cb20-47"><a href="#cb20-47" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-48"><a href="#cb20-48" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">consistency_checks</span><span class="kw">:</span></span>
+<span id="cb20-49"><a href="#cb20-49" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">foreign_key_valid</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb20-50"><a href="#cb20-50" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">null_constraint_valid</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb20-51"><a href="#cb20-51" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">unique_constraint_valid</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb20-52"><a href="#cb20-52" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-53"><a href="#cb20-53" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">query_test</span><span class="kw">:</span></span>
+<span id="cb20-54"><a href="#cb20-54" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">test_queries</span><span class="kw">:</span><span class="at"> </span><span class="dv">50</span></span>
+<span id="cb20-55"><a href="#cb20-55" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">queries_passed</span><span class="kw">:</span><span class="at"> </span><span class="dv">50</span></span>
+<span id="cb20-56"><a href="#cb20-56" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">queries_failed</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-57"><a href="#cb20-57" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">avg_query_time_ms</span><span class="kw">:</span><span class="at"> </span><span class="dv">45</span></span>
+<span id="cb20-58"><a href="#cb20-58" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb20-59"><a href="#cb20-59" aria-hidden="true" tabindex="-1"></a><span class="co">  # Graph Store Verification</span></span>
+<span id="cb20-60"><a href="#cb20-60" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">graph_store_verification</span><span class="kw">:</span></span>
+<span id="cb20-61"><a href="#cb20-61" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">node_count</span><span class="kw">:</span></span>
+<span id="cb20-62"><a href="#cb20-62" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">total</span><span class="kw">:</span><span class="at"> </span><span class="dv">5000</span></span>
+<span id="cb20-63"><a href="#cb20-63" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">by_type</span><span class="kw">:</span></span>
+<span id="cb20-64"><a href="#cb20-64" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">blueprint</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
+<span id="cb20-65"><a href="#cb20-65" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">pattern</span><span class="kw">:</span><span class="at"> </span><span class="dv">50</span></span>
+<span id="cb20-66"><a href="#cb20-66" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">component</span><span class="kw">:</span><span class="at"> </span><span class="dv">3000</span></span>
+<span id="cb20-67"><a href="#cb20-67" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">interface</span><span class="kw">:</span><span class="at"> </span><span class="dv">950</span></span>
+<span id="cb20-68"><a href="#cb20-68" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-69"><a href="#cb20-69" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">edge_count</span><span class="kw">:</span></span>
+<span id="cb20-70"><a href="#cb20-70" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">total</span><span class="kw">:</span><span class="at"> </span><span class="dv">15000</span></span>
+<span id="cb20-71"><a href="#cb20-71" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">by_type</span><span class="kw">:</span></span>
+<span id="cb20-72"><a href="#cb20-72" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">contains</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span></span>
+<span id="cb20-73"><a href="#cb20-73" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">implements</span><span class="kw">:</span><span class="at"> </span><span class="dv">2000</span></span>
+<span id="cb20-74"><a href="#cb20-74" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">depends_on</span><span class="kw">:</span><span class="at"> </span><span class="dv">3000</span></span>
+<span id="cb20-75"><a href="#cb20-75" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-76"><a href="#cb20-76" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">consistency_checks</span><span class="kw">:</span></span>
+<span id="cb20-77"><a href="#cb20-77" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">reference_valid</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb20-78"><a href="#cb20-78" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">property_valid</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb20-79"><a href="#cb20-79" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-80"><a href="#cb20-80" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">query_test</span><span class="kw">:</span></span>
+<span id="cb20-81"><a href="#cb20-81" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">test_queries</span><span class="kw">:</span><span class="at"> </span><span class="dv">30</span></span>
+<span id="cb20-82"><a href="#cb20-82" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">queries_passed</span><span class="kw">:</span><span class="at"> </span><span class="dv">30</span></span>
+<span id="cb20-83"><a href="#cb20-83" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">queries_failed</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-84"><a href="#cb20-84" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">avg_query_time_ms</span><span class="kw">:</span><span class="at"> </span><span class="dv">120</span></span>
+<span id="cb20-85"><a href="#cb20-85" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb20-86"><a href="#cb20-86" aria-hidden="true" tabindex="-1"></a><span class="co">  # Cross-Layer Verification</span></span>
+<span id="cb20-87"><a href="#cb20-87" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cross_layer_verification</span><span class="kw">:</span></span>
+<span id="cb20-88"><a href="#cb20-88" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">artifact_consistency</span><span class="kw">:</span></span>
+<span id="cb20-89"><a href="#cb20-89" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sample_size</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span></span>
+<span id="cb20-90"><a href="#cb20-90" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">consistent_artifacts</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span></span>
+<span id="cb20-91"><a href="#cb20-91" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">inconsistent_artifacts</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-92"><a href="#cb20-92" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-93"><a href="#cb20-93" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">reference_consistency</span><span class="kw">:</span></span>
+<span id="cb20-94"><a href="#cb20-94" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">references_verified</span><span class="kw">:</span><span class="at"> </span><span class="dv">500</span></span>
+<span id="cb20-95"><a href="#cb20-95" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">references_valid</span><span class="kw">:</span><span class="at"> </span><span class="dv">500</span></span>
+<span id="cb20-96"><a href="#cb20-96" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">references_invalid</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-97"><a href="#cb20-97" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-98"><a href="#cb20-98" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">label_consistency</span><span class="kw">:</span></span>
+<span id="cb20-99"><a href="#cb20-99" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">labels_verified</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
+<span id="cb20-100"><a href="#cb20-100" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">labels_valid</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
+<span id="cb20-101"><a href="#cb20-101" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">labels_invalid</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-102"><a href="#cb20-102" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb20-103"><a href="#cb20-103" aria-hidden="true" tabindex="-1"></a><span class="co">  # Verification Results</span></span>
+<span id="cb20-104"><a href="#cb20-104" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">results</span><span class="kw">:</span></span>
+<span id="cb20-105"><a href="#cb20-105" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">overall_status</span><span class="kw">:</span><span class="at"> </span><span class="st">"passed"</span></span>
+<span id="cb20-106"><a href="#cb20-106" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">issues_found</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-107"><a href="#cb20-107" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">issues_critical</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-108"><a href="#cb20-108" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">issues_warning</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-109"><a href="#cb20-109" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">issues_info</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb20-110"><a href="#cb20-110" aria-hidden="true" tabindex="-1"></a><span class="at">    </span></span>
+<span id="cb20-111"><a href="#cb20-111" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">metrics</span><span class="kw">:</span></span>
+<span id="cb20-112"><a href="#cb20-112" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">files_verified</span><span class="kw">:</span><span class="at"> </span><span class="dv">15420</span></span>
+<span id="cb20-113"><a href="#cb20-113" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">integrity_score</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.0</span></span>
+<span id="cb20-114"><a href="#cb20-114" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">verification_time_seconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">1800</span></span>
+<span id="cb20-115"><a href="#cb20-115" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb20-116"><a href="#cb20-116" aria-hidden="true" tabindex="-1"></a><span class="co">  # Recommendations</span></span>
+<span id="cb20-117"><a href="#cb20-117" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">recommendations</span><span class="kw">:</span></span>
+<span id="cb20-118"><a href="#cb20-118" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"Backup is healthy, no issues found"</span></span>
+<span id="cb20-119"><a href="#cb20-119" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"Continue current backup schedule"</span></span>
+<span id="cb20-120"><a href="#cb20-120" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"Consider increasing backup frequency for growing dataset"</span></span>
+<span id="cb20-121"><a href="#cb20-121" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb20-122"><a href="#cb20-122" aria-hidden="true" tabindex="-1"></a><span class="co">  # Approval</span></span>
+<span id="cb20-123"><a href="#cb20-123" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">approval</span><span class="kw">:</span></span>
+<span id="cb20-124"><a href="#cb20-124" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">status</span><span class="kw">:</span><span class="at"> </span><span class="st">"approved"</span></span>
+<span id="cb20-125"><a href="#cb20-125" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">approved_by</span><span class="kw">:</span><span class="at"> </span><span class="st">"admin_001"</span></span>
+<span id="cb20-126"><a href="#cb20-126" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">approved_date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-08T14:30:00Z"</span></span>
+<span id="cb20-127"><a href="#cb20-127" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">next_verification</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-03-15T02:00:00Z"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="storage-health-monitoring-dashboard" class="level2" data-number="20.11">
+<h2 data-number="20.11" class="anchored" data-anchor-id="storage-health-monitoring-dashboard"><span class="header-section-number">20.11</span> Storage Health Monitoring Dashboard</h2>
+<p>Monitor storage health with these key metrics:</p>
+<section id="file-store-health" class="level3" data-number="20.11.1">
+<h3 data-number="20.11.1" class="anchored" data-anchor-id="file-store-health"><span class="header-section-number">20.11.1</span> File Store Health</h3>
+<ul>
+<li><strong>Storage usage</strong>: Current storage usage vs.&nbsp;quota</li>
+<li><strong>File count</strong>: Number of files stored</li>
+<li><strong>Growth rate</strong>: Storage growth over time</li>
+<li><strong>Access performance</strong>: File access latency</li>
+<li><strong>Git status</strong>: Git repository health</li>
+</ul>
+</section>
+<section id="metadata-store-health" class="level3" data-number="20.11.2">
+<h3 data-number="20.11.2" class="anchored" data-anchor-id="metadata-store-health"><span class="header-section-number">20.11.2</span> Metadata Store Health</h3>
+<ul>
+<li><strong>Database size</strong>: Current database size</li>
+<li><strong>Query performance</strong>: Average query time</li>
+<li><strong>Connection pool</strong>: Connection pool usage</li>
+<li><strong>Index efficiency</strong>: Index hit rate</li>
+<li><strong>Transaction rate</strong>: Transaction throughput</li>
+</ul>
+</section>
+<section id="graph-store-health" class="level3" data-number="20.11.3">
+<h3 data-number="20.11.3" class="anchored" data-anchor-id="graph-store-health"><span class="header-section-number">20.11.3</span> Graph Store Health</h3>
+<ul>
+<li><strong>Graph size</strong>: Number of nodes and edges</li>
+<li><strong>Query performance</strong>: Average graph query time</li>
+<li><strong>Memory usage</strong>: Memory consumption</li>
+<li><strong>Index efficiency</strong>: Graph index hit rate</li>
+<li><strong>Query complexity</strong>: Average query complexity</li>
+</ul>
+</section>
+<section id="cross-layer-health" class="level3" data-number="20.11.4">
+<h3 data-number="20.11.4" class="anchored" data-anchor-id="cross-layer-health"><span class="header-section-number">20.11.4</span> Cross-Layer Health</h3>
+<ul>
+<li><strong>Consistency score</strong>: Consistency between layers</li>
+<li><strong>Sync latency</strong>: Synchronization delay</li>
+<li><strong>Error rate</strong>: Error rate across layers</li>
+<li><strong>Recovery time</strong>: Recovery time after failures</li>
+</ul>
+</section>
+<section id="backup-health" class="level3" data-number="20.11.5">
+<h3 data-number="20.11.5" class="anchored" data-anchor-id="backup-health"><span class="header-section-number">20.11.5</span> Backup Health</h3>
+<ul>
+<li><strong>Backup success rate</strong>: Percentage of successful backups</li>
+<li><strong>Backup size</strong>: Size of backups</li>
+<li><strong>Backup age</strong>: Age of last successful backup</li>
+<li><strong>Verification status</strong>: Verification status of backups</li>
+<li><strong>Retention compliance</strong>: Compliance with retention policy</li>
+</ul>
+</section>
+<section id="disaster-recovery" class="level3" data-number="20.11.6">
+<h3 data-number="20.11.6" class="anchored" data-anchor-id="disaster-recovery"><span class="header-section-number">20.11.6</span> Disaster Recovery</h3>
+<section id="recovery-planning" class="level4" data-number="20.11.6.1">
+<h4 data-number="20.11.6.1" class="anchored" data-anchor-id="recovery-planning"><span class="header-section-number">20.11.6.1</span> Recovery Planning</h4>
+<ul>
+<li><p><strong>Recovery procedures</strong>: Documented recovery procedures</p></li>
+<li><p><strong>Recovery time objectives</strong>: Define recovery time objectives</p></li>
+<li><p><strong>Recovery point objectives</strong>: Define recovery point objectives</p></li>
+<li><p><strong>Testing</strong>: Regular testing of recovery procedures</p></li>
+</ul>
+</section>
+<section id="recovery-execution" class="level4" data-number="20.11.6.2">
+<h4 data-number="20.11.6.2" class="anchored" data-anchor-id="recovery-execution"><span class="header-section-number">20.11.6.2</span> Recovery Execution</h4>
+<ul>
+<li><p><strong>Priority recovery</strong>: Recover critical data first</p></li>
+<li><p><strong>Validation</strong>: Validate recovered data</p></li>
+<li><p><strong>Minimize downtime</strong>: Minimize downtime during recovery</p></li>
+<li><p><strong>Communication</strong>: Communicate recovery status</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="summary" class="level2" data-number="20.12">
+<h2 data-number="20.12" class="anchored" data-anchor-id="summary"><span class="header-section-number">20.12</span> Summary</h2>
+<p>The hybrid storage model described in this chapter allows the dataset to manage architectural artifacts efficiently while preserving the structural richness of the architecture corpus.</p>
+<p>The storage architecture includes:</p>
+<ul>
+<li><p><strong>File-based artifact storage</strong>: Blueprint packs, pattern entries, and evaluation artifacts stored as files</p></li>
+<li><p><strong>Relational metadata storage</strong>: Metadata, labels, and statistics stored in a relational database</p></li>
+<li><p><strong>Graph-based relationship storage</strong>: Relationships and connections stored in a graph database</p></li>
+</ul>
+<p>This separation allows each storage layer to optimize for its specific function while remaining integrated within the overall dataset infrastructure.</p>
+<p>The hybrid storage model provides:</p>
+<ul>
+<li><p><strong>Performance</strong>: Fast queries through optimized indexing</p></li>
+<li><p><strong>Scalability</strong>: Ability to scale with dataset growth</p></li>
+<li><p><strong>Flexibility</strong>: Support for diverse query types</p></li>
+<li><p><strong>Reliability</strong>: Data integrity and backup mechanisms</p></li>
+<li><p><strong>Portability</strong>: File-based storage for portability and version control</p></li>
+</ul>
+<p>By combining these storage mechanisms, the dataset can efficiently manage large volumes of architectural artifacts while supporting complex queries and maintaining data integrity.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter13.html" class="pagination-link" aria-label="Pattern Presence Labels">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter15.html" class="pagination-link" aria-label="Indexing &amp; Retrieval Interfaces">
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

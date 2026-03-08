@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; The Dataset Stack (Layers of Data) – Architecture_Dataset</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter3.html" rel="next">
+<link href="./chapter1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Preface.html">Part I: Foundations</a></li><li class="breadcrumb-item"><a href="./chapter2.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Dataset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture_Dataset</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Data Is the Bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title"><strong>Reader Contract</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title"><strong>Notation</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DatasetasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dataset as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Schemas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pattern Entry Schema (Catalog View)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Evaluation Artifact Schema</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linkage Objects: Connecting the Corpus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Infrastructure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Governance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: Usage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Splits, Benchmarks, and Gold Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI: Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Dataset Object Schemas v0.1 (YAML/JSON)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Storage Layout Standard (Repository / Dataset Directory)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Index Fields &amp; Query Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Label Taxonomy v0.1 (Types / Tags / Levels)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — Benchmark Task Definitions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Drift Monitoring Checklist</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Sample Dataset Release (Mini Corpus: 50 Blueprints + 30 Patterns)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-five-layer-model" id="toc-the-five-layer-model" class="nav-link active" data-scroll-target="#the-five-layer-model"><span class="header-section-number">8.1</span> The Five-Layer Model</a></li>
+  <li><a href="#layer-1-raw-signals-layer" id="toc-layer-1-raw-signals-layer" class="nav-link" data-scroll-target="#layer-1-raw-signals-layer"><span class="header-section-number">8.2</span> Layer 1: Raw Signals Layer</a>
+  <ul class="collapse">
+  <li><a href="#types-of-raw-signals" id="toc-types-of-raw-signals" class="nav-link" data-scroll-target="#types-of-raw-signals"><span class="header-section-number">8.2.1</span> Types of Raw Signals</a></li>
+  <li><a href="#characteristics-of-raw-signals" id="toc-characteristics-of-raw-signals" class="nav-link" data-scroll-target="#characteristics-of-raw-signals"><span class="header-section-number">8.2.2</span> Characteristics of Raw Signals</a></li>
+  <li><a href="#limitations-of-raw-signals" id="toc-limitations-of-raw-signals" class="nav-link" data-scroll-target="#limitations-of-raw-signals"><span class="header-section-number">8.2.3</span> Limitations of Raw Signals</a></li>
+  </ul></li>
+  <li><a href="#layer-2-extracted-layer" id="toc-layer-2-extracted-layer" class="nav-link" data-scroll-target="#layer-2-extracted-layer"><span class="header-section-number">8.3</span> Layer 2: Extracted Layer</a>
+  <ul class="collapse">
+  <li><a href="#extraction-process" id="toc-extraction-process" class="nav-link" data-scroll-target="#extraction-process"><span class="header-section-number">8.3.1</span> Extraction Process</a></li>
+  <li><a href="#extracted-objects" id="toc-extracted-objects" class="nav-link" data-scroll-target="#extracted-objects"><span class="header-section-number">8.3.2</span> Extracted Objects</a></li>
+  <li><a href="#characteristics-of-extracted-objects" id="toc-characteristics-of-extracted-objects" class="nav-link" data-scroll-target="#characteristics-of-extracted-objects"><span class="header-section-number">8.3.3</span> Characteristics of Extracted Objects</a></li>
+  <li><a href="#quality-challenges-at-the-extracted-layer" id="toc-quality-challenges-at-the-extracted-layer" class="nav-link" data-scroll-target="#quality-challenges-at-the-extracted-layer"><span class="header-section-number">8.3.4</span> Quality Challenges at the Extracted Layer</a></li>
+  </ul></li>
+  <li><a href="#layer-3-curated-layer" id="toc-layer-3-curated-layer" class="nav-link" data-scroll-target="#layer-3-curated-layer"><span class="header-section-number">8.4</span> Layer 3: Curated Layer</a>
+  <ul class="collapse">
+  <li><a href="#curation-process" id="toc-curation-process" class="nav-link" data-scroll-target="#curation-process"><span class="header-section-number">8.4.1</span> Curation Process</a></li>
+  <li><a href="#curated-artifacts" id="toc-curated-artifacts" class="nav-link" data-scroll-target="#curated-artifacts"><span class="header-section-number">8.4.2</span> Curated Artifacts</a></li>
+  <li><a href="#characteristics-of-curated-artifacts" id="toc-characteristics-of-curated-artifacts" class="nav-link" data-scroll-target="#characteristics-of-curated-artifacts"><span class="header-section-number">8.4.3</span> Characteristics of Curated Artifacts</a></li>
+  <li><a href="#quality-standards" id="toc-quality-standards" class="nav-link" data-scroll-target="#quality-standards"><span class="header-section-number">8.4.4</span> Quality Standards</a></li>
+  </ul></li>
+  <li><a href="#layer-4-labeled-layer" id="toc-layer-4-labeled-layer" class="nav-link" data-scroll-target="#layer-4-labeled-layer"><span class="header-section-number">8.5</span> Layer 4: Labeled Layer</a>
+  <ul class="collapse">
+  <li><a href="#label-categories" id="toc-label-categories" class="nav-link" data-scroll-target="#label-categories"><span class="header-section-number">8.5.1</span> Label Categories</a></li>
+  <li><a href="#labeling-process" id="toc-labeling-process" class="nav-link" data-scroll-target="#labeling-process"><span class="header-section-number">8.5.2</span> Labeling Process</a></li>
+  <li><a href="#characteristics-of-labeled-artifacts" id="toc-characteristics-of-labeled-artifacts" class="nav-link" data-scroll-target="#characteristics-of-labeled-artifacts"><span class="header-section-number">8.5.3</span> Characteristics of Labeled Artifacts</a></li>
+  <li><a href="#label-quality-considerations" id="toc-label-quality-considerations" class="nav-link" data-scroll-target="#label-quality-considerations"><span class="header-section-number">8.5.4</span> Label Quality Considerations</a></li>
+  </ul></li>
+  <li><a href="#layer-5-benchmark-layer" id="toc-layer-5-benchmark-layer" class="nav-link" data-scroll-target="#layer-5-benchmark-layer"><span class="header-section-number">8.6</span> Layer 5: Benchmark Layer</a>
+  <ul class="collapse">
+  <li><a href="#purpose-of-benchmark-artifacts" id="toc-purpose-of-benchmark-artifacts" class="nav-link" data-scroll-target="#purpose-of-benchmark-artifacts"><span class="header-section-number">8.6.1</span> Purpose of Benchmark Artifacts</a></li>
+  <li><a href="#benchmark-artifact-characteristics" id="toc-benchmark-artifact-characteristics" class="nav-link" data-scroll-target="#benchmark-artifact-characteristics"><span class="header-section-number">8.6.2</span> Benchmark Artifact Characteristics</a></li>
+  <li><a href="#benchmark-subsets" id="toc-benchmark-subsets" class="nav-link" data-scroll-target="#benchmark-subsets"><span class="header-section-number">8.6.3</span> Benchmark Subsets</a></li>
+  <li><a href="#benchmark-governance" id="toc-benchmark-governance" class="nav-link" data-scroll-target="#benchmark-governance"><span class="header-section-number">8.6.4</span> Benchmark Governance</a></li>
+  </ul></li>
+  <li><a href="#layer-interdependencies" id="toc-layer-interdependencies" class="nav-link" data-scroll-target="#layer-interdependencies"><span class="header-section-number">8.7</span> Layer Interdependencies</a>
+  <ul class="collapse">
+  <li><a href="#forward-dependencies" id="toc-forward-dependencies" class="nav-link" data-scroll-target="#forward-dependencies"><span class="header-section-number">8.7.1</span> Forward Dependencies</a></li>
+  <li><a href="#feedback-loops" id="toc-feedback-loops" class="nav-link" data-scroll-target="#feedback-loops"><span class="header-section-number">8.7.2</span> Feedback Loops</a></li>
+  <li><a href="#independent-evolution" id="toc-independent-evolution" class="nav-link" data-scroll-target="#independent-evolution"><span class="header-section-number">8.7.3</span> Independent Evolution</a></li>
+  </ul></li>
+  <li><a href="#quality-progression-across-layers" id="toc-quality-progression-across-layers" class="nav-link" data-scroll-target="#quality-progression-across-layers"><span class="header-section-number">8.8</span> Quality Progression Across Layers</a></li>
+  <li><a href="#use-cases-for-different-layers" id="toc-use-cases-for-different-layers" class="nav-link" data-scroll-target="#use-cases-for-different-layers"><span class="header-section-number">8.9</span> Use Cases for Different Layers</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.10</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Preface.html">Part I: Foundations</a></li><li class="breadcrumb-item"><a href="./chapter2.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The architecture dataset is not constructed in a single step.<br>
+Instead, it emerges through a sequence of transformations that progressively convert raw observations from software systems into structured architectural knowledge.</p>
+<p>To make this process explicit, the dataset can be understood as a <strong>stack of data layers</strong>.<br>
+Each layer represents a different level of abstraction, validation, and usability.</p>
+<p>Lower layers contain signals extracted directly from software artifacts with minimal interpretation.<br>
+Higher layers contain curated, labeled, and validated architectural objects suitable for analysis, evaluation, and automated reasoning.</p>
+<p>Separating these layers serves several purposes:</p>
+<ul>
+<li><p>It clarifies <strong>how architectural knowledge is derived</strong> from observable evidence, making the transformation process transparent and reproducible</p></li>
+<li><p>It enables <strong>reproducible data pipelines</strong>, where each stage can be independently validated, tested, and improved</p></li>
+<li><p>It allows different stages of the dataset construction process to <strong>evolve independently</strong>, so improvements to extraction methods don’t require rebuilding the entire corpus</p></li>
+<li><p>It provides <strong>quality signals</strong> that indicate the reliability and maturity of artifacts at different stages</p></li>
+<li><p>It supports <strong>diverse use cases</strong>, where different applications may require artifacts at different levels of refinement</p></li>
+</ul>
+<p>The dataset stack defined in this volume contains five layers, each building on the previous one.</p>
+<section id="the-five-layer-model" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="the-five-layer-model"><span class="header-section-number">8.1</span> The Five-Layer Model</h2>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│ Layer 5: Benchmark Layer                                │
+│ Gold-standard artifacts for evaluation and calibration  │
+└─────────────────────────────────────────────────────────┘
+                         ↑
+┌─────────────────────────────────────────────────────────┐
+│ Layer 4: Labeled Layer                                  │
+│ Annotated artifacts with classification and quality      │
+└─────────────────────────────────────────────────────────┘
+                         ↑
+┌─────────────────────────────────────────────────────────┐
+│ Layer 3: Curated Layer                                  │
+│ Normalized and validated architectural objects          │
+└─────────────────────────────────────────────────────────┘
+                         ↑
+┌─────────────────────────────────────────────────────────┐
+│ Layer 2: Extracted Layer                                │
+│ Structured representations from extraction rules        │
+└─────────────────────────────────────────────────────────┘
+                         ↑
+┌─────────────────────────────────────────────────────────┐
+│ Layer 1: Raw Signals Layer                              │
+│ Observable indicators from source repositories          │
+└─────────────────────────────────────────────────────────┘</code></pre>
+<p>Each layer transforms the output of the layer below it, progressively refining architectural knowledge from raw observations to validated, analyzable objects.</p>
+</section>
+<section id="layer-1-raw-signals-layer" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="layer-1-raw-signals-layer"><span class="header-section-number">8.2</span> Layer 1: Raw Signals Layer</h2>
+<p>The <strong>raw signals layer</strong> contains the observable indicators extracted directly from software repositories and associated artifacts, with minimal interpretation or inference.</p>
+<p>At this stage, the dataset contains <strong>observations rather than architectural interpretations</strong>. The signals are factual, measurable, and directly traceable to source artifacts.</p>
+<section id="types-of-raw-signals" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="types-of-raw-signals"><span class="header-section-number">8.2.1</span> Types of Raw Signals</h3>
+<p>Raw signals capture various aspects of system structure and behavior:</p>
+<section id="repository-structure-signals" class="level4" data-number="8.2.1.1">
+<h4 data-number="8.2.1.1" class="anchored" data-anchor-id="repository-structure-signals"><span class="header-section-number">8.2.1.1</span> Repository Structure Signals</h4>
+<p>Information about how code and artifacts are organized:</p>
+<ul>
+<li><p><strong>Directory layout</strong>: The hierarchical organization of files and directories</p></li>
+<li><p><strong>File naming patterns</strong>: Conventions that indicate module boundaries, component organization, or architectural concerns</p></li>
+<li><p><strong>File extensions</strong>: Indicators of artifact types (configuration files, source code, documentation, etc.)</p></li>
+<li><p><strong>Module or package structure</strong>: How the codebase is divided into logical units</p></li>
+</ul>
+<p>Example signal: A repository with <code>src/api/</code>, <code>src/core/</code>, and <code>src/utils/</code> directories suggests a layered or modular organization.</p>
+</section>
+<section id="configuration-signals" class="level4" data-number="8.2.1.2">
+<h4 data-number="8.2.1.2" class="anchored" data-anchor-id="configuration-signals"><span class="header-section-number">8.2.1.2</span> Configuration Signals</h4>
+<p>Information from configuration files that define system behavior and deployment:</p>
+<ul>
+<li><p><strong>Build configurations</strong>: Files like <code>Makefile</code>, <code>package.json</code>, <code>Cargo.toml</code>, <code>go.mod</code> that define dependencies and build processes</p></li>
+<li><p><strong>Deployment configurations</strong>: Dockerfiles, Kubernetes manifests, Terraform scripts, or other infrastructure-as-code artifacts</p></li>
+<li><p><strong>Service definitions</strong>: API specifications (OpenAPI/Swagger), service descriptors, or protocol definitions</p></li>
+<li><p><strong>Configuration files</strong>: Application configuration, environment variables, feature flags</p></li>
+</ul>
+<p>Example signal: A <code>docker-compose.yml</code> file defining multiple services suggests a distributed or microservices architecture.</p>
+</section>
+<section id="dependency-signals" class="level4" data-number="8.2.1.3">
+<h4 data-number="8.2.1.3" class="anchored" data-anchor-id="dependency-signals"><span class="header-section-number">8.2.1.3</span> Dependency Signals</h4>
+<p>Information about what the system depends on and how components relate:</p>
+<ul>
+<li><p><strong>Package dependencies</strong>: External libraries and frameworks the system uses</p></li>
+<li><p><strong>Module dependencies</strong>: Internal dependencies between modules or packages</p></li>
+<li><p><strong>Runtime dependencies</strong>: Services or databases the system connects to</p></li>
+<li><p><strong>Version constraints</strong>: Specific version requirements for dependencies</p></li>
+</ul>
+<p>Example signal: A <code>package.json</code> listing multiple microservice dependencies suggests a service-oriented architecture.</p>
+</section>
+<section id="documentation-signals" class="level4" data-number="8.2.1.4">
+<h4 data-number="8.2.1.4" class="anchored" data-anchor-id="documentation-signals"><span class="header-section-number">8.2.1.4</span> Documentation Signals</h4>
+<p>Information extracted from documentation that describes system architecture:</p>
+<ul>
+<li><p><strong>Architecture diagrams</strong>: Visual representations of system structure</p></li>
+<li><p><strong>Design documents</strong>: Textual descriptions of architectural decisions</p></li>
+<li><p><strong>API documentation</strong>: Descriptions of interfaces and contracts</p></li>
+<li><p><strong>README files</strong>: High-level descriptions of system purpose and organization</p></li>
+</ul>
+<p>Example signal: An architecture diagram showing a message bus connecting multiple components suggests an event-driven architecture.</p>
+</section>
+<section id="code-structure-signals" class="level4" data-number="8.2.1.5">
+<h4 data-number="8.2.1.5" class="anchored" data-anchor-id="code-structure-signals"><span class="header-section-number">8.2.1.5</span> Code Structure Signals</h4>
+<p>Information derived from code organization without deep semantic analysis:</p>
+<ul>
+<li><p><strong>File sizes and complexity</strong>: Measures that may indicate component granularity</p></li>
+<li><p><strong>Import/export patterns</strong>: How modules reference each other</p></li>
+<li><p><strong>Naming conventions</strong>: Patterns that may indicate architectural roles (e.g., files ending in <code>*Service.java</code>, <code>*Repository.java</code>)</p></li>
+<li><p><strong>Code organization patterns</strong>: Grouping of related functionality</p></li>
+</ul>
+<p>Example signal: Multiple files with <code>*Controller.java</code> naming suggests a controller-based or MVC architecture.</p>
+</section>
+</section>
+<section id="characteristics-of-raw-signals" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="characteristics-of-raw-signals"><span class="header-section-number">8.2.2</span> Characteristics of Raw Signals</h3>
+<p>Raw signals have several key characteristics:</p>
+<p><strong>Observability</strong>: They are directly observable in source artifacts without requiring interpretation or inference.</p>
+<p><strong>Factuality</strong>: They represent objective facts about the system rather than subjective assessments.</p>
+<p><strong>Traceability</strong>: Each signal can be traced back to a specific source artifact (file, line, commit).</p>
+<p><strong>Low-level</strong>: They capture detailed, granular information that may be noisy or redundant.</p>
+<p><strong>Uninterpreted</strong>: They don’t yet represent architectural concepts or abstractions.</p>
+</section>
+<section id="limitations-of-raw-signals" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="limitations-of-raw-signals"><span class="header-section-number">8.2.3</span> Limitations of Raw Signals</h3>
+<p>While raw signals are essential as the foundation of the dataset, they have limitations:</p>
+<ul>
+<li><p><strong>Noise</strong>: Not all signals are architecturally significant; some may reflect implementation details or project conventions rather than architectural decisions</p></li>
+<li><p><strong>Ambiguity</strong>: The same signal may indicate different architectural patterns in different contexts</p></li>
+<li><p><strong>Incompleteness</strong>: Raw signals may not capture all relevant architectural information, especially implicit design decisions</p></li>
+<li><p><strong>Context-dependence</strong>: The meaning of a signal depends on context that may not be immediately apparent</p></li>
+<li><p><strong>Volume</strong>: Large systems produce vast quantities of signals, requiring filtering and prioritization</p></li>
+</ul>
+<p>Despite these limitations, raw signals provide the empirical foundation upon which all subsequent layers are built. They ensure that architectural knowledge remains grounded in observable reality.</p>
+</section>
+</section>
+<section id="layer-2-extracted-layer" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="layer-2-extracted-layer"><span class="header-section-number">8.3</span> Layer 2: Extracted Layer</h2>
+<p>The <strong>extracted layer</strong> contains structured representations produced by applying extraction rules to the raw signals.</p>
+<p>Extraction transforms repository signals into architectural objects defined by the system ontology and blueprint schema. This is the first stage at which architectural structure becomes explicit.</p>
+<section id="extraction-process" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="extraction-process"><span class="header-section-number">8.3.1</span> Extraction Process</h3>
+<p>Extraction involves applying transformation rules that map raw signals to architectural concepts:</p>
+<ol type="1">
+<li><p><strong>Signal identification</strong>: Identify which raw signals are architecturally relevant</p></li>
+<li><p><strong>Signal interpretation</strong>: Determine what each signal indicates about the architecture</p></li>
+<li><p><strong>Ontology mapping</strong>: Map interpreted signals to ontology entities (components, interfaces, workflows, etc.)</p></li>
+<li><p><strong>Structure construction</strong>: Assemble mapped entities into coherent structural representations</p></li>
+<li><p><strong>Evidence linking</strong>: Connect extracted entities to the signals that support them</p></li>
+</ol>
+</section>
+<section id="extracted-objects" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="extracted-objects"><span class="header-section-number">8.3.2</span> Extracted Objects</h3>
+<p>Typical outputs at the extracted layer include:</p>
+<section id="ontology-graphs" class="level4" data-number="8.3.2.1">
+<h4 data-number="8.3.2.1" class="anchored" data-anchor-id="ontology-graphs"><span class="header-section-number">8.3.2.1</span> Ontology Graphs</h4>
+<p>Graphs representing architectural entities and their relationships:</p>
+<ul>
+<li><p><strong>Components</strong>: Structural elements identified in the system (services, modules, libraries, utilities)</p></li>
+<li><p><strong>Interfaces</strong>: Boundaries through which components interact (APIs, protocols, contracts)</p></li>
+<li><p><strong>Data resources</strong>: Information stores and flows (databases, message queues, file systems)</p></li>
+<li><p><strong>Workflows</strong>: Sequences of operations and interactions (request flows, event chains, processing pipelines)</p></li>
+<li><p><strong>Constraints</strong>: Rules or invariants that the architecture must satisfy (security constraints, performance requirements)</p></li>
+</ul>
+<p>Example: An extracted graph might show three components (User Service, Order Service, Payment Service) connected through REST interfaces, with a message queue handling asynchronous events.</p>
+</section>
+<section id="partially-populated-blueprint-kernels" class="level4" data-number="8.3.2.2">
+<h4 data-number="8.3.2.2" class="anchored" data-anchor-id="partially-populated-blueprint-kernels"><span class="header-section-number">8.3.2.2</span> Partially Populated Blueprint Kernels</h4>
+<p>Blueprint instances where architectural slots have been filled using extracted signals:</p>
+<ul>
+<li><p><strong>Goal</strong>: Extracted from documentation or README files describing the system’s purpose</p></li>
+<li><p><strong>Capabilities</strong>: Derived from API endpoints, command-line interfaces, or feature lists</p></li>
+<li><p><strong>Components</strong>: Identified from module structure, service definitions, or component annotations</p></li>
+<li><p><strong>Interfaces</strong>: Extracted from API specifications, protocol definitions, or interface declarations</p></li>
+<li><p><strong>Data</strong>: Derived from database schemas, message schemas, or data model definitions</p></li>
+<li><p><strong>Workflows</strong>: Inferred from request flows, event handlers, or orchestration definitions</p></li>
+</ul>
+<p>Example: A partially populated blueprint kernel might have a complete component list but incomplete workflow definitions because workflows are inferred rather than explicitly defined.</p>
+</section>
+<section id="evidence-mappings" class="level4" data-number="8.3.2.3">
+<h4 data-number="8.3.2.3" class="anchored" data-anchor-id="evidence-mappings"><span class="header-section-number">8.3.2.3</span> Evidence Mappings</h4>
+<p>Connections between blueprint fields and the signals that support them:</p>
+<ul>
+<li><p><strong>Field → signal pairs</strong>: Each populated blueprint field is linked to the raw signals that justify it</p></li>
+<li><p><strong>Confidence estimates</strong>: Assessments of how strongly the evidence supports the extracted information</p></li>
+<li><p><strong>Multiple evidence sources</strong>: A single architectural assertion may be supported by multiple signals</p></li>
+</ul>
+<p>Example: The assertion “the system uses microservices architecture” might be supported by evidence from deployment configurations (Docker Compose), dependency patterns (inter-service HTTP calls), and documentation (architecture diagrams).</p>
+</section>
+</section>
+<section id="characteristics-of-extracted-objects" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="characteristics-of-extracted-objects"><span class="header-section-number">8.3.3</span> Characteristics of Extracted Objects</h3>
+<p>Extracted objects have several key characteristics:</p>
+<p><strong>Structured</strong>: They follow defined schemas (ontology entities, blueprint kernel slots) rather than being unorganized observations.</p>
+<p><strong>Interpreted</strong>: They represent architectural concepts rather than raw signals, requiring interpretation and inference.</p>
+<p><strong>Potentially incomplete</strong>: Not all blueprint slots may be populated, and some information may be missing.</p>
+<p><strong>Potentially ambiguous</strong>: Extraction rules may produce multiple plausible interpretations for the same signals.</p>
+<p><strong>Evidenced</strong>: Each extracted element should be linked to supporting evidence from the raw signals layer.</p>
+</section>
+<section id="quality-challenges-at-the-extracted-layer" class="level3" data-number="8.3.4">
+<h3 data-number="8.3.4" class="anchored" data-anchor-id="quality-challenges-at-the-extracted-layer"><span class="header-section-number">8.3.4</span> Quality Challenges at the Extracted Layer</h3>
+<p>Artifacts at the extracted layer often face quality challenges:</p>
+<p><strong>Coverage gaps</strong>: Some architectural elements may be difficult to extract automatically, leading to incomplete blueprints.</p>
+<p><strong>Uncertainty</strong>: Extraction confidence may vary across different fields, with some being well-supported by evidence and others being inferred with limited support.</p>
+<p><strong>Noise</strong>: Extraction rules may incorrectly interpret signals, introducing structural errors.</p>
+<p><strong>Context sensitivity</strong>: The meaning of signals may depend on context that extraction rules don’t fully capture.</p>
+<p><strong>Evolution</strong>: Changes in architectural conventions may cause extraction rules to become outdated or less accurate.</p>
+<p>Because of these challenges, artifacts at the extracted layer require further validation and refinement before they can be considered reliable for analysis or evaluation.</p>
+</section>
+</section>
+<section id="layer-3-curated-layer" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="layer-3-curated-layer"><span class="header-section-number">8.4</span> Layer 3: Curated Layer</h2>
+<p>The <strong>curated layer</strong> contains artifacts that have undergone normalization, validation, and refinement.</p>
+<p>At this stage, extracted blueprints are reviewed, corrected where necessary, and promoted to <strong>validated blueprint instances</strong>. Similarly, recurring architectural structures identified across systems are consolidated into <strong>canonical pattern entries</strong>.</p>
+<section id="curation-process" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="curation-process"><span class="header-section-number">8.4.1</span> Curation Process</h3>
+<p>Curation involves several operations to improve artifact quality:</p>
+<section id="normalization" class="level4" data-number="8.4.1.1">
+<h4 data-number="8.4.1.1" class="anchored" data-anchor-id="normalization"><span class="header-section-number">8.4.1.1</span> Normalization</h4>
+<p>Standardizing artifacts to ensure consistency across the dataset:</p>
+<ul>
+<li><p><strong>Schema alignment</strong>: Ensuring all artifacts follow the same structural schema</p></li>
+<li><p><strong>Entity mapping</strong>: Mapping diverse entities to standardized ontology elements</p></li>
+<li><p><strong>Naming conventions</strong>: Applying consistent naming to components, interfaces, and other elements</p></li>
+<li><p><strong>Structural consistency</strong>: Ensuring similar concepts are represented in similar ways</p></li>
+</ul>
+<p>Example: Two different systems might both have “authentication” components, but one calls it “AuthService” and another calls it “AuthModule”. Normalization would map both to a standardized representation.</p>
+</section>
+<section id="ambiguity-resolution" class="level4" data-number="8.4.1.2">
+<h4 data-number="8.4.1.2" class="anchored" data-anchor-id="ambiguity-resolution"><span class="header-section-number">8.4.1.2</span> Ambiguity Resolution</h4>
+<p>Addressing cases where extraction produced uncertain or ambiguous results:</p>
+<ul>
+<li><p><strong>Reviewing low-confidence extractions</strong>: Examining evidence for fields with low confidence scores</p></li>
+<li><p><strong>Resolving conflicts</strong>: Deciding between competing interpretations when multiple extractions are possible</p></li>
+<li><p><strong>Clarifying relationships</strong>: Determining the correct nature of relationships between entities</p></li>
+<li><p><strong>Filling gaps</strong>: Adding missing information that could not be automatically extracted</p></li>
+</ul>
+<p>Example: Extraction might identify a component that could be either a service or a library. Human review would examine usage patterns to determine the correct classification.</p>
+</section>
+<section id="structural-consolidation" class="level4" data-number="8.4.1.3">
+<h4 data-number="8.4.1.3" class="anchored" data-anchor-id="structural-consolidation"><span class="header-section-number">8.4.1.3</span> Structural Consolidation</h4>
+<p>Merging or consolidating structurally equivalent representations:</p>
+<ul>
+<li><p><strong>Deduplication</strong>: Identifying and merging near-duplicate artifacts from similar systems</p></li>
+<li><p><strong>Variant grouping</strong>: Organizing related artifacts into families and variants</p></li>
+<li><p><strong>Canonical selection</strong>: Choosing representative examples from clusters of similar artifacts</p></li>
+<li><p><strong>Pattern consolidation</strong>: Merging multiple pattern instances into a single canonical pattern entry</p></li>
+</ul>
+<p>Example: Five different systems might all implement variations of the “circuit breaker” pattern. Consolidation would identify these as instances of a single pattern with multiple variants.</p>
+</section>
+<section id="evidence-verification" class="level4" data-number="8.4.1.4">
+<h4 data-number="8.4.1.4" class="anchored" data-anchor-id="evidence-verification"><span class="header-section-number">8.4.1.4</span> Evidence Verification</h4>
+<p>Ensuring that architectural assertions are adequately supported by evidence:</p>
+<ul>
+<li><p><strong>Evidence validation</strong>: Checking that evidence references are accurate and accessible</p></li>
+<li><p><strong>Evidence strengthening</strong>: Adding additional evidence where available</p></li>
+<li><p><strong>Evidence cleaning</strong>: Removing or correcting invalid or weak evidence</p></li>
+<li><p><strong>Evidence completeness</strong>: Ensuring all critical architectural assertions have supporting evidence</p></li>
+</ul>
+<p>Example: A blueprint might claim a system uses event-driven architecture, but the evidence references are weak. Curation would add stronger evidence from deployment configurations or code patterns if available.</p>
+</section>
+</section>
+<section id="curated-artifacts" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="curated-artifacts"><span class="header-section-number">8.4.2</span> Curated Artifacts</h3>
+<p>After curation, artifacts achieve higher quality:</p>
+<section id="validated-blueprint-instances" class="level4" data-number="8.4.2.1">
+<h4 data-number="8.4.2.1" class="anchored" data-anchor-id="validated-blueprint-instances"><span class="header-section-number">8.4.2.1</span> Validated Blueprint Instances</h4>
+<p>Blueprint instances that have been reviewed and corrected:</p>
+<ul>
+<li><p><strong>Complete</strong>: All required fields are populated with valid information</p></li>
+<li><p><strong>Accurate</strong>: Architectural assertions correctly represent the system</p></li>
+<li><p><strong>Consistent</strong>: Internal structure follows schema and validation rules</p></li>
+<li><p><strong>Well-evidenced</strong>: All assertions are supported by adequate evidence</p></li>
+<li><p><strong>Confident</strong>: High confidence scores indicate reliability</p></li>
+</ul>
+</section>
+<section id="canonical-pattern-entries" class="level4" data-number="8.4.2.2">
+<h4 data-number="8.4.2.2" class="anchored" data-anchor-id="canonical-pattern-entries"><span class="header-section-number">8.4.2.2</span> Canonical Pattern Entries</h4>
+<p>Pattern entries that have been consolidated and standardized:</p>
+<ul>
+<li><p><strong>Well-defined</strong>: Pattern signatures clearly specify structural requirements</p></li>
+<li><p><strong>Empirically grounded</strong>: Evidence references demonstrate real-world occurrence</p></li>
+<li><p><strong>Comprehensive</strong>: Variant definitions capture known adaptations</p></li>
+<li><p><strong>Consistent</strong>: Pattern descriptions follow standardized format</p></li>
+</ul>
+</section>
+<section id="quality-indicators" class="level4" data-number="8.4.2.3">
+<h4 data-number="8.4.2.3" class="anchored" data-anchor-id="quality-indicators"><span class="header-section-number">8.4.2.3</span> Quality Indicators</h4>
+<p>Curated artifacts carry quality indicators:</p>
+<ul>
+<li><p><strong>Review status</strong>: Draft → Usable → Reference</p></li>
+<li><p><strong>Confidence scores</strong>: Quantitative measures of extraction and validation confidence</p></li>
+<li><p><strong>Evidence coverage</strong>: Proportion of assertions supported by strong evidence</p></li>
+<li><p><strong>Completeness</strong>: Degree to which required information is present</p></li>
+</ul>
+</section>
+</section>
+<section id="characteristics-of-curated-artifacts" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="characteristics-of-curated-artifacts"><span class="header-section-number">8.4.3</span> Characteristics of Curated Artifacts</h3>
+<p>Curated artifacts have several key characteristics:</p>
+<p><strong>Reliable</strong>: They have been validated and are considered trustworthy representations</p>
+<p><strong>Consistent</strong>: They follow standardized schemas and conventions</p>
+<p><strong>Well-documented</strong>: They carry rich metadata about their origin, validation, and quality</p>
+<p><strong>Reference-quality</strong>: They can serve as ground truth for evaluation, training, or benchmarking</p>
+<p><strong>Stable</strong>: They are less likely to require future correction or refinement</p>
+</section>
+<section id="quality-standards" class="level3" data-number="8.4.4">
+<h3 data-number="8.4.4" class="anchored" data-anchor-id="quality-standards"><span class="header-section-number">8.4.4</span> Quality Standards</h3>
+<p>Artifacts at the curated layer must meet defined quality standards:</p>
+<ul>
+<li><p><strong>Completeness</strong>: All mandatory schema fields are populated</p></li>
+<li><p><strong>Accuracy</strong>: Architectural assertions are verified against source systems</p></li>
+<li><p><strong>Evidence sufficiency</strong>: Critical assertions are supported by adequate evidence</p></li>
+<li><p><strong>Consistency</strong>: Internal and cross-artifact consistency is maintained</p></li>
+<li><p><strong>Confidence</strong>: Confidence scores meet minimum thresholds for inclusion</p></li>
+</ul>
+<p>Only artifacts that satisfy these standards are promoted to the curated layer.</p>
+</section>
+</section>
+<section id="layer-4-labeled-layer" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="layer-4-labeled-layer"><span class="header-section-number">8.5</span> Layer 4: Labeled Layer</h2>
+<p>The <strong>labeled layer</strong> adds structured annotations to curated artifacts.</p>
+<p>These annotations enable indexing, classification, and evaluation of architectural objects across the dataset. Labels transform artifacts from isolated descriptions into a corpus that can be systematically analyzed and compared.</p>
+<section id="label-categories" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="label-categories"><span class="header-section-number">8.5.1</span> Label Categories</h3>
+<p>Labels are organized into three primary categories:</p>
+<section id="taxonomy-labels" class="level4" data-number="8.5.1.1">
+<h4 data-number="8.5.1.1" class="anchored" data-anchor-id="taxonomy-labels"><span class="header-section-number">8.5.1.1</span> Taxonomy Labels</h4>
+<p>Taxonomy labels describe <strong>what the artifact is</strong>:</p>
+<ul>
+<li><p><strong>System type</strong>: The primary category of system (web service, data pipeline, CLI tool, distributed system, etc.)</p></li>
+<li><p><strong>Architectural style</strong>: The structural organization of the system (microservices, layered, event-driven, pipeline, etc.)</p></li>
+<li><p><strong>Domain</strong>: The application domain or industry (machine learning, infrastructure, finance, healthcare, etc.)</p></li>
+<li><p><strong>Use-case tags</strong>: The operational role of the system (batch processing, streaming, API gateway, etc.)</p></li>
+<li><p><strong>Complexity tier</strong>: The scale and sophistication of the system (toy, small, medium, large, enterprise)</p></li>
+</ul>
+<p>Taxonomy labels enable grouping and comparison of artifacts based on their fundamental characteristics.</p>
+</section>
+<section id="quality-labels" class="level4" data-number="8.5.1.2">
+<h4 data-number="8.5.1.2" class="anchored" data-anchor-id="quality-labels"><span class="header-section-number">8.5.1.2</span> Quality Labels</h4>
+<p>Quality labels describe <strong>how mature or reliable the artifact is</strong>:</p>
+<ul>
+<li><p><strong>EML (Extraction Maturity Level)</strong>: The maturity of the extraction process that produced the artifact (0-4 scale)</p></li>
+<li><p><strong>CRL (Composition Readiness Level)</strong>: Whether the artifact is suitable for use in system composition (0-4 scale)</p></li>
+<li><p><strong>AQL (Architecture Quality Level)</strong>: The overall architectural quality of the system (0-4 scale)</p></li>
+<li><p><strong>RRL (Resilience Readiness Level)</strong>: The system’s preparedness for operational resilience (0-4 scale)</p></li>
+</ul>
+<p>Quality labels provide structured signals about the reliability and operational readiness of artifacts.</p>
+</section>
+<section id="pattern-labels" class="level4" data-number="8.5.1.3">
+<h4 data-number="8.5.1.3" class="anchored" data-anchor-id="pattern-labels"><span class="header-section-number">8.5.1.3</span> Pattern Labels</h4>
+<p>Pattern labels describe <strong>which patterns are present</strong> in the artifact:</p>
+<ul>
+<li><p><strong>Pattern presence</strong>: Which patterns from the pattern catalog appear in the architecture</p></li>
+<li><p><strong>Pattern confidence</strong>: How confidently the pattern match can be asserted</p></li>
+<li><p><strong>Pattern variants</strong>: Which specific variants of patterns are present</p></li>
+<li><p><strong>Anti-patterns</strong>: Which anti-patterns (known problematic structures) are present</p></li>
+</ul>
+<p>Pattern labels connect individual artifacts to the pattern catalog, enabling pattern-based analysis and discovery.</p>
+</section>
+</section>
+<section id="labeling-process" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="labeling-process"><span class="header-section-number">8.5.2</span> Labeling Process</h3>
+<p>Labels are applied through a combination of automated and manual processes:</p>
+<section id="automated-labeling" class="level4" data-number="8.5.2.1">
+<h4 data-number="8.5.2.1" class="anchored" data-anchor-id="automated-labeling"><span class="header-section-number">8.5.2.1</span> Automated Labeling</h4>
+<p>Labels that can be derived algorithmically:</p>
+<ul>
+<li><p><strong>Taxonomy inference</strong>: System type and architectural style inferred from structural patterns</p></li>
+<li><p><strong>Quality score calculation</strong>: EML, CRL, AQL, RRL calculated from metrics and evaluation results</p></li>
+<li><p><strong>Pattern detection</strong>: Automated pattern matching against blueprint structures</p></li>
+</ul>
+</section>
+<section id="manual-labeling" class="level4" data-number="8.5.2.2">
+<h4 data-number="8.5.2.2" class="anchored" data-anchor-id="manual-labeling"><span class="header-section-number">8.5.2.2</span> Manual Labeling</h4>
+<p>Labels that require human judgment:</p>
+<ul>
+<li><p><strong>Domain classification</strong>: Determining the application domain often requires context knowledge</p></li>
+<li><p><strong>Complexity assessment</strong>: Judging complexity may involve subjective factors</p></li>
+<li><p><strong>Pattern confirmation</strong>: Ambiguous pattern matches may require human verification</p></li>
+</ul>
+</section>
+<section id="validation" class="level4" data-number="8.5.2.3">
+<h4 data-number="8.5.2.3" class="anchored" data-anchor-id="validation"><span class="header-section-number">8.5.2.3</span> Validation</h4>
+<p>All labels undergo validation to ensure consistency:</p>
+<ul>
+<li><p><strong>Label consistency checks</strong>: Verifying that similar artifacts receive compatible labels</p></li>
+<li><p><strong>Cross-validation</strong>: Comparing automated labels against human-annotated samples</p></li>
+<li><p><strong>Outlier detection</strong>: Identifying artifacts with unusual label combinations that may indicate errors</p></li>
+</ul>
+</section>
+</section>
+<section id="characteristics-of-labeled-artifacts" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="characteristics-of-labeled-artifacts"><span class="header-section-number">8.5.3</span> Characteristics of Labeled Artifacts</h3>
+<p>Labeled artifacts have several key characteristics:</p>
+<p><strong>Classifiable</strong>: They can be grouped, filtered, and sorted based on multiple dimensions</p>
+<p><strong>Comparable</strong>: Labels enable systematic comparison across artifacts</p>
+<p><strong>Queryable</strong>: Labels support efficient filtering and retrieval operations</p>
+<p><strong>Analyzable</strong>: Labels enable statistical analysis and pattern discovery across the corpus</p>
+<p><strong>Teachable</strong>: Labeled artifacts provide training data for machine learning models</p>
+</section>
+<section id="label-quality-considerations" class="level3" data-number="8.5.4">
+<h3 data-number="8.5.4" class="anchored" data-anchor-id="label-quality-considerations"><span class="header-section-number">8.5.4</span> Label Quality Considerations</h3>
+<p>Labels introduce their own quality considerations:</p>
+<p><strong>Consistency</strong>: Labels must be applied consistently across similar artifacts</p>
+<p><strong>Accuracy</strong>: Labels must accurately reflect the artifact’s characteristics</p>
+<p><strong>Completeness</strong>: All relevant labels should be applied, avoiding incomplete labeling</p>
+<p><strong>Timeliness</strong>: Labels should be updated if artifacts change or labeling criteria evolve</p>
+<p><strong>Subjectivity</strong>: Some labels involve subjective judgment that may vary between reviewers</p>
+<p>The labeled layer therefore includes quality indicators for labels themselves, such as inter-rater agreement scores or confidence estimates.</p>
+</section>
+</section>
+<section id="layer-5-benchmark-layer" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="layer-5-benchmark-layer"><span class="header-section-number">8.6</span> Layer 5: Benchmark Layer</h2>
+<p>The <strong>benchmark layer</strong> contains curated subsets of the dataset used for evaluation, calibration, and training tasks.</p>
+<p>Benchmark artifacts typically include <strong>gold-standard blueprints</strong>, verified pattern mappings, and evaluation reports that have undergone extensive human review. These artifacts serve as reference datasets for various applications.</p>
+<section id="purpose-of-benchmark-artifacts" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="purpose-of-benchmark-artifacts"><span class="header-section-number">8.6.1</span> Purpose of Benchmark Artifacts</h3>
+<p>Benchmark artifacts serve several important purposes:</p>
+<section id="evaluation-ground-truth" class="level4" data-number="8.6.1.1">
+<h4 data-number="8.6.1.1" class="anchored" data-anchor-id="evaluation-ground-truth"><span class="header-section-number">8.6.1.1</span> Evaluation Ground Truth</h4>
+<p>For evaluating automated systems:</p>
+<ul>
+<li><p><strong>Extraction systems</strong>: Gold-standard blueprints provide ground truth for evaluating extraction accuracy</p></li>
+<li><p><strong>Pattern detection systems</strong>: Verified pattern mappings provide benchmarks for pattern recognition algorithms</p></li>
+<li><p><strong>Architecture retrieval systems</strong>: Curated subsets enable evaluation of search and ranking algorithms</p></li>
+<li><p><strong>Classification systems</strong>: Labeled artifacts provide training and test data for classification models</p></li>
+</ul>
+</section>
+<section id="calibration" class="level4" data-number="8.6.1.2">
+<h4 data-number="8.6.1.2" class="anchored" data-anchor-id="calibration"><span class="header-section-number">8.6.1.2</span> Calibration</h4>
+<p>For calibrating methods and metrics:</p>
+<ul>
+<li><p><strong>Evaluation metrics</strong>: Gold-standard evaluations provide reference points for metric validation</p></li>
+<li><p><strong>Quality thresholds</strong>: Benchmark artifacts help establish appropriate quality gate thresholds</p></li>
+<li><p><strong>Pattern definitions</strong>: Empirical evidence from benchmark artifacts informs pattern definition refinement</p></li>
+<li><p><strong>Extraction rules</strong>: Benchmark artifacts help tune extraction rules and confidence estimation</p></li>
+</ul>
+</section>
+<section id="reproducibility" class="level4" data-number="8.6.1.3">
+<h4 data-number="8.6.1.3" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">8.6.1.3</span> Reproducibility</h4>
+<p>For ensuring reproducible research:</p>
+<ul>
+<li><p><strong>Standardized tasks</strong>: Benchmark definitions provide consistent problem statements</p></li>
+<li><p><strong>Versioned datasets</strong>: Benchmark artifacts are versioned and immutable, enabling reproducible experiments</p></li>
+<li><p><strong>Documented protocols</strong>: Evaluation procedures and metrics are clearly specified</p></li>
+<li><p><strong>Comparable results</strong>: Benchmarks enable comparison of different approaches under consistent conditions</p></li>
+</ul>
+</section>
+</section>
+<section id="benchmark-artifact-characteristics" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="benchmark-artifact-characteristics"><span class="header-section-number">8.6.2</span> Benchmark Artifact Characteristics</h3>
+<p>Benchmark artifacts are distinguished by:</p>
+<p><strong>Highest quality</strong>: They represent the most reliable and well-validated artifacts in the corpus</p>
+<p><strong>Extensive validation</strong>: They have undergone thorough human review and validation</p>
+<p><strong>Documented provenance</strong>: Their origin and transformation history is comprehensively documented</p>
+<p><strong>High confidence</strong>: They carry the highest confidence scores and quality indicators</p>
+<p><strong>Representative diversity</strong>: They capture a range of architectural types, styles, and complexity levels</p>
+</section>
+<section id="benchmark-subsets" class="level3" data-number="8.6.3">
+<h3 data-number="8.6.3" class="anchored" data-anchor-id="benchmark-subsets"><span class="header-section-number">8.6.3</span> Benchmark Subsets</h3>
+<p>The benchmark layer may include multiple specialized subsets:</p>
+<section id="training-sets" class="level4" data-number="8.6.3.1">
+<h4 data-number="8.6.3.1" class="anchored" data-anchor-id="training-sets"><span class="header-section-number">8.6.3.1</span> Training Sets</h4>
+<p>Artifacts used for developing and training systems:</p>
+<ul>
+<li><p>Large and diverse to support model training</p></li>
+<li><p>Covering the range of architectural characteristics the system should handle</p></li>
+<li><p>Balanced across different categories to avoid bias</p></li>
+</ul>
+</section>
+<section id="validation-sets" class="level4" data-number="8.6.3.2">
+<h4 data-number="8.6.3.2" class="anchored" data-anchor-id="validation-sets"><span class="header-section-number">8.6.3.2</span> Validation Sets</h4>
+<p>Artifacts used for tuning and selecting systems:</p>
+<ul>
+<li><p>Distinct from training sets to avoid overfitting</p></li>
+<li><p>Representative of the target distribution</p></li>
+<li><p>Sufficiently sized to support statistical validation</p></li>
+</ul>
+</section>
+<section id="test-sets" class="level4" data-number="8.6.3.3">
+<h4 data-number="8.6.3.3" class="anchored" data-anchor-id="test-sets"><span class="header-section-number">8.6.3.3</span> Test Sets</h4>
+<p>Artifacts used for final evaluation:</p>
+<ul>
+<li><p>Held out during development to ensure unbiased evaluation</p></li>
+<li><p>Carefully selected to represent target use cases</p></li>
+<li><p>Often stratified to ensure balanced representation</p></li>
+</ul>
+</section>
+<section id="gold-sets" class="level4" data-number="8.6.3.4">
+<h4 data-number="8.6.3.4" class="anchored" data-anchor-id="gold-sets"><span class="header-section-number">8.6.3.4</span> Gold Sets</h4>
+<p>The highest-confidence artifacts used as reference standards:</p>
+<ul>
+<li><p>Manually verified by domain experts</p></li>
+<li><p>Used for calibrating evaluation frameworks</p></li>
+<li><p>Serve as ground truth for method validation</p></li>
+</ul>
+</section>
+</section>
+<section id="benchmark-governance" class="level3" data-number="8.6.4">
+<h3 data-number="8.6.4" class="anchored" data-anchor-id="benchmark-governance"><span class="header-section-number">8.6.4</span> Benchmark Governance</h3>
+<p>Because benchmarks are used for evaluation and comparison, they require special governance:</p>
+<p><strong>Stability</strong>: Benchmark sets should remain stable for defined periods to enable consistent comparison</p>
+<p><strong>Transparency</strong>: Benchmark construction methods should be documented and reproducible</p>
+<p><strong>Evolution</strong>: Benchmarks should evolve periodically to remain representative of current architectural practice</p>
+<p><strong>Documentation</strong>: Benchmark protocols, metrics, and evaluation procedures should be clearly specified</p>
+<p><strong>Accessibility</strong>: Benchmarks should be accessible to researchers and practitioners for reproducible evaluation</p>
+</section>
+</section>
+<section id="layer-interdependencies" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="layer-interdependencies"><span class="header-section-number">8.7</span> Layer Interdependencies</h2>
+<p>The five layers are not independent—they form an integrated stack where each layer depends on and transforms the layer below.</p>
+<section id="forward-dependencies" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="forward-dependencies"><span class="header-section-number">8.7.1</span> Forward Dependencies</h3>
+<p>Each layer requires the layer below:</p>
+<ul>
+<li><p><strong>Extracted layer</strong> depends on Raw Signals layer for the observable data it interprets</p></li>
+<li><p><strong>Curated layer</strong> depends on Extracted layer for the initial structural representations it refines</p></li>
+<li><p><strong>Labeled layer</strong> depends on Curated layer for the validated artifacts it annotates</p></li>
+<li><p><strong>Benchmark layer</strong> depends on Labeled layer for the classified, quality-assessed artifacts it selects</p></li>
+</ul>
+</section>
+<section id="feedback-loops" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="feedback-loops"><span class="header-section-number">8.7.2</span> Feedback Loops</h3>
+<p>There are also feedback loops where higher layers inform lower layers:</p>
+<ul>
+<li><p><strong>Quality issues discovered at the Curated layer</strong> may identify problems with extraction rules, leading to improvements in the Extracted layer</p></li>
+<li><p><strong>Pattern discoveries at the Labeled layer</strong> may inform what signals should be collected at the Raw Signals layer</p></li>
+<li><p><strong>Benchmark results</strong> may reveal systematic biases or gaps, leading to adjustments in labeling criteria or curation processes</p></li>
+</ul>
+</section>
+<section id="independent-evolution" class="level3" data-number="8.7.3">
+<h3 data-number="8.7.3" class="anchored" data-anchor-id="independent-evolution"><span class="header-section-number">8.7.3</span> Independent Evolution</h3>
+<p>While layers are interdependent, they can evolve to some degree independently:</p>
+<ul>
+<li><p><strong>Extraction improvements</strong> can be deployed without requiring re-curation of existing artifacts</p></li>
+<li><p><strong>Labeling scheme refinements</strong> can be applied to existing curated artifacts without needing to redo extraction</p></li>
+<li><p><strong>New pattern discoveries</strong> can be added to the pattern catalog without requiring reconstruction of the entire corpus</p></li>
+</ul>
+<p>This independence enables incremental improvement of the dataset without requiring complete reconstruction.</p>
+</section>
+</section>
+<section id="quality-progression-across-layers" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="quality-progression-across-layers"><span class="header-section-number">8.8</span> Quality Progression Across Layers</h2>
+<p>Quality generally increases as we move up the stack:</p>
+<ul>
+<li><p><strong>Raw Signals</strong>: High factual accuracy but low architectural interpretation</p></li>
+<li><p><strong>Extracted</strong>: Structural interpretation present but may be incomplete or uncertain</p></li>
+<li><p><strong>Curated</strong>: Structural accuracy and completeness improved through validation</p></li>
+<li><p><strong>Labeled</strong>: Classification and quality metadata added, enabling systematic analysis</p></li>
+<li><p><strong>Benchmark</strong>: Highest quality artifacts selected as reference standards</p></li>
+</ul>
+<p>However, this progression is not automatic—it requires deliberate quality control processes at each layer.</p>
+</section>
+<section id="use-cases-for-different-layers" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="use-cases-for-different-layers"><span class="header-section-number">8.9</span> Use Cases for Different Layers</h2>
+<p>Different applications require artifacts at different layers:</p>
+<p><strong>Raw Signals</strong>: Useful for signal-level analysis, debugging extraction processes, or studying raw repository characteristics</p>
+<p><strong>Extracted Layer</strong>: Suitable for exploratory analysis, pattern discovery prototypes, or initial system understanding</p>
+<p><strong>Curated Layer</strong>: Appropriate for most analytical tasks, architectural studies, or tool development</p>
+<p><strong>Labeled Layer</strong>: Required for classification tasks, statistical analysis, or machine learning applications</p>
+<p><strong>Benchmark Layer</strong>: Essential for evaluation, calibration, training high-performance systems, or reproducible research</p>
+</section>
+<section id="summary" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.10</span> Summary</h2>
+<p>The dataset stack provides a clear conceptual model for how architectural knowledge is transformed from raw observations to validated, analyzable objects.</p>
+<p>The five layers—Raw Signals, Extracted, Curated, Labeled, and Benchmark—represent increasing levels of abstraction, validation, and usability:</p>
+<ul>
+<li><p><strong>Raw Signals</strong> provide the empirical foundation, capturing observable indicators from source repositories</p></li>
+<li><p><strong>Extracted</strong> layer applies interpretation to create initial architectural representations</p></li>
+<li><p><strong>Curated</strong> layer validates and refines these representations through normalization, ambiguity resolution, and evidence verification</p></li>
+<li><p><strong>Labeled</strong> layer adds structured annotations that enable classification, filtering, and analysis</p></li>
+<li><p><strong>Benchmark</strong> layer selects the highest-quality artifacts as reference standards for evaluation and calibration</p></li>
+</ul>
+<p>This layered approach ensures that:</p>
+<ul>
+<li><p>The transformation from observations to knowledge is <strong>transparent and reproducible</strong></p></li>
+<li><p>Quality can be <strong>systematically improved</strong> at each layer</p></li>
+<li><p>Different layers can <strong>evolve independently</strong> as methods improve</p></li>
+<li><p>The dataset can support <strong>diverse use cases</strong> requiring different levels of refinement</p></li>
+<li><p>Quality signals are <strong>explicitly tracked</strong>, enabling users to assess artifact reliability</p></li>
+</ul>
+<p>The dataset stack therefore describes not just what the dataset contains, but <strong>how architectural knowledge is constructed, validated, and made available</strong> for analysis, evaluation, and automated reasoning.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter1.html" class="pagination-link" aria-label="Dataset Scope: What Goes In">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter3.html" class="pagination-link" aria-label="Dataset Quality Principles">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

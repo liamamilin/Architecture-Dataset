@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; Taxonomy Labels (Types &amp; Domains) – Architecture_Dataset</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter12.html" rel="next">
+<link href="./chapter10.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter9.html">Part III: Infrastructure</a></li><li class="breadcrumb-item"><a href="./chapter11.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Dataset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture_Dataset</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Data Is the Bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title"><strong>Reader Contract</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title"><strong>Notation</strong></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./DatasetasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dataset as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dataset Scope: What Goes In</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Dataset Stack (Layers of Data)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dataset Quality Principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Blueprint Instance Schema (Dataset View)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Schemas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pattern Entry Schema (Catalog View)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Evaluation Artifact Schema</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linkage Objects: Connecting the Corpus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Repo Selection &amp; Sampling Strategy</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Infrastructure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Normalization &amp; Canonicalization Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Governance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Pattern Presence Labels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Storage Model: Files, DB, Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Indexing &amp; Retrieval Interfaces</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dataset APIs &amp; Query Contracts</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: Usage</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Splits, Benchmarks, and Gold Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Drift Monitoring and Refresh Strategy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dataset Versioning &amp; Lineage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Dataset Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI: Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Dataset Object Schemas v0.1 (YAML/JSON)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Storage Layout Standard (Repository / Dataset Directory)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Index Fields &amp; Query Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Label Taxonomy v0.1 (Types / Tags / Levels)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — Benchmark Task Definitions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Drift Monitoring Checklist</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Sample Dataset Release (Mini Corpus: 50 Blueprints + 30 Patterns)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-role-of-taxonomy-labels" id="toc-the-role-of-taxonomy-labels" class="nav-link active" data-scroll-target="#the-role-of-taxonomy-labels"><span class="header-section-number">17.1</span> The Role of Taxonomy Labels</a>
+  <ul class="collapse">
+  <li><a href="#why-taxonomy-labels-matter" id="toc-why-taxonomy-labels-matter" class="nav-link" data-scroll-target="#why-taxonomy-labels-matter"><span class="header-section-number">17.1.1</span> Why Taxonomy Labels Matter</a></li>
+  <li><a href="#labeling-goals" id="toc-labeling-goals" class="nav-link" data-scroll-target="#labeling-goals"><span class="header-section-number">17.1.2</span> Labeling Goals</a></li>
+  </ul></li>
+  <li><a href="#system-type-labels" id="toc-system-type-labels" class="nav-link" data-scroll-target="#system-type-labels"><span class="header-section-number">17.2</span> System Type Labels</a>
+  <ul class="collapse">
+  <li><a href="#system-type-hierarchy" id="toc-system-type-hierarchy" class="nav-link" data-scroll-target="#system-type-hierarchy"><span class="header-section-number">17.2.1</span> System Type Hierarchy</a></li>
+  <li><a href="#system-type-label-application" id="toc-system-type-label-application" class="nav-link" data-scroll-target="#system-type-label-application"><span class="header-section-number">17.2.2</span> System Type Label Application</a></li>
+  </ul></li>
+  <li><a href="#architecture-style-labels" id="toc-architecture-style-labels" class="nav-link" data-scroll-target="#architecture-style-labels"><span class="header-section-number">17.3</span> Architecture Style Labels</a>
+  <ul class="collapse">
+  <li><a href="#architecture-style-hierarchy" id="toc-architecture-style-hierarchy" class="nav-link" data-scroll-target="#architecture-style-hierarchy"><span class="header-section-number">17.3.1</span> Architecture Style Hierarchy</a></li>
+  <li><a href="#architecture-style-label-application" id="toc-architecture-style-label-application" class="nav-link" data-scroll-target="#architecture-style-label-application"><span class="header-section-number">17.3.2</span> Architecture Style Label Application</a></li>
+  </ul></li>
+  <li><a href="#domain-and-use-case-tags" id="toc-domain-and-use-case-tags" class="nav-link" data-scroll-target="#domain-and-use-case-tags"><span class="header-section-number">17.4</span> Domain and Use-Case Tags</a>
+  <ul class="collapse">
+  <li><a href="#domain-tags" id="toc-domain-tags" class="nav-link" data-scroll-target="#domain-tags"><span class="header-section-number">17.4.1</span> Domain Tags</a></li>
+  <li><a href="#use-case-tags" id="toc-use-case-tags" class="nav-link" data-scroll-target="#use-case-tags"><span class="header-section-number">17.4.2</span> Use-Case Tags</a></li>
+  <li><a href="#domain-and-use-case-tag-application" id="toc-domain-and-use-case-tag-application" class="nav-link" data-scroll-target="#domain-and-use-case-tag-application"><span class="header-section-number">17.4.3</span> Domain and Use-Case Tag Application</a></li>
+  </ul></li>
+  <li><a href="#complexity-tier-labels" id="toc-complexity-tier-labels" class="nav-link" data-scroll-target="#complexity-tier-labels"><span class="header-section-number">17.5</span> Complexity Tier Labels</a>
+  <ul class="collapse">
+  <li><a href="#complexity-tiers" id="toc-complexity-tiers" class="nav-link" data-scroll-target="#complexity-tiers"><span class="header-section-number">17.5.1</span> Complexity Tiers</a></li>
+  <li><a href="#complexity-tier-determination" id="toc-complexity-tier-determination" class="nav-link" data-scroll-target="#complexity-tier-determination"><span class="header-section-number">17.5.2</span> Complexity Tier Determination</a></li>
+  </ul></li>
+  <li><a href="#label-consistency-checks" id="toc-label-consistency-checks" class="nav-link" data-scroll-target="#label-consistency-checks"><span class="header-section-number">17.6</span> Label Consistency Checks</a>
+  <ul class="collapse">
+  <li><a href="#automated-consistency-checks" id="toc-automated-consistency-checks" class="nav-link" data-scroll-target="#automated-consistency-checks"><span class="header-section-number">17.6.1</span> Automated Consistency Checks</a></li>
+  <li><a href="#manual-review" id="toc-manual-review" class="nav-link" data-scroll-target="#manual-review"><span class="header-section-number">17.6.2</span> Manual Review</a></li>
+  <li><a href="#label-evolution" id="toc-label-evolution" class="nav-link" data-scroll-target="#label-evolution"><span class="header-section-number">17.6.3</span> Label Evolution</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">17.7</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter9.html">Part III: Infrastructure</a></li><li class="breadcrumb-item"><a href="./chapter11.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Taxonomy Labels (Types &amp; Domains)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>To enable systematic analysis and retrieval across the architecture dataset, artifacts must be annotated with <strong>taxonomy labels</strong>.<br>
+These labels provide structured classifications that describe the type, context, and scale of architectural systems.</p>
+<p>Taxonomy labels function as a controlled vocabulary applied to blueprint instances and related artifacts.<br>
+They support dataset indexing, statistical analysis, and filtering operations used in architecture retrieval and benchmarking tasks.</p>
+<p>The taxonomy system defined in this volume aligns with the classification frameworks introduced in <strong>Volume 1 — System Ontology</strong>.</p>
+<section id="the-role-of-taxonomy-labels" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="the-role-of-taxonomy-labels"><span class="header-section-number">17.1</span> The Role of Taxonomy Labels</h2>
+<p>Taxonomy labels serve several critical functions:</p>
+<section id="why-taxonomy-labels-matter" class="level3" data-number="17.1.1">
+<h3 data-number="17.1.1" class="anchored" data-anchor-id="why-taxonomy-labels-matter"><span class="header-section-number">17.1.1</span> Why Taxonomy Labels Matter</h3>
+<p>Taxonomy labels enable:</p>
+<ul>
+<li><p><strong>Systematic classification</strong>: Consistent classification of artifacts across the dataset</p></li>
+<li><p><strong>Efficient retrieval</strong>: Quick filtering and searching based on classification</p></li>
+<li><p><strong>Statistical analysis</strong>: Analysis of distributions and patterns across categories</p></li>
+<li><p><strong>Comparative analysis</strong>: Comparison of artifacts within and across categories</p></li>
+<li><p><strong>Trend analysis</strong>: Tracking trends in architectural approaches over time</p></li>
+<li><p><strong>Benchmarking</strong>: Creating standardized benchmark sets by category</p></li>
+</ul>
+<p>Without taxonomy labels, the dataset would be an unstructured collection with limited analytical capabilities.</p>
+</section>
+<section id="labeling-goals" class="level3" data-number="17.1.2">
+<h3 data-number="17.1.2" class="anchored" data-anchor-id="labeling-goals"><span class="header-section-number">17.1.2</span> Labeling Goals</h3>
+<p>The labeling system aims to achieve:</p>
+<ul>
+<li><p><strong>Consistency</strong>: Consistent application of labels across the dataset</p></li>
+<li><p><strong>Completeness</strong>: Comprehensive coverage of relevant classification dimensions</p></li>
+<li><p><strong>Granularity</strong>: Appropriate level of detail for different use cases</p></li>
+<li><p><strong>Extensibility</strong>: Ability to add new labels as needed</p></li>
+<li><p><strong>Interoperability</strong>: Compatibility with external classification systems</p></li>
+<li><p><strong>Interpretability</strong>: Labels that are clear and understandable</p></li>
+</ul>
+<p>These goals ensure the labeling system is useful, maintainable, and evolvable.</p>
+</section>
+</section>
+<section id="system-type-labels" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="system-type-labels"><span class="header-section-number">17.2</span> System Type Labels</h2>
+<p>The first class of taxonomy labels describes the <strong>type of system</strong> represented by a blueprint instance.</p>
+<p>System type labels categorize architectures according to their primary structural role.</p>
+<section id="system-type-hierarchy" class="level3" data-number="17.2.1">
+<h3 data-number="17.2.1" class="anchored" data-anchor-id="system-type-hierarchy"><span class="header-section-number">17.2.1</span> System Type Hierarchy</h3>
+<section id="primary-system-types" class="level4" data-number="17.2.1.1">
+<h4 data-number="17.2.1.1" class="anchored" data-anchor-id="primary-system-types"><span class="header-section-number">17.2.1.1</span> Primary System Types</h4>
+<section id="cli-tools" class="level5" data-number="17.2.1.1.1">
+<h5 data-number="17.2.1.1.1" class="anchored" data-anchor-id="cli-tools"><span class="header-section-number">17.2.1.1.1</span> CLI Tools</h5>
+<p>Command-line tools that interact with users through text commands.</p>
+<p><strong>Characteristics:</strong> - Text-based interface - Typically single-purpose - Often stateless - May be composed of multiple utilities</p>
+<p><strong>Examples:</strong> - <code>grep</code>, <code>sed</code>, <code>awk</code> (text processing tools) - <code>git</code>, <code>docker</code>, <code>kubectl</code> (developer tools) - <code>jq</code>, <code>yq</code> (data processing tools)</p>
+<p><strong>Common Architectural Patterns:</strong> - Command parsing and routing - Pipeline processing - Plugin architecture for extensibility</p>
+</section>
+<section id="web-services" class="level5" data-number="17.2.1.1.2">
+<h5 data-number="17.2.1.1.2" class="anchored" data-anchor-id="web-services"><span class="header-section-number">17.2.1.1.2</span> Web Services</h5>
+<p>Services that provide functionality over HTTP or similar protocols.</p>
+<p><strong>Characteristics:</strong> - REST or GraphQL APIs - Stateful or stateless - May be monolithic or microservices - Often multi-tenant</p>
+<p><strong>Examples:</strong> - Web APIs (REST, GraphQL) - Web applications - Mobile backends - API gateways</p>
+<p><strong>Common Architectural Patterns:</strong> - Layered architecture - MVC (Model-View-Controller) - Microservices - API Gateway pattern</p>
+</section>
+<section id="distributed-systems" class="level5" data-number="17.2.1.1.3">
+<h5 data-number="17.2.1.1.3" class="anchored" data-anchor-id="distributed-systems"><span class="header-section-number">17.2.1.1.3</span> Distributed Systems</h5>
+<p>Systems that span multiple nodes or services and coordinate across them.</p>
+<p><strong>Characteristics:</strong> - Multiple nodes or services - Network communication - Consensus or coordination mechanisms - Fault tolerance and resilience</p>
+<p><strong>Examples:</strong> - Distributed databases - Coordination services (ZooKeeper, etcd, Consul) - Distributed caching (Redis Cluster, Memcached) - Distributed messaging (Kafka, Pulsar)</p>
+<p><strong>Common Architectural Patterns:</strong> - Leader election - Consensus protocols (Raft, Paxos) - Replication - Sharding</p>
+</section>
+<section id="data-pipelines" class="level5" data-number="17.2.1.1.4">
+<h5 data-number="17.2.1.1.4" class="anchored" data-anchor-id="data-pipelines"><span class="header-section-number">17.2.1.1.4</span> Data Pipelines</h5>
+<p>Systems that process, transform, and move data.</p>
+<p><strong>Characteristics:</strong> - Data ingestion - Data transformation - Data storage or output - Often batch or streaming</p>
+<p><strong>Examples:</strong> - ETL pipelines - Data processing frameworks (Apache Spark, Flink) - Workflow engines (Airflow, Luigi) - Stream processors (Kafka Streams, ksqlDB)</p>
+<p><strong>Common Architectural Patterns:</strong> - Pipeline pattern - Batch processing - Stream processing - Lambda architecture</p>
+</section>
+<section id="event-processing-systems" class="level5" data-number="17.2.1.1.5">
+<h5 data-number="17.2.1.1.5" class="anchored" data-anchor-id="event-processing-systems"><span class="header-section-number">17.2.1.1.5</span> Event Processing Systems</h5>
+<p>Systems focused on processing events in real-time.</p>
+<p><strong>Characteristics:</strong> - Event-driven architecture - Asynchronous communication - Event sourcing or CQRS - Real-time processing</p>
+<p><strong>Examples:</strong> - Event brokers (Kafka, RabbitMQ, Pulsar) - Event processors (Kafka Streams, Samza) - Event sourcing systems - CQRS implementations</p>
+<p><strong>Common Architectural Patterns:</strong> - Publish-subscribe - Event sourcing - CQRS (Command Query Responsibility Segregation) - Saga pattern</p>
+</section>
+<section id="workflow-engines" class="level5" data-number="17.2.1.1.6">
+<h5 data-number="17.2.1.1.6" class="anchored" data-anchor-id="workflow-engines"><span class="header-section-number">17.2.1.1.6</span> Workflow Engines</h5>
+<p>Systems that orchestrate workflows and processes.</p>
+<p><strong>Characteristics:</strong> - Workflow definition - Task scheduling and execution - State management - Monitoring and retries</p>
+<p><strong>Examples:</strong> - Apache Airflow - Argo Workflows - Temporal - AWS Step Functions</p>
+<p><strong>Common Architectural Patterns:</strong> - Workflow orchestration - Task scheduling - State machine - Retry and compensation</p>
+</section>
+<section id="agent-based-systems" class="level5" data-number="17.2.1.1.7">
+<h5 data-number="17.2.1.1.7" class="anchored" data-anchor-id="agent-based-systems"><span class="header-section-number">17.2.1.1.7</span> Agent-Based Systems</h5>
+<p>Systems with autonomous agents or multi-agent architectures.</p>
+<p><strong>Characteristics:</strong> - Autonomous agents - Agent communication - Coordination and negotiation - Emergent behavior</p>
+<p><strong>Examples:</strong> - Autonomous trading systems - Game AI systems - Swarm robotics - Distributed sensor networks</p>
+<p><strong>Common Architectural Patterns:</strong> - Multi-agent systems - Agent communication protocols - Coordination algorithms - Swarm intelligence</p>
+</section>
+<section id="infrastructure-tools" class="level5" data-number="17.2.1.1.8">
+<h5 data-number="17.2.1.1.8" class="anchored" data-anchor-id="infrastructure-tools"><span class="header-section-number">17.2.1.1.8</span> Infrastructure Tools</h5>
+<p>Tools that manage or operate other systems.</p>
+<p><strong>Characteristics:</strong> - System management - Automation - Monitoring - Configuration</p>
+<p><strong>Examples:</strong> - Configuration management (Ansible, Chef, Puppet) - Container orchestration (Kubernetes, Docker Swarm) - Monitoring systems (Prometheus, Grafana) - CI/CD systems (Jenkins, GitLab CI, GitHub Actions)</p>
+<p><strong>Common Architectural Patterns:</strong> - Master-worker - Plugin architecture - Configuration-driven behavior - Event-driven operations</p>
+</section>
+<section id="libraries-or-frameworks" class="level5" data-number="17.2.1.1.9">
+<h5 data-number="17.2.1.1.9" class="anchored" data-anchor-id="libraries-or-frameworks"><span class="header-section-number">17.2.1.1.9</span> Libraries or Frameworks</h5>
+<p>Reusable code that provides functionality to other systems.</p>
+<p><strong>Characteristics:</strong> - API or interface definition - No standalone deployment - Used as dependency - May have internal architecture worth capturing</p>
+<p><strong>Examples:</strong> - Web frameworks (Spring Boot, Django, Express) - Database libraries - Machine learning frameworks (TensorFlow, PyTorch) - Utility libraries</p>
+<p><strong>Common Architectural Patterns:</strong> - Layered architecture - Plugin system - Extension points - Dependency injection</p>
+</section>
+</section>
+</section>
+<section id="system-type-label-application" class="level3" data-number="17.2.2">
+<h3 data-number="17.2.2" class="anchored" data-anchor-id="system-type-label-application"><span class="header-section-number">17.2.2</span> System Type Label Application</h3>
+<p><strong>Labeling Process:</strong></p>
+<ol type="1">
+<li><p><strong>Analyze system</strong>: Understand the system’s primary purpose and characteristics</p></li>
+<li><p><strong>Identify type</strong>: Determine which system type best matches</p></li>
+<li><p><strong>Validate</strong>: Ensure the system matches the characteristics of the type</p></li>
+<li><p><strong>Apply label</strong>: Assign the appropriate system type label</p></li>
+<li><p><strong>Document</strong>: Document rationale for label choice</p></li>
+</ol>
+<p><strong>Edge Cases:</strong></p>
+<ul>
+<li><strong>Multi-type systems</strong>: Systems that combine multiple types (e.g., web service + data pipeline)
+<ul>
+<li>Apply primary type label</li>
+<li>Document secondary characteristics</li>
+</ul></li>
+<li><strong>Evolving systems</strong>: Systems that change type over time
+<ul>
+<li>Label based on current state</li>
+<li>Document evolution in lineage</li>
+</ul></li>
+<li><strong>Hybrid systems</strong>: Systems that don’t clearly fit any single type
+<ul>
+<li>Choose closest match</li>
+<li>Document ambiguity and rationale</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="architecture-style-labels" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="architecture-style-labels"><span class="header-section-number">17.3</span> Architecture Style Labels</h2>
+<p>In addition to system type, architectures may be classified according to their <strong>architectural style</strong>.</p>
+<p>Architectural styles describe recurring structural organizations that govern how system components interact.</p>
+<section id="architecture-style-hierarchy" class="level3" data-number="17.3.1">
+<h3 data-number="17.3.1" class="anchored" data-anchor-id="architecture-style-hierarchy"><span class="header-section-number">17.3.1</span> Architecture Style Hierarchy</h3>
+<section id="layered-architecture" class="level4" data-number="17.3.1.1">
+<h4 data-number="17.3.1.1" class="anchored" data-anchor-id="layered-architecture"><span class="header-section-number">17.3.1.1</span> Layered Architecture</h4>
+<p>Components organized in layers, with each layer providing services to the layer above.</p>
+<p><strong>Characteristics:</strong> - Clear separation of concerns - Unidirectional dependencies (typically) - Each layer has specific responsibilities - Common in enterprise applications</p>
+<p><strong>Examples:</strong> - Presentation → Business → Data access → Database layers - OSI network model - MVC (Model-View-Controller)</p>
+<p><strong>Common Variants:</strong> - Strict layering (no skipping layers) - Relaxed layering (skipping allowed) - N-tier architecture (three or more layers)</p>
+</section>
+<section id="microservices-architecture" class="level4" data-number="17.3.1.2">
+<h4 data-number="17.3.1.2" class="anchored" data-anchor-id="microservices-architecture"><span class="header-section-number">17.3.1.2</span> Microservices Architecture</h4>
+<p>System composed of loosely coupled, independently deployable services.</p>
+<p><strong>Characteristics:</strong> - Small, focused services - Independent deployment and scaling - API-based communication (typically REST or gRPC) - Decentralized data management</p>
+<p><strong>Examples:</strong> - Netflix’s microservices architecture - Uber’s microservices architecture - Typical cloud-native applications</p>
+<p><strong>Common Patterns:</strong> - API Gateway - Service Discovery - Circuit Breaker - Saga pattern</p>
+</section>
+<section id="event-driven-architecture" class="level4" data-number="17.3.1.3">
+<h4 data-number="17.3.1.3" class="anchored" data-anchor-id="event-driven-architecture"><span class="header-section-number">17.3.1.3</span> Event-Driven Architecture</h4>
+<p>Architecture driven by events, with components producing and consuming events.</p>
+<p><strong>Characteristics:</strong> - Asynchronous communication - Loose coupling between components - Event sourcing or event streaming - Often combined with microservices</p>
+<p><strong>Examples:</strong> - Event streaming platforms (Kafka-based systems) - Event sourcing systems - Reactive systems</p>
+<p><strong>Common Patterns:</strong> - Publish-subscribe - Event sourcing - CQRS - Saga pattern</p>
+</section>
+<section id="pipeline-architecture" class="level4" data-number="17.3.1.4">
+<h4 data-number="17.3.1.4" class="anchored" data-anchor-id="pipeline-architecture"><span class="header-section-number">17.3.1.4</span> Pipeline Architecture</h4>
+<p>Data flows through a sequence of processing stages.</p>
+<p><strong>Characteristics:</strong> - Linear or branching flow - Each stage performs a specific transformation - Stages may be parallel or sequential - Common in data processing</p>
+<p><strong>Examples:</strong> - Data processing pipelines - Build pipelines - CI/CD pipelines</p>
+<p><strong>Common Variants:</strong> - Linear pipeline - Branching pipeline - Parallel pipeline - Recursive pipeline</p>
+</section>
+<section id="client-server-architecture" class="level4" data-number="17.3.1.5">
+<h4 data-number="17.3.1.5" class="anchored" data-anchor-id="client-server-architecture"><span class="header-section-number">17.3.1.5</span> Client-Server Architecture</h4>
+<p>Clients request services from servers over a network.</p>
+<p><strong>Characteristics:</strong> - Clear client and server roles - Request-response communication - May be stateful or stateless - Fundamental architecture for web applications</p>
+<p><strong>Examples:</strong> - Web applications (browser as client, web server) - Mobile apps (mobile client, backend server) - Desktop applications (client app, server)</p>
+<p><strong>Common Variants:</strong> - Thin client (minimal client logic) - Thick client (significant client logic) - Multi-tier (multiple server tiers)</p>
+</section>
+<section id="service-oriented-architecture-soa" class="level4" data-number="17.3.1.6">
+<h4 data-number="17.3.1.6" class="anchored" data-anchor-id="service-oriented-architecture-soa"><span class="header-section-number">17.3.1.6</span> Service-Oriented Architecture (SOA)</h4>
+<p>Components provided as services that communicate over a network.</p>
+<p><strong>Characteristics:</strong> - Reusable services - Service contracts (typically WSDL or similar) - Service registry/discovery - Often enterprise-focused</p>
+<p><strong>Examples:</strong> - Enterprise service buses - SOAP-based web services - REST-based services</p>
+<p><strong>Common Patterns:</strong> - Service registry - Service orchestration - Service choreography - Enterprise Service Bus (ESB)</p>
+</section>
+<section id="modular-monolith" class="level4" data-number="17.3.1.7">
+<h4 data-number="17.3.1.7" class="anchored" data-anchor-id="modular-monolith"><span class="header-section-number">17.3.1.7</span> Modular Monolith</h4>
+<p>Single deployable unit with internal modularization.</p>
+<p><strong>Characteristics:</strong> - Single deployment artifact - Internal modules with clear boundaries - Modules communicate through defined interfaces - Alternative to microservices for smaller systems</p>
+<p><strong>Examples:</strong> - Modular monolith web applications - Modular desktop applications - Systems transitioning from monolith to microservices</p>
+<p><strong>Common Patterns:</strong> - Module boundaries - Interface-based communication - Shared kernel - Dependency injection</p>
+</section>
+<section id="actor-model" class="level4" data-number="17.3.1.8">
+<h4 data-number="17.3.1.8" class="anchored" data-anchor-id="actor-model"><span class="header-section-number">17.3.1.8</span> Actor Model</h4>
+<p>System composed of actors that communicate through messages.</p>
+<p><strong>Characteristics:</strong> - Actors as concurrent processing units - Message-based communication - Asynchronous and non-blocking - Resilient and scalable</p>
+<p><strong>Examples:</strong> - Akka-based systems - Erlang/Elixir systems - Actor-based simulation systems</p>
+<p><strong>Common Patterns:</strong> - Actor hierarchy - Message passing - Supervision trees - Actor lifecycle</p>
+</section>
+</section>
+<section id="architecture-style-label-application" class="level3" data-number="17.3.2">
+<h3 data-number="17.3.2" class="anchored" data-anchor-id="architecture-style-label-application"><span class="header-section-number">17.3.2</span> Architecture Style Label Application</h3>
+<p><strong>Labeling Process:</strong></p>
+<ol type="1">
+<li><p><strong>Analyze structure</strong>: Examine the component organization and interaction patterns</p></li>
+<li><p><strong>Identify style</strong>: Determine which architectural style best matches</p></li>
+<li><p><strong>Validate</strong>: Ensure the system exhibits the characteristics of the style</p></li>
+<li><p><strong>Apply label</strong>: Assign the appropriate architecture style label</p></li>
+<li><p><strong>Document</strong>: Document rationale and evidence</p></li>
+</ol>
+<p><strong>Multiple Styles:</strong></p>
+<p>Many systems exhibit multiple architectural styles:</p>
+<ul>
+<li><strong>Primary style</strong>: The dominant architectural organization</li>
+<li><strong>Secondary styles</strong>: Other architectural patterns present</li>
+<li><strong>Style combinations</strong>: Document how styles interact</li>
+</ul>
+<p>Example: A microservices system that uses event-driven communication between services.</p>
+</section>
+</section>
+<section id="domain-and-use-case-tags" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="domain-and-use-case-tags"><span class="header-section-number">17.4</span> Domain and Use-Case Tags</h2>
+<p>Architectures also exist within specific <strong>application domains</strong> and use-case contexts.</p>
+<p>Domain tags capture the functional environment in which the system operates.<br>
+Use-case tags describe the practical scenarios addressed by the system.</p>
+<section id="domain-tags" class="level3" data-number="17.4.1">
+<h3 data-number="17.4.1" class="anchored" data-anchor-id="domain-tags"><span class="header-section-number">17.4.1</span> Domain Tags</h3>
+<p>Domain tags describe the application domain.</p>
+<section id="machine-learning" class="level4" data-number="17.4.1.1">
+<h4 data-number="17.4.1.1" class="anchored" data-anchor-id="machine-learning"><span class="header-section-number">17.4.1.1</span> Machine Learning</h4>
+<p>Systems for machine learning and AI.</p>
+<p><strong>Examples:</strong> - Training platforms - Inference services - Feature stores - Model serving systems</p>
+<p><strong>Common Architectural Patterns:</strong> - Training pipeline - Feature engineering - Model serving - A/B testing</p>
+</section>
+<section id="data-engineering" class="level4" data-number="17.4.1.2">
+<h4 data-number="17.4.1.2" class="anchored" data-anchor-id="data-engineering"><span class="header-section-number">17.4.1.2</span> Data Engineering</h4>
+<p>Systems for data processing and engineering.</p>
+<p><strong>Examples:</strong> - Data pipelines - ETL systems - Data warehouses - Data lakes</p>
+<p><strong>Common Architectural Patterns:</strong> - Batch processing - Stream processing - Lambda architecture - Data lake architecture</p>
+</section>
+<section id="developer-tooling" class="level4" data-number="17.4.1.3">
+<h4 data-number="17.4.1.3" class="anchored" data-anchor-id="developer-tooling"><span class="header-section-number">17.4.1.3</span> Developer Tooling</h4>
+<p>Tools for software development.</p>
+<p><strong>Examples:</strong> - IDEs and editors - Build tools - Testing frameworks - Code analysis tools</p>
+<p><strong>Common Architectural Patterns:</strong> - Plugin architecture - Language server protocol - Build pipeline - Test framework</p>
+</section>
+<section id="infrastructure-management" class="level4" data-number="17.4.1.4">
+<h4 data-number="17.4.1.4" class="anchored" data-anchor-id="infrastructure-management"><span class="header-section-number">17.4.1.4</span> Infrastructure Management</h4>
+<p>Systems for managing IT infrastructure.</p>
+<p><strong>Examples:</strong> - Configuration management - Container orchestration - Infrastructure as code - Monitoring systems</p>
+<p><strong>Common Architectural Patterns:</strong> - Master-worker - Agent-based - Event-driven - Plugin architecture</p>
+</section>
+<section id="monitoring-and-observability" class="level4" data-number="17.4.1.5">
+<h4 data-number="17.4.1.5" class="anchored" data-anchor-id="monitoring-and-observability"><span class="header-section-number">17.4.1.5</span> Monitoring and Observability</h4>
+<p>Systems for monitoring and observing systems.</p>
+<p><strong>Examples:</strong> - Metrics collection - Log aggregation - Distributed tracing - Alerting systems</p>
+<p><strong>Common Architectural Patterns:</strong> - Agent-based collection - Stream processing - Time-series database - Event-driven alerts</p>
+</section>
+<section id="cloud-platform" class="level4" data-number="17.4.1.6">
+<h4 data-number="17.4.1.6" class="anchored" data-anchor-id="cloud-platform"><span class="header-section-number">17.4.1.6</span> Cloud Platform</h4>
+<p>Platforms providing cloud services.</p>
+<p><strong>Examples:</strong> - Public cloud platforms (AWS, GCP, Azure) - Private cloud platforms - Hybrid cloud platforms</p>
+<p><strong>Common Architectural Patterns:</strong> - Microservices - Service mesh - Multi-tenant - API gateway</p>
+</section>
+<section id="automation" class="level4" data-number="17.4.1.7">
+<h4 data-number="17.4.1.7" class="anchored" data-anchor-id="automation"><span class="header-section-number">17.4.1.7</span> Automation</h4>
+<p>Systems for automation and orchestration.</p>
+<p><strong>Examples:</strong> - Workflow automation - CI/CD systems - Task scheduling - Robotic process automation</p>
+<p><strong>Common Architectural Patterns:</strong> - Workflow engine - Task queue - Event-driven - State machine</p>
+</section>
+<section id="security-tooling" class="level4" data-number="17.4.1.8">
+<h4 data-number="17.4.1.8" class="anchored" data-anchor-id="security-tooling"><span class="header-section-number">17.4.1.8</span> Security Tooling</h4>
+<p>Tools for security and compliance.</p>
+<p><strong>Examples:</strong> - Authentication systems - Authorization systems - Security monitoring - Compliance tools</p>
+<p><strong>Common Architectural Patterns:</strong> - Zero trust - Microsegmentation - Event-driven monitoring - Policy engine</p>
+</section>
+</section>
+<section id="use-case-tags" class="level3" data-number="17.4.2">
+<h3 data-number="17.4.2" class="anchored" data-anchor-id="use-case-tags"><span class="header-section-number">17.4.2</span> Use-Case Tags</h3>
+<p>Use-case tags describe the operational role of the system.</p>
+<section id="batch-processing" class="level4" data-number="17.4.2.1">
+<h4 data-number="17.4.2.1" class="anchored" data-anchor-id="batch-processing"><span class="header-section-number">17.4.2.1</span> Batch Processing</h4>
+<p>Processing data in batches.</p>
+<p><strong>Examples:</strong> - Batch ETL jobs - Scheduled reports - Bulk data processing</p>
+<p><strong>Common Architectural Patterns:</strong> - Batch processing pipeline - Job scheduling - MapReduce</p>
+</section>
+<section id="streaming-processing" class="level4" data-number="17.4.2.2">
+<h4 data-number="17.4.2.2" class="anchored" data-anchor-id="streaming-processing"><span class="header-section-number">17.4.2.2</span> Streaming Processing</h4>
+<p>Processing data in real-time streams.</p>
+<p><strong>Examples:</strong> - Real-time analytics - Stream processing - Event streaming</p>
+<p><strong>Common Architectural Patterns:</strong> - Stream processing - Event sourcing - Lambda architecture</p>
+</section>
+<section id="data-ingestion" class="level4" data-number="17.4.2.3">
+<h4 data-number="17.4.2.3" class="anchored" data-anchor-id="data-ingestion"><span class="header-section-number">17.4.2.3</span> Data Ingestion</h4>
+<p>Collecting and ingesting data from sources.</p>
+<p><strong>Examples:</strong> - Data collectors - Ingestion pipelines - Change data capture</p>
+<p><strong>Common Architectural Patterns:</strong> - Pipeline architecture - Event-driven - Agent-based collection</p>
+</section>
+<section id="workflow-orchestration" class="level4" data-number="17.4.2.4">
+<h4 data-number="17.4.2.4" class="anchored" data-anchor-id="workflow-orchestration"><span class="header-section-number">17.4.2.4</span> Workflow Orchestration</h4>
+<p>Orchestrating complex workflows.</p>
+<p><strong>Examples:</strong> - Business process management - Scientific workflows - Data pipeline orchestration</p>
+<p><strong>Common Architectural Patterns:</strong> - Workflow engine - State machine - Saga pattern</p>
+</section>
+<section id="service-orchestration" class="level4" data-number="17.4.2.5">
+<h4 data-number="17.4.2.5" class="anchored" data-anchor-id="service-orchestration"><span class="header-section-number">17.4.2.5</span> Service Orchestration</h4>
+<p>Coordinating multiple services.</p>
+<p><strong>Examples:</strong> - Microservices orchestration - Service mesh - API gateway</p>
+<p><strong>Common Architectural Patterns:</strong> - Service mesh - API gateway - Service discovery - Circuit breaker</p>
+</section>
+<section id="task-scheduling" class="level4" data-number="17.4.2.6">
+<h4 data-number="17.4.2.6" class="anchored" data-anchor-id="task-scheduling"><span class="header-section-number">17.4.2.6</span> Task Scheduling</h4>
+<p>Scheduling and executing tasks.</p>
+<p><strong>Examples:</strong> - Job schedulers - Cron-like systems - Distributed task queues</p>
+<p><strong>Common Architectural Patterns:</strong> - Task queue - Master-worker - Event-driven</p>
+</section>
+<section id="api-gateway" class="level4" data-number="17.4.2.7">
+<h4 data-number="17.4.2.7" class="anchored" data-anchor-id="api-gateway"><span class="header-section-number">17.4.2.7</span> API Gateway</h4>
+<p>Gateway for API requests.</p>
+<p><strong>Examples:</strong> - API gateways - Reverse proxies - Load balancers</p>
+<p><strong>Common Architectural Patterns:</strong> - API gateway pattern - Load balancing - Proxy pattern</p>
+</section>
+<section id="model-training" class="level4" data-number="17.4.2.8">
+<h4 data-number="17.4.2.8" class="anchored" data-anchor-id="model-training"><span class="header-section-number">17.4.2.8</span> Model Training</h4>
+<p>Training machine learning models.</p>
+<p><strong>Examples:</strong> - Training platforms - Experiment tracking - Hyperparameter tuning</p>
+<p><strong>Common Architectural Patterns:</strong> - Training pipeline - Parameter server - Distributed training</p>
+</section>
+</section>
+<section id="domain-and-use-case-tag-application" class="level3" data-number="17.4.3">
+<h3 data-number="17.4.3" class="anchored" data-anchor-id="domain-and-use-case-tag-application"><span class="header-section-number">17.4.3</span> Domain and Use-Case Tag Application</h3>
+<p><strong>Tagging Process:</strong></p>
+<ol type="1">
+<li><p><strong>Analyze context</strong>: Understand the system’s domain and use cases</p></li>
+<li><p><strong>Identify relevant tags</strong>: Determine which domain and use-case tags apply</p></li>
+<li><p><strong>Validate</strong>: Ensure tags accurately describe the system</p></li>
+<li><p><strong>Apply tags</strong>: Assign appropriate tags</p></li>
+<li><p><strong>Document</strong>: Document rationale for tag choices</p></li>
+</ol>
+<p><strong>Multiple Tags:</strong></p>
+<p>Systems typically have multiple domain and use-case tags:</p>
+<ul>
+<li><strong>Primary domain</strong>: The main domain of the system</li>
+<li><strong>Secondary domains</strong>: Other domains the system touches</li>
+<li><strong>Use cases</strong>: Specific use cases the system supports</li>
+</ul>
+<p>Example: A data pipeline system might have domain tags <code>data_engineering</code> and <code>machine_learning</code>, and use-case tags <code>batch_processing</code> and <code>data_ingestion</code>.</p>
+</section>
+</section>
+<section id="complexity-tier-labels" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="complexity-tier-labels"><span class="header-section-number">17.5</span> Complexity Tier Labels</h2>
+<p>Architectural artifacts may vary widely in scale and structural complexity.</p>
+<p>To capture this variation, the dataset assigns <strong>complexity tier labels</strong> to blueprint instances.</p>
+<section id="complexity-tiers" class="level3" data-number="17.5.1">
+<h3 data-number="17.5.1" class="anchored" data-anchor-id="complexity-tiers"><span class="header-section-number">17.5.1</span> Complexity Tiers</h3>
+<section id="toy-systems" class="level4" data-number="17.5.1.1">
+<h4 data-number="17.5.1.1" class="anchored" data-anchor-id="toy-systems"><span class="header-section-number">17.5.1.1</span> Toy Systems</h4>
+<p>Minimal examples or experimental prototypes.</p>
+<p><strong>Characteristics:</strong> - Simplified for illustration or learning - Single purpose - Minimal architectural structure - Often not production-ready</p>
+<p><strong>Examples:</strong> - Tutorial examples - Demonstration projects - Proof of concepts</p>
+<p><strong>Typical Component Count:</strong> 1-5 components</p>
+<p><strong>Typical Complexity:</strong> Very low</p>
+</section>
+<section id="small-systems" class="level4" data-number="17.5.1.2">
+<h4 data-number="17.5.1.2" class="anchored" data-anchor-id="small-systems"><span class="header-section-number">17.5.1.2</span> Small Systems</h4>
+<p>Small utilities or simple applications.</p>
+<p><strong>Characteristics:</strong> - Single-purpose tools or simple applications - Simple structure - Limited number of components - May be production-quality</p>
+<p><strong>Examples:</strong> - CLI tools - Simple web applications - Small services</p>
+<p><strong>Typical Component Count:</strong> 5-20 components</p>
+<p><strong>Typical Complexity:</strong> Low</p>
+</section>
+<section id="medium-scale-systems" class="level4" data-number="17.5.1.3">
+<h4 data-number="17.5.1.3" class="anchored" data-anchor-id="medium-scale-systems"><span class="header-section-number">17.5.1.3</span> Medium-Scale Systems</h4>
+<p>Modular systems with clear separation of concerns.</p>
+<p><strong>Characteristics:</strong> - Multiple subsystems - Clear architectural patterns - Non-trivial interactions - Production-quality</p>
+<p><strong>Examples:</strong> - Typical business applications - Moderately complex services - Standard microservices</p>
+<p><strong>Typical Component Count:</strong> 20-100 components</p>
+<p><strong>Typical Complexity:</strong> Medium</p>
+</section>
+<section id="large-systems" class="level4" data-number="17.5.1.4">
+<h4 data-number="17.5.1.4" class="anchored" data-anchor-id="large-systems"><span class="header-section-number">17.5.1.4</span> Large Systems</h4>
+<p>Enterprise applications with hundreds of components.</p>
+<p><strong>Characteristics:</strong> - Large number of components - Complex dependencies - Multiple subsystems - Significant operational complexity</p>
+<p><strong>Examples:</strong> - Enterprise applications - Large e-commerce platforms - Complex distributed systems</p>
+<p><strong>Typical Component Count:</strong> 100-1000 components</p>
+<p><strong>Typical Complexity:</strong> High</p>
+</section>
+<section id="enterprise-scale-systems" class="level4" data-number="17.5.1.5">
+<h4 data-number="17.5.1.5" class="anchored" data-anchor-id="enterprise-scale-systems"><span class="header-section-number">17.5.1.5</span> Enterprise-Scale Systems</h4>
+<p>Distributed systems spanning multiple teams or organizations.</p>
+<p><strong>Characteristics:</strong> - Thousands of components - Multiple data centers or cloud regions - Complex governance - Global scale</p>
+<p><strong>Examples:</strong> - Global platforms - Distributed databases - Multi-region cloud systems</p>
+<p><strong>Typical Component Count:</strong> 1000+ components</p>
+<p><strong>Typical Complexity:</strong> Very high</p>
+</section>
+</section>
+<section id="complexity-tier-determination" class="level3" data-number="17.5.2">
+<h3 data-number="17.5.2" class="anchored" data-anchor-id="complexity-tier-determination"><span class="header-section-number">17.5.2</span> Complexity Tier Determination</h3>
+<p><strong>Factors Considered:</strong></p>
+<ol type="1">
+<li><p><strong>Component count</strong>: Number of components, services, or modules</p></li>
+<li><p><strong>Dependency complexity</strong>: Complexity of dependency relationships</p></li>
+<li><p><strong>Interaction patterns</strong>: Complexity of component interactions</p></li>
+<li><p><strong>Deployment complexity</strong>: Complexity of deployment topology</p></li>
+<li><p><strong>Operational complexity</strong>: Complexity of operations and maintenance</p></li>
+</ol>
+<p><strong>Assessment Process:</strong></p>
+<ol type="1">
+<li><p><strong>Count components</strong>: Count distinct architectural components</p></li>
+<li><p><strong>Analyze dependencies</strong>: Analyze dependency graph complexity</p></li>
+<li><p><strong>Evaluate interactions</strong>: Evaluate interaction patterns</p></li>
+<li><p><strong>Assess deployment</strong>: Assess deployment topology</p></li>
+<li><p><strong>Determine tier</strong>: Determine appropriate complexity tier</p></li>
+</ol>
+<p><strong>Edge Cases:</strong></p>
+<ul>
+<li><strong>High component count, low complexity</strong>: May be lower tier</li>
+<li><strong>Low component count, high complexity</strong>: May be higher tier</li>
+<li><strong>Evolving systems</strong>: Tier may change over time</li>
+</ul>
+</section>
+</section>
+<section id="label-consistency-checks" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="label-consistency-checks"><span class="header-section-number">17.6</span> Label Consistency Checks</h2>
+<p>For taxonomy labels to remain useful, they must be applied consistently across the dataset.</p>
+<section id="automated-consistency-checks" class="level3" data-number="17.6.1">
+<h3 data-number="17.6.1" class="anchored" data-anchor-id="automated-consistency-checks"><span class="header-section-number">17.6.1</span> Automated Consistency Checks</h3>
+<p>Automated validation procedures detect inconsistent classifications:</p>
+<section id="schema-validation" class="level4" data-number="17.6.1.1">
+<h4 data-number="17.6.1.1" class="anchored" data-anchor-id="schema-validation"><span class="header-section-number">17.6.1.1</span> Schema Validation</h4>
+<p>Validate labels against schema:</p>
+<ul>
+<li><p><strong>Valid labels</strong>: Ensure labels are from defined sets</p></li>
+<li><p><strong>Valid combinations</strong>: Ensure label combinations are valid</p></li>
+<li><p><strong>Required labels</strong>: Ensure required labels are present</p></li>
+<li><p><strong>Label format</strong>: Ensure labels follow correct format</p></li>
+</ul>
+</section>
+<section id="cross-reference-validation" class="level4" data-number="17.6.1.2">
+<h4 data-number="17.6.1.2" class="anchored" data-anchor-id="cross-reference-validation"><span class="header-section-number">17.6.1.2</span> Cross-Reference Validation</h4>
+<p>Validate labels against artifact content:</p>
+<ul>
+<li><p><strong>Type consistency</strong>: System type matches structure</p></li>
+<li><p><strong>Style consistency</strong>: Architecture style matches patterns</p></li>
+<li><p><strong>Domain consistency</strong>: Domain tags match functionality</p></li>
+<li><p><strong>Complexity consistency</strong>: Complexity tier matches component count</p></li>
+</ul>
+</section>
+<section id="cluster-validation" class="level4" data-number="17.6.1.3">
+<h4 data-number="17.6.1.3" class="anchored" data-anchor-id="cluster-validation"><span class="header-section-number">17.6.1.3</span> Cluster Validation</h4>
+<p>Validate labels across similar artifacts:</p>
+<ul>
+<li><p><strong>Similar artifacts</strong>: Artifacts with similar structures should have similar labels</p></li>
+<li><p><strong>Label distribution</strong>: Check for unexpected label distributions</p></li>
+<li><p><strong>Outlier detection</strong>: Flag artifacts with unusual label combinations</p></li>
+</ul>
+</section>
+</section>
+<section id="manual-review" class="level3" data-number="17.6.2">
+<h3 data-number="17.6.2" class="anchored" data-anchor-id="manual-review"><span class="header-section-number">17.6.2</span> Manual Review</h3>
+<p>Periodic manual review ensures labeling conventions remain coherent:</p>
+<section id="review-process" class="level4" data-number="17.6.2.1">
+<h4 data-number="17.6.2.1" class="anchored" data-anchor-id="review-process"><span class="header-section-number">17.6.2.1</span> Review Process</h4>
+<ol type="1">
+<li><p><strong>Select sample</strong>: Select sample of artifacts for review</p></li>
+<li><p><strong>Validate labels</strong>: Review labels for accuracy and consistency</p></li>
+<li><p><strong>Identify issues</strong>: Identify labeling issues or inconsistencies</p></li>
+<li><p><strong>Provide feedback</strong>: Provide feedback to labeling process</p></li>
+<li><p><strong>Update guidelines</strong>: Update labeling guidelines if needed</p></li>
+</ol>
+</section>
+<section id="review-frequency" class="level4" data-number="17.6.2.2">
+<h4 data-number="17.6.2.2" class="anchored" data-anchor-id="review-frequency"><span class="header-section-number">17.6.2.2</span> Review Frequency</h4>
+<ul>
+<li><p><strong>Regular review</strong>: Periodic review of labeling quality</p></li>
+<li><p><strong>Event-driven review</strong>: Review after major changes</p></li>
+<li><p><strong>Random sampling</strong>: Random sampling for ongoing quality assurance</p></li>
+<li><p><strong>Focused review</strong>: Focused review of problematic areas</p></li>
+</ul>
+</section>
+</section>
+<section id="label-evolution" class="level3" data-number="17.6.3">
+<h3 data-number="17.6.3" class="anchored" data-anchor-id="label-evolution"><span class="header-section-number">17.6.3</span> Label Evolution</h3>
+<p>Labels may evolve over time:</p>
+<section id="new-labels" class="level4" data-number="17.6.3.1">
+<h4 data-number="17.6.3.1" class="anchored" data-anchor-id="new-labels"><span class="header-section-number">17.6.3.1</span> New Labels</h4>
+<p>New labels may be added as new architectural patterns emerge:</p>
+<ul>
+<li><p><strong>Proposal</strong>: Propose new label with rationale</p></li>
+<li><p><strong>Review</strong>: Review proposal by governance body</p></li>
+<li><p><strong>Approval</strong>: Approve and add new label</p></li>
+<li><p><strong>Documentation</strong>: Document new label with examples</p></li>
+</ul>
+</section>
+<section id="deprecated-labels" class="level4" data-number="17.6.3.2">
+<h4 data-number="17.6.3.2" class="anchored" data-anchor-id="deprecated-labels"><span class="header-section-number">17.6.3.2</span> Deprecated Labels</h4>
+<p>Labels may be deprecated as architectural practices evolve:</p>
+<ul>
+<li><p><strong>Identify</strong>: Identify labels that are no longer relevant</p></li>
+<li><p><strong>Deprecate</strong>: Mark label as deprecated</p></li>
+<li><p><strong>Migrate</strong>: Migrate existing artifacts to new labels</p></li>
+<li><p><strong>Document</strong>: Document deprecation rationale</p></li>
+</ul>
+</section>
+<section id="label-updates" class="level4" data-number="17.6.3.3">
+<h4 data-number="17.6.3.3" class="anchored" data-anchor-id="label-updates"><span class="header-section-number">17.6.3.3</span> Label Updates</h4>
+<p>Label definitions may be updated:</p>
+<ul>
+<li><p><strong>Refine</strong>: Refine label definitions for clarity</p></li>
+<li><p><strong>Expand</strong>: Expand to include new variations</p></li>
+<li><p><strong>Narrow</strong>: Narrow to be more specific</p></li>
+<li><p><strong>Document</strong>: Document all changes</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="summary" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">17.7</span> Summary</h2>
+<p>Taxonomy labels provide a structured classification system for architectural artifacts.</p>
+<p>The taxonomy includes:</p>
+<ul>
+<li><p><strong>System type labels</strong>: Classify by primary structural role (CLI tools, web services, distributed systems, etc.)</p></li>
+<li><p><strong>Architecture style labels</strong>: Classify by architectural organization (layered, microservices, event-driven, etc.)</p></li>
+<li><p><strong>Domain tags</strong>: Classify by application domain (machine learning, data engineering, etc.)</p></li>
+<li><p><strong>Use-case tags</strong>: Classify by operational role (batch processing, streaming, workflow orchestration, etc.)</p></li>
+<li><p><strong>Complexity tier labels</strong>: Classify by structural scale (toy, small, medium, large, enterprise)</p></li>
+</ul>
+<p>Through taxonomy labels, the architecture dataset establishes a structured vocabulary that enables artifacts to be organized, compared, and retrieved according to system type, architectural style, domain context, and structural complexity.</p>
+<p>Consistent application of taxonomy labels ensures that dataset queries, statistical analyses, and benchmark tasks produce reliable and meaningful results.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter10.html" class="pagination-link" aria-label="Human Review &amp; Validation Workflow">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Human Review &amp; Validation Workflow</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter12.html" class="pagination-link" aria-label="Quality &amp; Readiness Labels">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Quality &amp; Readiness Labels</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
