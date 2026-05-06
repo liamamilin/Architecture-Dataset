@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>18&nbsp; Quality &amp; Readiness Labels – Architecture_Dataset</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -34,19 +37,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="./chapter11.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -263,9 +265,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Architecture_Dataset</a> 
         <div class="sidebar-tools-main">
@@ -619,7 +619,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#resource-allocation" id="toc-resource-allocation" class="nav-link" data-scroll-target="#resource-allocation"><span class="header-section-number">18.9.3</span> Resource Allocation</a></li>
   <li><a href="#benchmarking" id="toc-benchmarking" class="nav-link" data-scroll-target="#benchmarking"><span class="header-section-number">18.9.4</span> Benchmarking</a></li>
   </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">18.10</span> Summary</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">18.10</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#core-knowledge-must-remember" id="toc-core-knowledge-must-remember" class="nav-link" data-scroll-target="#core-knowledge-must-remember"><span class="header-section-number">18.10.1</span> Core Knowledge (Must Remember)</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -1284,8 +1287,51 @@ AQL Level 3 (Good Quality)</code></pre>
 <li><p><strong>Benchmarking</strong>: Create quality-based benchmarks</p></li>
 </ul>
 <p>By capturing extraction maturity, composition readiness, architectural quality, and resilience preparedness, quality labels enable systematic assessment of dataset artifacts and support informed selection for analysis, benchmarking, and system composition tasks.</p>
+<section id="core-knowledge-must-remember" class="level3" data-number="18.10.1">
+<h3 data-number="18.10.1" class="anchored" data-anchor-id="core-knowledge-must-remember"><span class="header-section-number">18.10.1</span> Core Knowledge (Must Remember)</h3>
+<p><strong>The Four Quality Labels (all on 0-4 scale):</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Label</th>
+<th>Full Name</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>EML</strong></td>
+<td>Extraction Maturity Level</td>
+<td>How mature/reliable the extraction process was</td>
+</tr>
+<tr class="even">
+<td><strong>CRL</strong></td>
+<td>Composition Readiness Level</td>
+<td>Whether the artifact is suitable for system composition</td>
+</tr>
+<tr class="odd">
+<td><strong>AQL</strong></td>
+<td>Architecture Quality Level</td>
+<td>Overall architectural quality of the system</td>
+</tr>
+<tr class="even">
+<td><strong>RRL</strong></td>
+<td>Resilience Readiness Level</td>
+<td>The system’s operational resilience preparedness</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Each quality label enables:</strong> | Capability | Description | |—|—| | <strong>Trust assessment</strong> | Quickly assess artifact reliability at a glance | | <strong>Suitability evaluation</strong> | Determine whether an artifact fits a specific task | | <strong>Quality tracking</strong> | Monitor quality improvements over time across dataset versions | | <strong>Resource allocation</strong> | Prioritize high-quality artifacts for analysis or benchmarking | | <strong>Benchmarking</strong> | Create quality-stratified benchmark subsets |</p>
+<p><strong>Key insight:</strong> Quality labels are not the same as evaluation metrics. Evaluation metrics measure <em>the architecture’s quality</em> (e.g., modularity, coupling). Quality labels measure <em>the artifact’s readiness for use</em>. An architecture could be excellent (high AQL) but poorly extracted (low EML), meaning the blueprint may be unreliable despite the system being well-designed.</p>
+<p><strong>Bottom-line principle:</strong> Before using any artifact, always check its quality labels. An artifact with low EML or AQL may still be useful for exploration — but it should not be used as a reference standard or for high-stakes decisions.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

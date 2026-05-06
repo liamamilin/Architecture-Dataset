@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>15&nbsp; Normalization &amp; Canonicalization Pipeline – Architecture_Dataset</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -69,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./chapter8.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -298,9 +300,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Architecture_Dataset</a> 
         <div class="sidebar-tools-main">
@@ -655,7 +655,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#manual-review" id="toc-manual-review" class="nav-link" data-scroll-target="#manual-review"><span class="header-section-number">15.9.2</span> Manual Review</a></li>
   <li><a href="#continuous-improvement" id="toc-continuous-improvement" class="nav-link" data-scroll-target="#continuous-improvement"><span class="header-section-number">15.9.3</span> Continuous Improvement</a></li>
   </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">15.10</span> Summary</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">15.10</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#core-knowledge-must-remember" id="toc-core-knowledge-must-remember" class="nav-link" data-scroll-target="#core-knowledge-must-remember"><span class="header-section-number">15.10.1</span> Core Knowledge (Must Remember)</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -1432,8 +1435,56 @@ Commit: 1a2b3c4d</code></pre>
 <li><p><strong>Monitorable</strong>: Tracks metrics and logs for quality assurance</p></li>
 </ul>
 <p>By applying this pipeline, the dataset ensures that artifacts stored remain <strong>structurally consistent, semantically aligned with the system ontology, and suitable for large-scale architectural analysis</strong>.</p>
+<section id="core-knowledge-must-remember" class="level3" data-number="15.10.1">
+<h3 data-number="15.10.1" class="anchored" data-anchor-id="core-knowledge-must-remember"><span class="header-section-number">15.10.1</span> Core Knowledge (Must Remember)</h3>
+<p><strong>Five-Stage Normalization Pipeline:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>What It Does</th>
+<th>Key Concern</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Schema Normalization</strong></td>
+<td>Ensures artifacts conform to the dataset schema</td>
+<td>Structural consistency</td>
+</tr>
+<tr class="even">
+<td><strong>2. Semantic Normalization</strong></td>
+<td>Resolves terminology and meaning inconsistencies</td>
+<td>“AuthService” vs “AuthModule” → standard form</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Deduplication</strong></td>
+<td>Identifies and merges structurally similar artifacts</td>
+<td>Near-duplicate removal</td>
+</tr>
+<tr class="even">
+<td><strong>4. Variant Handling</strong></td>
+<td>Preserves meaningful variations while finding common structures</td>
+<td>One pattern, many implementations</td>
+</tr>
+<tr class="odd">
+<td><strong>5. Evidence Normalization</strong></td>
+<td>Standardizes evidence references and metadata</td>
+<td>Consistent citation format</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pipeline properties (must remember):</strong> - <strong>Configurable</strong> — adapts to different requirements - <strong>Deterministic</strong> — same input always produces same output - <strong>Explainable</strong> — all transformations are logged with explanations - <strong>Validatable</strong> — validation checks at every stage - <strong>Monitorable</strong> — metrics and logs for quality assurance</p>
+<p><strong>Key challenge:</strong> Heterogeneous inputs from different extraction tools and methods must be reconciled into a single consistent representation. The pipeline makes this process systematic and auditable.</p>
+<p><strong>Bottom-line principle:</strong> Normalization is not optional. Without it, artifacts extracted by different tools from different repos would be structurally incomparable, defeating the purpose of a unified dataset.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

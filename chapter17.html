@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>23&nbsp; Splits, Benchmarks, and Gold Sets – Architecture_Dataset</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -69,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./chapter16.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -298,9 +300,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Architecture_Dataset</a> 
         <div class="sidebar-tools-main">
@@ -641,7 +641,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#update-frequency" id="toc-update-frequency" class="nav-link" data-scroll-target="#update-frequency"><span class="header-section-number">23.6.3</span> Update Frequency</a></li>
   <li><a href="#benchmark-lifecycle" id="toc-benchmark-lifecycle" class="nav-link" data-scroll-target="#benchmark-lifecycle"><span class="header-section-number">23.6.4</span> Benchmark Lifecycle</a></li>
   </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">23.7</span> Summary</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">23.7</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#core-knowledge-must-remember" id="toc-core-knowledge-must-remember" class="nav-link" data-scroll-target="#core-knowledge-must-remember"><span class="header-section-number">23.7.1</span> Core Knowledge (Must Remember)</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -1287,8 +1290,57 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>Community collaboration</strong>: Community can collaborate on common benchmarks</p></li>
 </ul>
 <p>This evaluation framework is essential for advancing the state of the art in architecture analysis and intelligence.</p>
+<section id="core-knowledge-must-remember" class="level3" data-number="23.7.1">
+<h3 data-number="23.7.1" class="anchored" data-anchor-id="core-knowledge-must-remember"><span class="header-section-number">23.7.1</span> Core Knowledge (Must Remember)</h3>
+<p><strong>Components of the Evaluation Framework:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dataset Splits</strong></td>
+<td>Stratified partitions for training/validation/testing</td>
+<td>80% train, 10% val, 10% test</td>
+</tr>
+<tr class="even">
+<td><strong>Gold Sets</strong></td>
+<td>High-quality reference sets for evaluation/training</td>
+<td>Hand-validated blueprints with perfect labels</td>
+</tr>
+<tr class="odd">
+<td><strong>Benchmark Tasks</strong></td>
+<td>Standardized tasks evaluating system performance</td>
+<td>Pattern detection, architecture retrieval, quality prediction</td>
+</tr>
+<tr class="even">
+<td><strong>Inter-Rater Agreement</strong></td>
+<td>Measurement of annotation reliability</td>
+<td>Cohen’s κ ≥ 0.8 for pattern labels</td>
+</tr>
+<tr class="odd">
+<td><strong>Benchmark Governance</strong></td>
+<td>Policies for maintaining/evolving benchmarks</td>
+<td>Versioning, deprecation of stale tasks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why stratified splits matter:</strong> Simple random splits can create training and test sets with different distributions (e.g., all web services in training, all data pipelines in test). <strong>Stratified sampling</strong> ensures each split preserves the distribution of key attributes (system type, complexity, domain).</p>
+<p><strong>Gold sets vs.&nbsp;benchmark tasks:</strong> - <strong>Gold sets</strong> = the <em>data</em> (high-quality artifacts used as ground truth) - <strong>Benchmark tasks</strong> = the <em>evaluation protocol</em> (what to measure, how to measure it) - Both are needed for meaningful evaluation</p>
+<p><strong>Core evaluation metrics (must remember):</strong> - <strong>Precision &amp; Recall</strong> — for classification tasks (pattern detection, type classification) - <strong>Mean Average Precision (MAP)</strong> — for retrieval tasks - <strong>F1 Score</strong> — harmonic mean of precision and recall - <strong>Inter-rater reliability</strong> (Cohen’s κ, Fleiss’ κ) — for annotation consistency</p>
+<p><strong>Bottom-line principle:</strong> Without standardized benchmarks, results from different systems are incomparable. The evaluation framework makes “better” a measurable claim, not an opinion.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
